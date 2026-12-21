@@ -4,6 +4,7 @@
 /* COMPOSITION */
 @import "1-composition/container.css";
 @import "1-composition/card-grid.css";
+@import "1-composition/sidebar-layout.css";
 
 /* UTILITIES */
 @import "2-utilities/index.css";
@@ -14,5 +15,7 @@
 @import "3-block/joinOnSunday.css";
 @import "3-block/avatarList.css";
 @import "3-block/card.css";
+@import "3-block/calMonth.css";
+@import "3-block/miniCal.css";
 
 /* EXCEPTIONS */

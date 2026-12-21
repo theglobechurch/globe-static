@@ -109,3 +109,50 @@ describe('Limit filter', () => {
     expect(outArr).toEqual([1, 2]);
   })
 });
+
+describe('Events by month', () => {
+  const sorted = filters.eventsSort([...events]);
+
+  test('Groups events by year and month, preserving order', () => {
+    const months = filters.eventsByMonth(sorted);
+    expect(months.map(m => m.key)).toEqual(['2022-10', '2022-11', '2023-01', '2024-04']);
+    expect(months[0].events[0].startDate).toBe("2022-10-30T16:00:00+00:00");
+    expect(months.every(m => m.events.length === 1)).toBe(true);
+  });
+
+  test('Same month in different years is grouped separately', () => {
+    const months = filters.eventsByMonth([
+      { startDate: '2026-12-20T16:00:00+00:00' },
+      { startDate: '2027-12-19T16:00:00+00:00' },
+    ]);
+    expect(months.map(m => m.key)).toEqual(['2026-12', '2027-12']);
+  });
+
+  test('Handles no input', () => {
+    expect(filters.eventsByMonth()).toEqual([]);
+  });
+});
+
+describe('Month grid', () => {
+  test('Builds a Monday-first grid for the month', () => {
+    const grid = filters.monthGrid('2026-12');
+    // 1 December 2026 is a Tuesday
+    expect(grid.leading).toBe(1);
+    expect(grid.days.length).toBe(31);
+    expect(grid.days[0]).toEqual({ day: 1, date: '2026-12-01', hasEvents: false });
+  });
+
+  test('Month starting on a Monday has no leading blanks', () => {
+    expect(filters.monthGrid('2026-06').leading).toBe(0);
+  });
+
+  test('Month starting on a Sunday has six leading blanks', () => {
+    expect(filters.monthGrid('2026-11').leading).toBe(6);
+  });
+
+  test('Flags days with events', () => {
+    const grid = filters.monthGrid('2022-11', events);
+    const flagged = grid.days.filter(d => d.hasEvents).map(d => d.date);
+    expect(flagged).toEqual(['2022-11-06']);
+  });
+});

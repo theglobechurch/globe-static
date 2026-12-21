@@ -1,0 +1,22 @@
+<nav class="miniCal" aria-label="{{ month.key | formatDate('MMMM YYYY') }} events by date">
+  <div class="miniCal__weekdays" aria-hidden="true">
+    {% for weekday in ['M', 'T', 'W', 'T', 'F', 'S', 'S'] %}
+      <span class="miniCal__weekday">{{ weekday }}</span>
+    {% endfor %}
+  </div>
+
+  <div class="miniCal__days">
+    {% for i in range(0, grid.leading) %}<span aria-hidden="true"></span>{% endfor %}
+    {% for d in grid.days %}
+      {% if d.hasEvents %}
+        <a
+          class="miniCal__day miniCal__day--hasEvents"
+          href="#date-{{ d.date }}"
+          title="Go to events on {{ d.date | formatDate('dddd Do MMMM') }}"
+        >{{ d.day }}</a>
+      {% else %}
+        <span class="miniCal__day" aria-hidden="true">{{ d.day }}</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+</nav>

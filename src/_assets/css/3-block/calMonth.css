@@ -1,0 +1,56 @@
+.calMonth {
+  /* Wide enough for the subscribe link to sit on one line */
+  --sidebar-width: 272px;
+  /* Clears the fixed .topBar logo (header.css: 75px tall, pulled up 0.875rem) */
+  --calMonth-offset: 5rem;
+
+  .calMonth__header {
+    padding: 0 1rem;
+
+    @media (min-width: 640px) {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    @media (min-width: 1024px) {
+      display: block;
+    }
+  }
+
+  /* Subtle rule between months. At desktop the spacing replaces the title's top margin */
+  & + .calMonth {
+    margin-top: 2rem;
+    border-top: 1px solid var(--cream-burnt);
+
+    @media (min-width: 1024px) {
+      margin-top: 3rem;
+      padding-top: 3rem;
+    }
+  }
+
+  /*
+   * Underline runs the full width of the sidebar column, past the header padding.
+   * Sized to match the first .calMonth__dayHeading (8px padding + 28px line + 8px padding)
+   * so the two underlines line up: 4px + 32px line + 8px = 44px.
+   */
+  .calMonth__title {
+    @media (min-width: 1024px) {
+      margin: 0 -1rem;
+      padding: 0.25rem 1rem 0.5rem;
+      border-bottom: 1px solid var(--text);
+    }
+  }
+
+  .calMonth__aside {
+    @media (min-width: 1024px) {
+      position: sticky;
+      top: var(--calMonth-offset);
+      align-self: start;
+    }
+  }
+
+  .calMonth__dayHeading {
+    scroll-margin-top: var(--calMonth-offset);
+  }
+}
