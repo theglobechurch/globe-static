@@ -79,6 +79,34 @@ export const filters = {
     });
   },
 
+  // Group (already sorted) events by month of start date, preserving order
+  eventsByMonth: (events) => {
+    if (!events) { return []; }
+    const months = [];
+    events.forEach(event => {
+      const key = filters.formatDate(event.startDate, 'YYYY-MM');
+      let month = months[months.length - 1];
+      if (!month || month.key !== key) {
+        month = { key, events: [] };
+        months.push(month);
+      }
+      month.events.push(event);
+    });
+    return months;
+  },
+
+  // Build a Monday-first grid for a month ('YYYY-MM'), flagging days with events
+  monthGrid: (monthKey, events = []) => {
+    const first = dayjs(`${monthKey}-01`);
+    const eventDates = new Set(events.map(event => filters.formatDate(event.startDate)));
+    const days = [];
+    for (let day = 1; day <= first.daysInMonth(); day++) {
+      const date = first.date(day).format('YYYY-MM-DD');
+      days.push({ day, date, hasEvents: eventDates.has(date) });
+    }
+    return { leading: (first.day() + 6) % 7, days };
+  },
+
   eventsOneOff: (events) => {
     return events.filter(event => {
       return event.recurring === false
