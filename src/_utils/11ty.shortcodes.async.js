@@ -119,6 +119,11 @@ export const asyncShortcodes = {
     lazy = true,
     aspectRatio = null
   ) {
+
+    if (!src) {
+      return buildRwdImg(PLACEHOLDER_IMAGE_PATH, alt, widths, cssClasses, sizes, lazy, aspectRatio);
+    }
+
     try {
       return await buildRwdImg(src, alt, widths, cssClasses, sizes, lazy, aspectRatio);
     } catch (e) {
