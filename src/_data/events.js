@@ -8,6 +8,7 @@ import ent from "ent";
 
 import { stripEventHtml } from "../_utils/eventDescription.js";
 import { parseLocation } from "../_utils/eventLocation.js";
+import { venueMap } from "../_utils/venueMap.js";
 
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc.js";
@@ -44,7 +45,7 @@ export default async () => {
 
   const cal = await globeCal();
 
-  const allEvents = withVenues(parseEvents(cal));
+  const allEvents = await withVenues(parseEvents(cal));
 
   asset.save(allEvents, "json");
   console.log(`[ 📅 ] Imported ${allEvents.length} events`);
@@ -52,8 +53,19 @@ export default async () => {
   return allEvents;
 }
 
-function withVenues(events) {
-  return events.map((event) => ({ ...event, venue: parseLocation(event.location) }));
+async function withVenues(events) {
+  const maps = new Map();
+
+  return Promise.all(events.map(async (event) => {
+    const venue = parseLocation(event.location);
+
+    if (venue?.postcode) {
+      if (!maps.has(venue.postcode)) maps.set(venue.postcode, venueMap(venue.postcode));
+      venue.map = await maps.get(venue.postcode);
+    }
+
+    return { ...event, venue };
+  }));
 }
 
 
