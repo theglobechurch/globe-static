@@ -27,11 +27,14 @@
       {% set d = event.startDate | formatDate %}
     {% endif %}
 
+    {% set dialogId = null if event.data.canonical else "event-" + (event.startDate | formatDate('YYYYMMDDHHmm')) + "-" + event.slug %}
+
     <div class="mx-4" itemscope itemtype="https://schema.org/Event">
       <a
         href="{{ event.url }}"
         class="no-underline text-blue block group"
         itemprop="mainEntityOfPage"
+        {% if dialogId %}data-event-dialog="{{ dialogId }}"{% endif %}
       >
 
         {% if event.data.tags %}
@@ -64,9 +67,14 @@
 
       </a>
     </div>
+
+    {% if dialogId %}
+      {% include 'blocks/cal/eventDialogTemplate.njk' %}
+    {% endif %}
   {% endfor %}
   </div>
 </section>
 {% endfor %}
 
 {% include 'blocks/cal/subscribeModal.njk' %}
+{% include 'blocks/cal/eventDialog.njk' %}

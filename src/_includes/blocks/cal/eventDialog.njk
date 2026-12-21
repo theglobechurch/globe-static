@@ -1,0 +1,27 @@
+<dialog
+  class="dialog dialog--wide"
+  aria-labelledby="eventDialogTitle"
+  x-data="eventDialog"
+  @click.self="$el.close()"
+>
+  <div class="dialog__body" x-ref="body">
+    <div class="dialog__header">
+      <h2 id="eventDialogTitle" class="dialog__title" x-ref="title"></h2>
+
+      <form method="dialog">
+        <button class="dialog__close" aria-label="Close" autofocus>
+          {% svgIcon "close", "" %}
+        </button>
+      </form>
+    </div>
+
+    <div x-ref="content" class="dialog__content"></div>
+
+    <div class="dialog__footer" x-show="canShare" x-cloak>
+      <button type="button" class="iconLink" @click="share()">
+        {% svgIcon "share", "" %}
+        <span>Share</span>
+      </button>
+    </div>
+  </div>
+</dialog>

@@ -16,60 +16,20 @@ eleventyComputed:
 
       <a href="/calendar#thisWeek" class="hidden sm:block">All events</a>
 
-      {% if event.data.tags %}
-        <div>
-          {% for tag in event.data.tags %}
-            <span class="rounded bg-orange px-2 py-1 mr-1 mb-1 text-xs text-white inline-block uppercase font-bold">
-              {{ tag }}
-            </span>
-          {% endfor %}
-        </div>
-      {% endif %}
+      {% include 'blocks/cal/eventTags.njk' %}
 
       <h1 class="glbHeading md:text-2xl" itemprop="name">
         {{ title | safe}}
       </h1>
 
-      <date class="flex gap-2 items-start">
-        {% svgIcon "clock", "shrink-0 h-4 w-4 mt-1", "Event time" %}
-
-        <span>
-          {% if event.startDate | formatDate() != event.endDate | formatDate() %}
-            <date itemprop="startDate" content="{{ event.startDate }}">{{ event.startDate | formatDate('dddd, Do MMMM YYYY HH:mm') }}</date> &mdash; <date itemprop="endDate" content="{{ event.endDate }}">{{ event.endDate | formatDate('dddd, Do MMMM YYYY HH:mm') }}</date>
-          {%  else %}
-            <date itemprop="startDate" content="{{ event.startDate }}">{{ event.startDate | formatDate('dddd, Do MMMM YYYY HH:mm') }}</date> &mdash; <date itemprop="endDate" content="{{ event.endDate }}">{{ event.endDate | formatDate('HH:mm') }}</date>
-          {% endif %}
-
-          ({{ event.duration }})
-        </span>
-      </date>
-
-      {% if event.location %}
-      <p class="flex gap-2 items-start" itemprop="location" itemscope itemtype="https://schema.org/Place">
-        {% svgIcon "pin", "shrink-0 h-4 w-4 mt-1", "Event location" %}
-        <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">{{ event.location }}</span>
-      </p>
-      {% endif %}
+      {% include 'blocks/cal/eventMeta.njk' %}
     </div>
   </header>
 
   <div class="mx-auto lg:container">
     <article class="px-4 prose prose-globeBlue lg:prose-xl lg:col-span-3">
 
-      <div itemprop="description">
-
-        {% renderTemplate "njk,md", event %}
-        {{ body }}
-        {% endrenderTemplate %}
-      </div>
-
-      {% if event.data.url %}
-        <div class="my-8 py-4">
-          Find out more at:<br />
-          <a itemprop="url" href="{{ event.data.url }}">{{ event.data.url | replace('https://','') | replace('www.','') }}</a>
-
-        </div>
-      {% endif %}
+      {% include 'blocks/cal/eventDescription.njk' %}
     </article>
 
   </div>

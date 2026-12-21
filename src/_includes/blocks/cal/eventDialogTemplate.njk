@@ -1,0 +1,18 @@
+<template
+  id="{{ dialogId }}"
+  data-title="{{ event.title | escape }}"
+  data-share-text="{{ event.title | escape }} – {{ event.startDate | formatDate('dddd Do MMMM, h:mma') }}"
+  data-url="{{ event.url }}"
+>
+  {% include 'blocks/cal/eventTags.njk' %}
+
+  <div class="dialog__meta">
+    {% include 'blocks/cal/eventMeta.njk' %}
+  </div>
+
+  {% if event.body or event.data.url %}
+    <div class="prose prose-globeBlue">
+      {% include 'blocks/cal/eventDescription.njk' %}
+    </div>
+  {% endif %}
+</template>

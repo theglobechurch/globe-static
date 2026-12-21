@@ -1,0 +1,20 @@
+<date class="flex gap-2 items-start">
+  {% svgIcon "clock", "shrink-0 h-4 w-4 mt-1", "Event time" %}
+
+  <span>
+    {% if event.startDate | formatDate() != event.endDate | formatDate() %}
+      <date itemprop="startDate" content="{{ event.startDate }}">{{ event.startDate | formatDate('dddd, Do MMMM YYYY HH:mm') }}</date> &mdash; <date itemprop="endDate" content="{{ event.endDate }}">{{ event.endDate | formatDate('dddd, Do MMMM YYYY HH:mm') }}</date>
+    {%  else %}
+      <date itemprop="startDate" content="{{ event.startDate }}">{{ event.startDate | formatDate('dddd, Do MMMM YYYY HH:mm') }}</date> &mdash; <date itemprop="endDate" content="{{ event.endDate }}">{{ event.endDate | formatDate('HH:mm') }}</date>
+    {% endif %}
+
+    ({{ event.duration }})
+  </span>
+</date>
+
+{% if event.location %}
+<p class="flex gap-2 items-start" itemprop="location" itemscope itemtype="https://schema.org/Place">
+  {% svgIcon "pin", "shrink-0 h-4 w-4 mt-1", "Event location" %}
+  <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">{{ event.location }}</span>
+</p>
+{% endif %}

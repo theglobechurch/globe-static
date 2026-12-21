@@ -98,6 +98,45 @@
       }
     }
   }
+
+  .dialog__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .prose > :first-child > :first-child {
+      margin-top: 0;
+    }
+
+    .prose > :last-child > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .dialog__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .dialog__footer {
+    padding-top: 1rem;
+    border-top: 1px solid var(--cream-burnt);
+
+    .iconLink {
+      margin: 0;
+      font: inherit;
+      cursor: pointer;
+
+      &:hover svg {
+        transform: translateY(-0.125rem);
+      }
+    }
+  }
+}
+
+.dialog--wide {
+  max-width: 40rem;
 }
 
 :root:has(.dialog[open]) {

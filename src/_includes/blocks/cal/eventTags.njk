@@ -1,0 +1,9 @@
+{% if event.data.tags %}
+  <div>
+    {% for tag in event.data.tags %}
+      <span class="rounded bg-orange px-2 py-1 mr-1 mb-1 text-xs text-white inline-block uppercase font-bold">
+        {{ tag }}
+      </span>
+    {% endfor %}
+  </div>
+{% endif %}
