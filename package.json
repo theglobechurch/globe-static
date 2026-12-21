@@ -19,11 +19,11 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@11ty/eleventy": "^4.0.0-alpha.10",
-    "@11ty/eleventy-fetch": "^5.1.1",
-    "@11ty/eleventy-img": "^7.0.0",
-    "@11ty/eleventy-plugin-directory-output": "^1.0.2",
-    "@11ty/eleventy-plugin-rss": "^2.0.4",
+    "@11ty/eleventy": "^4.0.0-alpha.13",
+    "@11ty/eleventy-fetch": "^6.0.1",
+    "@11ty/eleventy-img": "^7.1.1",
+    "@11ty/eleventy-plugin-directory-output": "^1.1.0",
+    "@11ty/eleventy-plugin-rss": "^3.1.0",
     "@jest/globals": "^30.2.0",
     "@tailwindcss/container-queries": "^0.1.1",
     "@tailwindcss/forms": "^0.5.10",
@@ -43,7 +43,7 @@
   },
   "overrides": {
     "eleventy-plugin-svg-sprite": {
-      "@11ty/eleventy": "^4.0.0-alpha.6"
+      "@11ty/eleventy": "$@11ty/eleventy"
     },
     "glob": "^10.3.10",
     "svgo": "^4.0.0"
