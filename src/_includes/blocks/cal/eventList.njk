@@ -54,10 +54,10 @@
           </span>
         </date>
 
-        {% if event.location %}
+        {% if event.venue %}
         <p class="flex gap-2 items-start" itemprop="location" itemscope itemtype="https://schema.org/Place">
           {% svgIcon "pin", "shrink-0 h-4 w-4 mt-1", "Event location" %}
-          <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">{{ event.location }}</span>
+          <span itemprop="name">{{ event.venue.name }}</span>
         </p>
         {% endif %}
 

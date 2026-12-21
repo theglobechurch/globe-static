@@ -1,0 +1,19 @@
+.venue {
+  display: flex;
+  flex-direction: column;
+
+  .venue__address {
+    font-size: 0.875em;
+    opacity: 0.8;
+  }
+
+  .venue__map {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+
+    &:hover {
+      text-decoration-color: var(--sockeye-orange);
+    }
+  }
+}

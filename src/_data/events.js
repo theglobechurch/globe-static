@@ -7,6 +7,7 @@ import frontMatter from "front-matter";
 import ent from "ent";
 
 import { stripEventHtml } from "../_utils/eventDescription.js";
+import { parseLocation } from "../_utils/eventLocation.js";
 
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc.js";
@@ -43,12 +44,16 @@ export default async () => {
 
   const cal = await globeCal();
 
-  const allEvents = parseEvents(cal);
+  const allEvents = withVenues(parseEvents(cal));
 
   asset.save(allEvents, "json");
   console.log(`[ 📅 ] Imported ${allEvents.length} events`);
 
   return allEvents;
+}
+
+function withVenues(events) {
+  return events.map((event) => ({ ...event, venue: parseLocation(event.location) }));
 }
 
 
