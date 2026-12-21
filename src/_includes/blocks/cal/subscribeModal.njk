@@ -1,0 +1,59 @@
+{#
+  One shared dialog for every "Subscribe to the church calendar" link (subscribe.njk).
+  Native <dialog>: hidden until opened, traps focus, closes on Escape and returns focus.
+  Clicking the backdrop lands on the <dialog> itself (all padding is on __body), so @click.self closes it.
+#}
+<dialog
+  id="subscribe"
+  class="dialog"
+  aria-labelledby="subscribeTitle"
+  x-data
+  @click.self="$el.close()"
+>
+  <div class="dialog__body">
+    <div class="dialog__header">
+      <h2 id="subscribeTitle" class="dialog__title">Subscribe to the church calendar</h2>
+
+      <form method="dialog">
+        <button class="dialog__close" aria-label="Close" autofocus>
+          {% svgIcon "close", "" %}
+        </button>
+      </form>
+    </div>
+
+    <p>Choose your calendar app to add our events. New and updated events will appear automatically.</p>
+
+    <ul class="dialog__list" role="list">
+      <li>
+        <a class="iconLink" href="webcal://www.globe.church/calendar/globeCal.ics">
+          {% svgIcon "icon-apple", "" %}
+          <span>Apple Calendar</span>
+        </a>
+      </li>
+      <li>
+        <a class="iconLink" href="https://calendar.google.com/calendar/r?cid=webcal://www.globe.church/calendar/globeCal.ics">
+          {% svgIcon "icon-googlecalendar", "" %}
+          <span>Google Calendar</span>
+        </a>
+      </li>
+      <li>
+        <a class="iconLink" href="https://outlook.office.com/calendar/0/addfromweb?url=webcal://www.globe.church/calendar/globeCal.ics">
+          {% svgIcon "icon-microsoft365", "" %}
+          <span>Microsoft365</span>
+        </a>
+      </li>
+      <li>
+        <a class="iconLink" href="webcal://www.globe.church/calendar/globeCal.ics">
+          {% svgIcon "icon-outlook", "" %}
+          <span>Outlook</span>
+        </a>
+      </li>
+      <li>
+        <a class="iconLink" href="https://www.globe.church/calendar/globeCal.ics">
+          {% svgIcon "icon-calendar", "" %}
+          <span>iCal Feed</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</dialog>
