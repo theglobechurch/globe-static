@@ -10,6 +10,8 @@
     {% include 'blocks/cal/eventMeta.njk' %}
   </div>
 
+  {% include 'blocks/cal/eventMap.njk' %}
+
   {% if event.body or event.data.url %}
     <div class="prose prose-globeBlue">
       {% include 'blocks/cal/eventDescription.njk' %}

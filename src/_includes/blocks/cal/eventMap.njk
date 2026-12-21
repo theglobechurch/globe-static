@@ -1,0 +1,18 @@
+{% if event.venue and event.venue.map %}
+<figure class="venueMap">
+  <a class="venueMap__link" href="{% mapUrl event.venue.mapQuery %}" target="_blank" rel="noopener">
+    <img
+      src="{{ event.venue.map.src }}"
+      width="{{ event.venue.map.width }}"
+      height="{{ event.venue.map.height }}"
+      alt="Map showing {{ event.venue.name }}, {{ event.venue.address }}"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="venueMap__pin" aria-hidden="true"></span>
+  </a>
+  <figcaption class="venueMap__credit">
+    © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>
+  </figcaption>
+</figure>
+{% endif %}
