@@ -1,5 +1,4 @@
 import Fetch from "@11ty/eleventy-fetch";
-import 'dotenv/config'
 
 const WP_CACHE_LENGTH = process.env.WP_CACHE_LENGTH || "1d";
 

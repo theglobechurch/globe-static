@@ -1,5 +1,4 @@
 import { AssetCache } from "@11ty/eleventy-fetch";
-import 'dotenv/config'
 
 import globeCal from "./calendarFeed.js";
 import slugify from "@sindresorhus/slugify";

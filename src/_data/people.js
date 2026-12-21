@@ -1,5 +1,4 @@
 import { AssetCache } from "@11ty/eleventy-fetch";
-import 'dotenv/config'
 import { wpPaginator } from '../_utils/wp.paginator.js';
 
 const WP_CACHE_LENGTH = process.env.WP_CACHE_LENGTH || "1d";

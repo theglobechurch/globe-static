@@ -1,5 +1,4 @@
 import { AssetCache } from "@11ty/eleventy-fetch";
-import 'dotenv/config'
 import ent from 'ent';
 import striptags from 'striptags';
 import { wpPaginator } from '../_utils/wp.paginator.js';

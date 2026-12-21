@@ -6,6 +6,10 @@ import { asyncShortcodes } from "./src/_utils/11ty.shortcodes.async.js";
 import { filters } from "./src/_utils/11ty.filters.js";
 import { collections } from "./src/_utils/11ty.collections.js";
 import { IMAGE_URL_PATH, IMAGE_OUTPUT_DIR, IMAGE_CACHE_OPTIONS } from "./src/_utils/11ty.image-config.js";
+import { existsSync } from "node:fs";
+
+// Load local .env (Netlify provides env vars directly, so the file is optional)
+if (existsSync(".env")) process.loadEnvFile(".env");
 
 export default async function (eleventyConfig) {
   const { EleventyRenderPlugin } = await import("@11ty/eleventy");
