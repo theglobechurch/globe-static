@@ -62,54 +62,8 @@ featuredImage: "./src/_assets/img/core/the-globe-church-calendar.jpg"
     class="mx-auto lg:container mb-4 scroll-mt-4 lg:scroll-mt-12"
     id="thisWeek"
   >
-    {% set eventList = events | eventsFuture | eventsSort %} {#
-    <h2 class="glbHeading px-4 mb-4">Events this week</h2>
-    #} {% include 'blocks/cal/eventList.njk' %}
-  </div>
-
-  {# {% set featuredEvent = events | eventsFuture | eventsFeatured | eventsSort
-  | limit(1) | first %} {% if featuredEvent %}
-  <div class="mx-auto lg:container mb-4 grid gap-4">
-    <h2 class="glbHeading px-4 mt-4">Featured event</h2>
-
-    <a
-      href="/calendar/{{ featuredEvent.startDate | formatDate}}/{{ featuredEvent.slug }}/"
-      class="w-full group text-blue no-underline p-4"
-    >
-      {% if featuredEvent.data.tags %}
-      <div
-        class="rounded bg-orange px-2 py-1 mb-1 text-xs text-white inline-block uppercase font-bold"
-      >
-        {{ featuredEvent.data.tags | first }}
-      </div>
-      {% endif %}
-
-      <p class="font-bold group-hover:text-orange">{{ featuredEvent.title }}</p>
-
-      <date
-        class="flex gap-2 items-start"
-        content="{{ featuredEvent.startDate }}"
-      >
-        {% svgIcon "icon-calendar", "shrink-0 h-4 w-4 mt-1", "Event time" %}
-        <span
-          >{{ featuredEvent.startDate | formatDate('dddd Do MMMM, H:mm') }} ({{
-          featuredEvent.duration }})</span
-        >
-      </date>
-
-      {% if featuredEvent.location %}
-      <p class="flex gap-2 items-start">
-        {% svgIcon "pin", "shrink-0 h-4 w-4 mt-1", "Event location" %}
-        <span>{{ featuredEvent.location }}</span>
-      </p>
-      {% endif %}
-    </a>
-  </div>
-  {% endif %} #} {#
-  <div class="mx-auto lg:container mb-4 scroll-mt-4" id="futureEvents">
-    {% set eventList = events | eventsFuture(8, 'day') | eventsSort %}
-    <h2 class="glbHeading px-4 mb-4">Future events</h2>
+    {% set eventList = events | eventsFuture | eventsSort %}
     {% include 'blocks/cal/eventList.njk' %}
   </div>
-  #}
+
 </main>
