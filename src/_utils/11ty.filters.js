@@ -107,6 +107,18 @@ export const filters = {
     return { leading: (first.day() + 6) % 7, days };
   },
 
+  // Last http(s) URL in a free-text field, as { href, domain }
+  webLink: (text) => {
+    const urls = String(text ?? '').match(/https?:\/\/[^\s<>]+/g);
+    if (!urls) { return null; }
+    try {
+      const url = new URL(urls[urls.length - 1]);
+      return { href: url.href, domain: url.hostname.replace(/^www\./, '') };
+    } catch {
+      return null;
+    }
+  },
+
   eventsOneOff: (events) => {
     return events.filter(event => {
       return event.recurring === false

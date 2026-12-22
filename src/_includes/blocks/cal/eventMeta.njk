@@ -28,3 +28,11 @@
   </span>
 </p>
 {% endif %}
+
+{% set link = event.data.url | webLink %}
+{% if link %}
+<p class="flex gap-2 items-start">
+  {% svgIcon "web", "shrink-0 h-4 w-4 mt-1", "Website" %}
+  <a itemprop="url" href="{{ link.href }}" target="_blank" rel="noopener">More info on {{ link.domain }}</a>
+</p>
+{% endif %}

@@ -156,3 +156,20 @@ describe('Month grid', () => {
     expect(flagged).toEqual(['2022-11-06']);
   });
 });
+
+describe('Web link', () => {
+  test('Returns the href and domain without www', () => {
+    expect(filters.webLink('https://www.meetup.com/free-english-conversation-cafe-london-bridge'))
+      .toEqual({ href: 'https://www.meetup.com/free-english-conversation-cafe-london-bridge', domain: 'meetup.com' });
+  });
+
+  test('Uses the last URL when Outlook adds a bracketed link', () => {
+    expect(filters.webLink('<https://co-mission.org/revive> https://forms.office.com/e/ZSBpk0BbkC'))
+      .toEqual({ href: 'https://forms.office.com/e/ZSBpk0BbkC', domain: 'forms.office.com' });
+  });
+
+  test('Handles missing or non-URL input', () => {
+    expect(filters.webLink()).toBe(null);
+    expect(filters.webLink('see the website')).toBe(null);
+  });
+});

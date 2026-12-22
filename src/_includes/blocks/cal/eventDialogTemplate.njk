@@ -12,7 +12,7 @@
 
   {% include 'blocks/cal/eventMap.njk' %}
 
-  {% if event.body or event.data.url %}
+  {% if event.body %}
     <div class="prose prose-globeBlue">
       {% include 'blocks/cal/eventDescription.njk' %}
     </div>
