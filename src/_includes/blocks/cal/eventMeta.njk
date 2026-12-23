@@ -24,6 +24,8 @@
           · <a class="venue__map" href="{% mapUrl event.venue.mapQuery %}" target="_blank" rel="noopener">Map</a>
         {% endif %}
       </span>
+    {% else %}
+      <meta itemprop="address" content="{{ event.venue.name }}">
     {% endif %}
   </span>
 </p>

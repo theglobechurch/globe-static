@@ -58,6 +58,7 @@
         <p class="flex gap-2 items-start" itemprop="location" itemscope itemtype="https://schema.org/Place">
           {% svgIcon "pin", "shrink-0 h-4 w-4 mt-1", "Event location" %}
           <span itemprop="name">{{ event.venue.name }}</span>
+          <meta itemprop="address" content="{{ event.venue.address or event.venue.name }}">
         </p>
         {% endif %}
 
