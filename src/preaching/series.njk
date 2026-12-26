@@ -11,9 +11,9 @@ eleventyComputed:
   featuredImage: "{{ series.artwork_url }}"
 ---
 {% if series.slug != "one-off-sermons" %}
-{% set sermons = series | sermonsInSeries(preaching) | sort(false, true, 'date') %}
+{% set sermons = series | sermonsInSeries(preaching) | sort(false, true, 'sermonDate') %}
 {% else %}
-{% set sermons = series | sermonsInSeries(preaching) | sort(true, true, 'date') %}
+{% set sermons = series | sermonsInSeries(preaching) | sort(true, true, 'sermonDate') %}
 {% endif %}
 
 <main class="mt-16 px-4">
@@ -35,7 +35,7 @@ eleventyComputed:
           {% if series.start_date %}
           <p class="text-sm flex gap-2 items-center">
             {% svgIcon "icon-calendar", "shrink-0 h-4 w-4", "Date" %}
-            <span>{% dateRange sermons.at(0).date, sermons.at(-1).date %}</span>
+            <span>{% dateRange sermons.at(0).sermonDate, sermons.at(-1).sermonDate %}</span>
           </p>
           {% endif %}
         </div>
@@ -55,9 +55,7 @@ eleventyComputed:
 
         <h1 class="glbHeading md:text-2xl">{{ series.title }}</h1>
         {% if series.start_date %}
-          {{ sermons.at(0).date}} {{ sermons.at(-1).date}}
-          {{ sermons[0].date}} {{ sermons.at(-1).date}}
-          <p class="text-sm block">{% dateRange sermons.at(0).date, sermons.at(-1).date %}</p>
+          <p class="text-sm block">{% dateRange sermons.at(0).sermonDate, sermons.at(-1).sermonDate %}</p>
         {% endif %}
         {% if series.description %}
           <div class="prose lg:prose-xl">
@@ -87,7 +85,7 @@ eleventyComputed:
             {% endif %}
             <p class="text-sm text-blue flex gap-2 items-top">
               {% svgIcon "icon-calendar", "shrink-0 h-4 w-4", "Date" %}
-              <span>{{ sermon.date | formatDate('Do MMMM YYYY') }}</span>
+              <span>{{ sermon.sermonDate | globeDate }}</span>
             </p>
           </div>
           <div class="flex-shrink-0">

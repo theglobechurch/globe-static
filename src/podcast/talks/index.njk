@@ -68,7 +68,7 @@ featuredImage: ./src/_assets/img/core/the-globe-church-talks.jpg
 
           <p class="text-sm text-blue flex gap-2 items-top">
             {% svgIcon "icon-calendar", "shrink-0 h-4 w-4", "Date" %}
-            <span>{{ episode.date | formatDate('Do MMMM YYYY') }}</span>
+            <span>{{ episode.date | globeDate }}</span>
           </p>
         </div>
         <div class="flex-shrink-0">

@@ -31,9 +31,9 @@ export const shortcodes = {
     }
 
     if (startDate.format(y) === endDate.format(y)) {
-      return `${startDate.format('MMMM')} – ${endDate.format(my)}`;
+      return `${startDate.format('MMMM')} to ${endDate.format(my)}`;
     }
 
-    return `${startDate.format(my)} – ${endDate.format(my)}`;
+    return `${startDate.format(my)} to ${endDate.format(my)}`;
   }
 }

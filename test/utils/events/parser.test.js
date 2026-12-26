@@ -21,8 +21,9 @@ const vevent = ({ summary, start, end, description, location, extra = [] }) => [
   'BEGIN:VEVENT',
   `UID:test-${++uid}@example.com`,
   `SUMMARY:${summary}`,
-  `DTSTART:${start}`,
-  `DTEND:${end}`,
+  // A date with no time (20270120) is an all-day event
+  `DTSTART${start.includes('T') ? '' : ';VALUE=DATE'}:${start}`,
+  `DTEND${end.includes('T') ? '' : ';VALUE=DATE'}:${end}`,
   ...(description ? [`DESCRIPTION:${description}`] : []),
   ...(location ? [`LOCATION:${location}`] : []),
   ...extra,
@@ -97,6 +98,28 @@ describe('parseEvents', () => {
       location: 'The Globe Church',
       recurring: false,
     });
+  });
+
+  test('Marks all-day events, and only those', () => {
+    const events = parseEvents(ics(
+      vevent({ summary: 'Away Day', start: '20270120', end: '20270121' }),
+      vevent({ summary: 'Prayer Meeting', start: '20270120T100000Z', end: '20270120T110000Z' }),
+    ), NOW);
+
+    const allDay = Object.fromEntries(events.map((event) => [event.title, event.allDay]));
+    expect(allDay).toEqual({ 'Away Day': true, 'Prayer Meeting': false });
+  });
+
+  test('Recurring all-day events stay all-day', () => {
+    const events = parseEvents(ics(vevent({
+      summary: 'Fast Day',
+      start: '20270104',
+      end: '20270105',
+      extra: ['RRULE:FREQ=WEEKLY;COUNT=4'],
+    })), NOW);
+
+    expect(events).toHaveLength(4);
+    expect(events.every((event) => event.allDay)).toBe(true);
   });
 
   test('Expands a weekly event only within the -3/+4 month window', () => {

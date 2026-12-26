@@ -79,9 +79,9 @@ featuredImage: ./src/_assets/img/core/the-globe-church-preaching.jpg
           <div class="px-1">
             <p class="uppercase font-bold wrap-balance">{{ series.title }}</p>
             {% if series.start_date %} {% set sermons = series |
-            sermonsInSeries(preaching) | sort(false, true, 'date') %}
+            sermonsInSeries(preaching) | sort(false, true, 'sermonDate') %}
             <p class="text-sm text-blue">
-              {% dateRange sermons.at(0).date, sermons.at(-1).date %}
+              {% dateRange sermons.at(0).sermonDate, sermons.at(-1).sermonDate %}
             </p>
             {% endif %}
           </div>

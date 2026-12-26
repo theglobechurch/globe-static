@@ -36,7 +36,7 @@ eleventyComputed:
         <div class="md:flex gap-4 mb-4">
           <date class="text-sm flex gap-2 items-center">
             {% svgIcon "icon-calendar", "shrink-0 h-4 w-4", "Date" %}
-            <span>{{ post.date | formatDate('dddd, Do MMMM YYYY') }}</span>
+            <span>{{ post.date | globeDate }}</span>
           </date>
 
           {% if authorDetails %}
@@ -60,7 +60,7 @@ eleventyComputed:
       <div class="md:flex gap-4 px-4 mb-4">
         <date class="text-sm flex gap-2 items-center">
           {% svgIcon "icon-calendar", "shrink-0 h-4 w-4", "Date" %}
-          <span>{{ post.date | formatDate('dddd, Do MMMM YYYY') }}</span>
+          <span>{{ post.date | globeDate }}</span>
         </date>
 
         {% if authorDetails %}

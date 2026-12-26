@@ -2,13 +2,16 @@
   {% svgIcon "clock", "shrink-0 h-4 w-4 mt-1", "Event time" %}
 
   <span>
-    {% if event.startDate | formatDate() != event.endDate | formatDate() %}
-      <date itemprop="startDate" content="{{ event.startDate }}">{{ event.startDate | formatDate('dddd, Do MMMM YYYY HH:mm') }}</date> &mdash; <date itemprop="endDate" content="{{ event.endDate }}">{{ event.endDate | formatDate('dddd, Do MMMM YYYY HH:mm') }}</date>
-    {%  else %}
-      <date itemprop="startDate" content="{{ event.startDate }}">{{ event.startDate | formatDate('dddd, Do MMMM YYYY HH:mm') }}</date> &mdash; <date itemprop="endDate" content="{{ event.endDate }}">{{ event.endDate | formatDate('HH:mm') }}</date>
+    {% set startDay = event.startDate | globeDate %}
+    {% if event.allDay %}
+      {% set lastDay = event.endDate | previousDay | globeDate %}
+      <date itemprop="startDate" content="{{ event.startDate }}">{{ startDay }}</date>
+      {%- if lastDay != startDay %} to <date itemprop="endDate" content="{{ event.endDate }}">{{ lastDay }}</date>{% endif %}
+    {% else %}
+      {% set endDay = event.endDate | globeDate %}
+      <date itemprop="startDate" content="{{ event.startDate }}">{{ startDay }}, {{ event.startDate | formatTime }}</date> to <date itemprop="endDate" content="{{ event.endDate }}">{% if endDay != startDay %}{{ endDay }}, {% endif %}{{ event.endDate | formatTime }}</date>
+      ({{ event.duration }})
     {% endif %}
-
-    ({{ event.duration }})
   </span>
 </date>
 

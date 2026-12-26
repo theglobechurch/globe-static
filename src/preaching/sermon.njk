@@ -60,10 +60,10 @@ eleventyComputed:
   <div class="mx-auto lg:container">
 
     <div class="md:flex gap-4 px-4 mb-4">
-      {% if preaching.date %}
+      {% if preaching.sermonDate %}
       <date class="text-sm flex gap-2 items-center">
         {% svgIcon "icon-calendar", "shrink-0 h-4 w-4", "Date" %}
-        <span>{{ preaching.date | formatDate('dddd, Do MMMM YYYY') }}</span>
+        <span>{{ preaching.sermonDate | globeDate }}</span>
       </date>
       {% endif %}
 

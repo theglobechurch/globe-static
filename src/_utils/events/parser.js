@@ -160,6 +160,8 @@ export function eventBuilder(event, recurring = false) {
     startDate: start.format(),
     endDate: end.format(),
     duration,
+    // DTSTART;VALUE=DATE (no time); recurring copies keep datetype from the master event
+    allDay: event.datetype === "date" || event.start?.dateOnly === true,
     body: eventDesc.body,
     data: eventDesc.attributes,
     recurring,

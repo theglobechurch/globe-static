@@ -1,4 +1,4 @@
-<nav class="miniCal" aria-label="{{ month.key | formatDate('MMMM YYYY') }} events by date">
+<nav class="miniCal" aria-label="{{ month.key | globeDate('MMMM YYYY') }} events by date">
   <div class="miniCal__weekdays" aria-hidden="true">
     {% for weekday in ['M', 'T', 'W', 'T', 'F', 'S', 'S'] %}
       <span class="miniCal__weekday">{{ weekday }}</span>
@@ -12,7 +12,7 @@
         <a
           class="miniCal__day miniCal__day--hasEvents"
           href="#date-{{ d.date }}"
-          title="Go to events on {{ d.date | formatDate('dddd Do MMMM') }}"
+          title="Go to events on {{ d.date | globeDate('dddd D MMMM') }}"
         >{{ d.day }}</a>
       {% else %}
         <span class="miniCal__day" aria-hidden="true">{{ d.day }}</span>

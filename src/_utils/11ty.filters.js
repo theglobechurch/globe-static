@@ -33,6 +33,29 @@ export const filters = {
     return parsedDate.format(format);
   },
 
+  // Globe house style: no ordinals, no commas (Sunday 4 October 2026), in London time
+  globeDate: (dateStr, format = 'dddd D MMMM YYYY') => {
+    if (!dateStr) { return; }
+
+    const date = dayjs(dateStr).tz(localTimezone);
+
+    if (!date.isValid()) {
+      return;
+    }
+
+    return date.format(format);
+  },
+
+  // All-day events end at midnight after their last day
+  previousDay: (dateStr) => {
+    if (!dateStr) { return; }
+    return dayjs(dateStr).subtract(1, 'day').format();
+  },
+
+  // 12-hour clock with a full stop (7.00pm, 10.30am), in London time.
+  // The website always shows minutes, unlike the house style's "7pm".
+  formatTime: (dateStr) => filters.globeDate(dateStr, 'h.mma'),
+
   jsDate: (dateStr) => {
     if (!dateStr) { return; }
     return dayjs(dateStr).toDate();

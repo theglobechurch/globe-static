@@ -8,8 +8,8 @@ eleventyExcludeFromCollections: true
     <title>The Globe Church Sermons</title>
     <description>The Globe Church is all about Jesus. The Globe Church is made up of all sorts of people. The Globe Church is involved in the greatest mission.</description>
     <language>en-gb</language>
-    <pubDate>{{ preaching[0].date | formatDate('ddd, DD MMM YYYY HH:mm:ss ZZ') }}</pubDate>
-    <lastBuildDate>{{ data.timestamp | formatDate('ddd, DD MMM YYYY HH:mm:ss ZZ') }}</lastBuildDate>
+    <pubDate>{{ preaching[0].sermonDate | dateToRfc822('Europe/London') }}</pubDate>
+    <lastBuildDate>{{ data.timestamp | dateToRfc822('Europe/London') }}</lastBuildDate>
     <link>https://www.globe.church/</link>
     <image>
       <url>https://www.globe.church/_assets/img/podcast-cover.jpg</url>
@@ -33,7 +33,7 @@ eleventyExcludeFromCollections: true
     <item>{% set authorDetails = sermon.author | authorLookup(people) %}
       <title>{{ sermon.title }}{% if sermon.meta.glb_sermon_passage %} ({{ sermon.meta.glb_sermon_passage }}){% endif %}</title>
       <description>{{ sermon.content | striptags | truncate(250)| entEncode | safe }}</description>
-      <pubDate>{{ sermon.date | formatDate('ddd, DD MMM YYYY HH:mm:ss ZZ') }}</pubDate>
+      <pubDate>{{ sermon.sermonDate | dateToRfc822('Europe/London') }}</pubDate>
       <link>https://www.globe.church/resources/{{ sermon.slug }}</link>
       <guid>https://www.globe.church/resources/{{ sermon.slug }}</guid>
       <enclosure url="{{ sermon.sermon_data.url }}" length="{{ sermon.sermon_data.filesize }}" type="audio/mpeg" />

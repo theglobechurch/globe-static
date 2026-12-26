@@ -40,7 +40,7 @@ eleventyComputed:
       {% if episode.date %}
       <date class="text-sm flex gap-2 items-center">
         {% svgIcon "icon-calendar", "shrink-0 h-4 w-4", "Date" %}
-        <span>{{ episode.date | formatDate('dddd, Do MMMM YYYY') }}</span>
+        <span>{{ episode.date | globeDate }}</span>
       </date>
       {% endif %}
 

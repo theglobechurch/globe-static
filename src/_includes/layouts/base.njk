@@ -101,7 +101,7 @@
       {{ content | safe }} {% include 'blocks/footer.njk' %}
     </div>
 
-    <!-- last build: {{ data.env }} | {{ data.timestamp | formatDate('ddd, DD MMM YYYY HH:mm:ss ZZ') }} -->
+    <!-- last build: {{ data.env }} | {{ data.timestamp | dateToRfc822('Europe/London') }} -->
     <script defer src="/_assets/js/main.js"></script>
   </body>
 </html>

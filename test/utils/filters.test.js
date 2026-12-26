@@ -26,6 +26,50 @@ describe('Format date', () => {
   });
 });
 
+describe('Globe date', () => {
+  test('No ordinals or commas', () => {
+    expect(filters.globeDate('2026-10-04T10:30:00Z')).toBe('Sunday 4 October 2026');
+  });
+
+  test('Accepts a shorter format', () => {
+    expect(filters.globeDate('2026-10-04T10:30:00Z', 'dddd D MMMM')).toBe('Sunday 4 October');
+  });
+
+  test('Uses London time, so late UTC evenings in summer are the next day', () => {
+    expect(filters.globeDate('2026-07-04T23:30:00Z')).toBe('Sunday 5 July 2026');
+  });
+
+  test('Handles no input or not a date', () => {
+    expect(filters.globeDate()).toBe(undefined);
+    expect(filters.globeDate('Hello world')).toBe(undefined);
+  });
+});
+
+describe('Previous day', () => {
+  test('Steps back one day, for the last day of an all-day event', () => {
+    expect(filters.globeDate(filters.previousDay('2027-01-21T00:00:00Z'))).toBe('Wednesday 20 January 2027');
+  });
+});
+
+describe('Format time', () => {
+  test('Keeps the minutes on the hour', () => {
+    expect(filters.formatTime('2027-01-20T19:00:00Z')).toBe('7.00pm');
+  });
+
+  test('Uses a full stop between hours and minutes', () => {
+    expect(filters.formatTime('2027-01-20T10:30:00Z')).toBe('10.30am');
+  });
+
+  test('Shows London time in summer (BST)', () => {
+    expect(filters.formatTime('2027-07-20T18:30:00Z')).toBe('7.30pm');
+  });
+
+  test('Handles no input or not a date', () => {
+    expect(filters.formatTime()).toBe(undefined);
+    expect(filters.formatTime('Hello world')).toBe(undefined);
+  });
+});
+
 describe('Events this week', () => {
   test('Only return events happening in current week', () => {
     jest

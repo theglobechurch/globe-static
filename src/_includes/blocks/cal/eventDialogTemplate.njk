@@ -1,7 +1,7 @@
 <template
   id="{{ dialogId }}"
   data-title="{{ event.title | escape }}"
-  data-share-text="{{ event.title | escape }} – {{ event.startDate | formatDate('dddd Do MMMM, h:mma') }}"
+  data-share-text="{{ event.title | escape }}: {{ event.startDate | globeDate('dddd D MMMM') }}{% if not event.allDay %} at {{ event.startDate | formatTime }}{% endif %}"
   data-url="{{ event.url }}"
 >
   {% include 'blocks/cal/eventTags.njk' %}

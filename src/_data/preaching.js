@@ -15,7 +15,7 @@ export default async () => {
 
   if (asset.isCacheValid(WP_CACHE_LENGTH)) {
     console.log("[ 🎤 ] Serving sermons from the cache…");
-    return asset.getCachedValue();
+    return withSermonDate(await asset.getCachedValue());
   }
 
   console.log("[ 🎤 ] Fetching fresh sermons…");
@@ -36,5 +36,17 @@ export default async () => {
 
   console.log(`[ 🎤 ] Imported ${allSermons.length} sermon recordings`);
 
-  return allSermons;
+  return withSermonDate(allSermons);
+}
+
+// The date it was preached (usually a Sunday), falling back to the publish
+// date only if WordPress has no sermon date. Newest first by that date.
+// Added outside the cache so cached sermons get it too.
+function withSermonDate(sermons) {
+  return sermons
+    .map((sermon) => ({
+      ...sermon,
+      sermonDate: sermon.meta?.glb_sermon_date || sermon.date,
+    }))
+    .sort((a, b) => b.sermonDate.localeCompare(a.sermonDate));
 }

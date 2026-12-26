@@ -7,7 +7,7 @@
 
   <p class="text-sm flex gap-2 items-center">
     {% svgIcon "icon-calendar", "shrink-0 h-4 w-4", "Date" %}
-    <span>{{ event.startDate | formatDate('dddd, D MMMM YYYY') }}</span>
+    <span>{{ event.startDate | globeDate }}{% if not event.allDay %} at {{ event.startDate | formatTime }}{% endif %}</span>
   </p>
 
   <strong class="block mb-2">{{ event.title }}</strong>

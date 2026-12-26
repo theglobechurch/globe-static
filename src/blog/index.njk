@@ -51,7 +51,7 @@ featuredImage: ./src/_assets/img/core/blog.jpg
           <div class="flex flex-col sm:flex-row gap-1 sm:gap-4">
             <date class="text-sm flex gap-1 items-center">
               {% svgIcon "icon-calendar", "shrink-0 h-4 w-4", "Date" %}
-              <span>{{ item.date | formatDate('dddd, D MMMM YYYY') }}</span>
+              <span>{{ item.date | globeDate }}</span>
             </date>
             {% if authorDetails %}
             <p class="text-sm flex gap-1 items-center">

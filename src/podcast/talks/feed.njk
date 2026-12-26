@@ -8,8 +8,8 @@ eleventyExcludeFromCollections: true
     <title>Globe Talks</title>
     <description>Globe Talks is a podcast designed to encourage and strengthen our church family one conversation at a time. Each episode we'll take the time to focus in on different topics that impact us and our walk with Jesus.</description>
     <language>en-gb</language>
-    <pubDate>{{ preaching[0].date | formatDate('ddd, DD MMM YYYY HH:mm:ss ZZ') }}</pubDate>
-    <lastBuildDate>{{ data.timestamp | formatDate('ddd, DD MMM YYYY HH:mm:ss ZZ') }}</lastBuildDate>
+    <pubDate>{% set newestEpisode = podcast | sort(true, false, 'date') | first %}{{ newestEpisode.date | dateToRfc822('Europe/London') }}</pubDate>
+    <lastBuildDate>{{ data.timestamp | dateToRfc822('Europe/London') }}</lastBuildDate>
     <link>https://www.globe.church/podcast/talks</link>
     <image>
       <url>https://www.globe.church/assets/img/globe-talks-cover.jpg</url>
@@ -33,7 +33,7 @@ eleventyExcludeFromCollections: true
     <item>{% set authorDetails = episode.author | authorLookup(people) %}
       <title>Globe Talks: {{ episode.title }}</title>
       <description>{{ episode.content | striptags | truncate(250)| entEncode | safe }}</description>
-      <pubDate>{{ episode.date | formatDate('ddd, DD MMM YYYY HH:mm:ss ZZ') }}</pubDate>
+      <pubDate>{{ episode.date | dateToRfc822('Europe/London') }}</pubDate>
       <link>https://www.globe.church/podcast/talks/{{ episode.slug }}</link>
       <guid>https://www.globe.church/podcast/talks/{{ episode.slug }}</guid>
       <enclosure url="{{ episode.podcast_data.url }}" length="{{ episode.podcast_data.filesize }}" type="audio/mpeg" />

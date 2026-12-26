@@ -3,7 +3,7 @@
   <div class="calMonth__aside">
     <div class="calMonth__header">
       <h2 class="calMonth__title glbHeading mt-8">
-        {{ month.key | formatDate('MMMM') }}
+        {{ month.key | globeDate('MMMM') }}
       </h2>
 
       {% set grid = month.key | monthGrid(month.events) %}
@@ -22,7 +22,7 @@
         id="date-{{ event.startDate | formatDate }}"
         class="calMonth__dayHeading py-2 px-4 text-lg text-black font-bold border-b col-span-full"
       >
-        {{ event.startDate | formatDate('dddd Do MMMM') }}
+        {{ event.startDate | globeDate('dddd D MMMM') }}
       </h3>
       {% set d = event.startDate | formatDate %}
     {% endif %}
@@ -50,7 +50,11 @@
         <date class="flex gap-2 items-start">
           {% svgIcon "clock", "shrink-0 h-4 w-4 mt-1", "Event time" %}
           <span>
-            <date itemprop="startDate" content="{{ event.startDate }}">{{ event.startDate | formatDate('h:mma') }}</date> – <date itemprop="startDate" content="{{ event.endDate }}">{{ event.endDate | formatDate('h:mma') }}</date> ({{ event.duration }})
+            {% if event.allDay %}
+              <date itemprop="startDate" content="{{ event.startDate }}">All day</date>
+            {% else %}
+              <date itemprop="startDate" content="{{ event.startDate }}">{{ event.startDate | formatTime }}</date> to <date itemprop="endDate" content="{{ event.endDate }}">{{ event.endDate | formatTime }}</date> ({{ event.duration }})
+            {% endif %}
           </span>
         </date>
 
