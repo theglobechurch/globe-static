@@ -1,9 +1,13 @@
+/* Padding sits outside glbContainer so the max width matches the page header and footer */
 .contact {
   margin-block: 3rem;
   padding-inline: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
+
+  .contact__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
 
   /* The "New to Globe?" panel reuses the joinOnSunday block */
   /* Sits under the card grid, so match its inset */
