@@ -5,6 +5,7 @@ import {
   IMAGE_CACHE_OPTIONS,
   PLACEHOLDER_IMAGE_PATH,
   SOCIAL_IMAGE_FALLBACK_URL,
+  cropToRatio,
 } from "./11ty.image-config.js";
 
 // Builds the responsive <picture>/<img> markup for a single source image.
@@ -42,14 +43,7 @@ async function buildRwdImg(src, alt, widths, cssClasses, sizes, lazy, aspectRati
         directory: ".imgCache/cropped",
         removeUrlQueryParams: false,
       },
-      transform: async (sharp) => {
-        const meta = await sharp.metadata();
-        const cropHeight = Math.round(meta.width * (ratioH / ratioW));
-        return sharp.resize(meta.width, cropHeight, {
-          fit: "cover",
-          position: "center",
-        });
-      }
+      transform: cropToRatio(ratioW, ratioH),
     };
 
     const cropped = await eleventyImage(src, cropOptions);

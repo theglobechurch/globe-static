@@ -7,7 +7,8 @@ permalink: "resources/{{ preaching.slug }}/index.html"
 layout: layouts/base.njk
 eleventyComputed:
   title: "{{ preaching.title }}"
-  description: "{{ preaching.content | striptags }}"
+  description: "{{ preaching.description }}"
+  featuredImage: "{{ preaching.sermonImage }}"
 ---
 
 {% set authorDetails = preaching.author | authorLookup(people) %}
@@ -15,9 +16,9 @@ eleventyComputed:
 
 <main class="mt-12 px-4">
   <header class="mx-auto lg:container mb-4">
-    {% if series.artwork_url %}
+    {% if preaching.sermonImage %}
       <div class="sm:aspect-[16/7] w-full sm:bg-cover sm:bg-center sm:overflow-hidden sm:relative">
-        {% rwdImg series.artwork_url, "", [550, 1024, 1512, 2056], "sm:inset-0 w-full h-full sm:absolute sm:object-cover", "100vw" %}
+        {% rwdImg preaching.sermonImage, "", [550, 1024, 1512, 2056], "sm:inset-0 w-full h-full sm:absolute sm:object-cover", "100vw" %}
 
         <div class="px-4 pt-4 sm:absolute sm:inset-0 bg-gradient-to-b from-transparent via-cream/20 to-cream sm:flex sm:flex-col sm:justify-end sm:items-start">
 

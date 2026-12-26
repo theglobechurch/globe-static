@@ -18,3 +18,16 @@ export const IMAGE_CACHE_OPTIONS = {
 // failing the entire build.
 export const PLACEHOLDER_IMAGE_PATH = "./src/_assets/img/passThrough/placeholder/1.jpg";
 export const SOCIAL_IMAGE_FALLBACK_URL = "/_assets/img/the-globe-church-og.jpg";
+
+// eleventy-img transform that centre-crops an image to the given ratio
+// (e.g. cropToRatio(16, 9), cropToRatio(1, 1)) at the width being generated.
+// A resize in a transform replaces eleventy-img's own resize, so this must
+// use the target width it is given rather than the source width.
+export const cropToRatio = (ratioW, ratioH) => async (sharp, target = {}) => {
+  const width = target.width || (await sharp.metadata()).width;
+  const cropHeight = Math.round(width * (ratioH / ratioW));
+  return sharp.resize(width, cropHeight, {
+    fit: "cover",
+    position: "center",
+  });
+};
