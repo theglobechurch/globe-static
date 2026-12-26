@@ -60,11 +60,6 @@
     border-bottom: 1px solid currentColor;
   }
 
-  /* card-grid is three-up, which suits three contact cards */
-  .card__content p {
-    text-wrap: pretty;
-  }
-
   /* card-grid is two-up between 480px and 640px: let the third card fill its row */
   .contact__socialCard {
     @media (min-width: 480px) and (max-width: 639px) {
@@ -112,29 +107,8 @@
   .contact__social {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.25rem;
     padding: 0;
     list-style: none;
-
-    a {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--text);
-      text-decoration: underline;
-      text-decoration-color: transparent;
-      text-underline-offset: 0.2rem;
-      transition: color 0.25s, text-decoration-color 0.25s;
-
-      &:hover {
-        color: var(--sockeye-orange);
-        text-decoration-color: currentColor;
-      }
-    }
-
-    svg {
-      width: 1.5rem;
-      height: 1.5rem;
-    }
   }
 }

@@ -18,7 +18,7 @@
     <div x-ref="content" class="dialog__content"></div>
 
     <div class="dialog__footer" x-show="canShare" x-cloak>
-      <button type="button" class="iconLink" @click="share()">
+      <button type="button" class="iconLink iconLink--animate" @click="share()">
         {% svgIcon "share", "" %}
         <span>Share</span>
       </button>

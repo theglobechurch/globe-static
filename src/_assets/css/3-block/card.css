@@ -29,6 +29,10 @@
     gap: 1rem;
     flex-direction: column;
     flex-grow: 1;
+
+    p {
+      text-wrap: pretty;
+    }
   }
 
   .card__title {

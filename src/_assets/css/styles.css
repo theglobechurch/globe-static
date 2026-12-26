@@ -10,6 +10,7 @@
 @import "2-utilities/index.css";
 
 /* BLOCKS */
+@import "3-block/iconLink.css"; /* first: other blocks override it in context */
 @import "3-block/header.css";
 @import "3-block/homeHeader.css";
 @import "3-block/joinOnSunday.css";

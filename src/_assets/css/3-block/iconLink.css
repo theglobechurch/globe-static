@@ -1,0 +1,41 @@
+.iconLink {
+  text-decoration: none;
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  color: var(--text);
+  margin-top: 0.5rem;
+
+  span {
+    text-underline-offset: 0.2rem;
+    text-decoration: underline;
+    transition: all 0.3s ease;
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--text);
+    display: inline-block;
+    transition: all 0.3s ease;
+  }
+
+  &:hover span {
+    text-decoration-color: var(--sockeye-orange);
+  }
+}
+
+/* Nudges the icon on hover; contexts like the dialog set their own direction */
+.iconLink--animate:hover svg {
+  transform: translateX(0.25rem);
+}
+
+/* Larger icon on wider screens, e.g. the home page header and contact social links */
+.iconLink--med {
+  @media (min-width: 675px) {
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+}
