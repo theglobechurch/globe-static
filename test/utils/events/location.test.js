@@ -1,5 +1,5 @@
 import { expect, describe, test } from '@jest/globals';
-import { parseLocation } from '../../src/_utils/eventLocation';
+import { parseLocation } from '../../../src/_utils/events/location';
 
 describe('Parse event location', () => {
   test('Handles no location', () => {
