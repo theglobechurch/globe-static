@@ -1,0 +1,26 @@
+.button {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  background-color: var(--petrel-blue);
+  color: var(--white);
+  text-decoration: none;
+  transition: background-color 0.25s;
+
+  &:hover {
+    background-color: var(--sockeye-orange);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sockeye-orange);
+    outline-offset: 2px;
+  }
+}
+
+.button--orange {
+  background-color: var(--sockeye-orange);
+
+  &:hover {
+    background-color: var(--petrel-blue);
+  }
+}

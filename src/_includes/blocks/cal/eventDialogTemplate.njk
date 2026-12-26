@@ -10,7 +10,8 @@
     {% include 'blocks/cal/eventMeta.njk' %}
   </div>
 
-  {% include 'blocks/cal/eventMap.njk' %}
+  {% set venue = event.venue %}
+  {% include 'blocks/venueMap.njk' %}
 
   {% if event.body %}
     <div class="prose prose-globeBlue">

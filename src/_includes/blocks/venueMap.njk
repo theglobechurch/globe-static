@@ -1,0 +1,19 @@
+{# Static venue map. Expects `venue`: { name, address, mapQuery, map: { src, width, height } } #}
+{% if venue and venue.map %}
+<figure class="venueMap">
+  <a class="venueMap__link" href="{% mapUrl venue.mapQuery %}" target="_blank" rel="noopener">
+    <img
+      src="{{ venue.map.src }}"
+      width="{{ venue.map.width }}"
+      height="{{ venue.map.height }}"
+      alt="Map showing {{ venue.name }}, {{ venue.address }}"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="venueMap__pin" aria-hidden="true"></span>
+  </a>
+  <figcaption class="venueMap__credit">
+    Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>
+  </figcaption>
+</figure>
+{% endif %}

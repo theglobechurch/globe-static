@@ -20,5 +20,8 @@
 @import "3-block/dialog.css";
 @import "3-block/venue.css";
 @import "3-block/venueMap.css";
+@import "3-block/badge.css";
+@import "3-block/button.css";
+@import "3-block/contact.css";
 
 /* EXCEPTIONS */

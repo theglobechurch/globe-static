@@ -1,3 +1,82 @@
 ---
 pagePosition: bottom
 ---
+
+<div class="contact glbContainer">
+
+  <section class="contact__section" aria-labelledby="contact-touch">
+    <h2 class="contact__heading glbHeading" id="contact-touch">Get in touch</h2>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card__content">
+          <h3 class="card__title">Email us</h3>
+          <p>Questions about the church, Sundays, or anything else: drop us a line.</p>
+          <a class="card__action" href="mailto:{{ meta.email }}">{{ meta.email }}</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__content">
+          <h3 class="card__title">Join us on Sunday</h3>
+          {% if meta.service.overrides %}
+          <span class="badge">Gathering change</span>
+          {% endif %}
+          <p>{{ meta.service.time }} at {{ meta.service.locationName }}, a few minutes' walk from {{ meta.service.underground }}.</p>
+          <p class="contact__actions">
+            <a class="card__action" href="/sundays">Plan your visit</a>
+            <a class="card__action" href="{% mapUrl meta.service.fullAddress %}" target="_blank" rel="noopener">See a map</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="card contact__socialCard">
+        <div class="card__content">
+          <h3 class="card__title">Social media</h3>
+          <p>Stay connected by following us online.</p>
+          <ul class="contact__social" role="list">
+            <li>
+              <a href="https://instagram.com/{{ meta.instagram }}" target="_blank" rel="noopener">
+                {% svgIcon "instagram", "", "" %}<span>Instagram</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://youtube.com/{{ meta.youtube }}" target="_blank" rel="noopener">
+                {% svgIcon "youtube", "", "" %}<span>YouTube</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact__newcomers joinOnSunday">
+      <div class="joinOnSunday__img">
+        {% rwdImg "./src/_assets/img/core/walking-contact.jpg",
+        "", [330, 550, 1024], "", "(min-width: 640px) 50vw, 100vw" %}
+      </div>
+
+      <div class="joinOnSunday__body">
+        <h3 class="glbHeading">New to Globe?</h3>
+        <p>We'd love to meet you. Whether you've been coming along for a few weeks or you're just thinking about it, let us know you're new and we'll help you get connected.</p>
+        <p>
+          <a class="button button--orange" href="{{ meta.newToGlobeForm }}" target="_blank" rel="noopener">
+            Let us know you're new
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact__section contact__office" aria-labelledby="contact-office">
+    <div class="contact__officeInfo">
+      <h2 class="contact__heading glbHeading" id="contact-office">The Globe Office</h2>
+      <address class="contact__address">{{ meta.registeredAddress }}</address>
+      <p>Open {{ meta.office.hours }}.</p>
+    </div>
+
+    {% set venue = meta.office %}
+    {% include 'blocks/venueMap.njk' %}
+  </section>
+
+</div>

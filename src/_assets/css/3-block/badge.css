@@ -1,0 +1,12 @@
+/* Small uppercase label, e.g. "Gathering change" */
+.badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background-color: var(--sockeye-orange);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}

@@ -1,22 +1,25 @@
 .venueMap {
-  max-width: 600px;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background-color: var(--cream-burnt);
 
   .venueMap__link {
     position: relative;
     display: block;
-    overflow: hidden;
-    border-radius: 0.375rem;
-    background-color: var(--cream-burnt);
+    height: 100%;
 
     img {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
     }
 
     &:focus-visible {
       outline: 2px solid var(--sockeye-orange);
-      outline-offset: 2px;
+      outline-offset: -2px;
     }
   }
 
@@ -33,10 +36,17 @@
     box-shadow: 0 0.125rem 0.5rem color-mix(in srgb, var(--text) 40%, transparent);
   }
 
+  /* Attribution sits over the bottom-right corner of the map */
   .venueMap__credit {
-    margin-top: 0.25rem;
-    font-size: 0.75rem;
-    opacity: 0.7;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0.125rem 0.375rem;
+    border-top-left-radius: 0.25rem;
+    background-color: color-mix(in srgb, var(--white) 75%, transparent);
+    color: var(--text);
+    font-size: 0.6875rem;
+    line-height: 1.4;
 
     a {
       color: inherit;
