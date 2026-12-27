@@ -1,0 +1,67 @@
+/* Half image, half text panel, e.g. "Join us this Sunday", team pages, "New to Globe?" */
+.splitPanel {
+  display: grid;
+  /* Lines up with card grids; vertical spacing comes from the region or flow around it */
+  margin-inline: 1rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .splitPanel__media {
+    position: relative;
+    min-height: 200px;
+    overflow: hidden;
+
+    @media (min-width: 640px) {
+      min-height: 400px;
+    }
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .splitPanel__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background-color: var(--cream-burnt);
+
+    @media (min-width: 640px) {
+      padding: 2rem;
+    }
+
+    p {
+      max-width: 32rem;
+      text-wrap: pretty;
+    }
+  }
+
+  .splitPanel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+  }
+}
+
+/* Pulls up over the home header. The extra -2rem offsets the region's 3rem, keeping the original position */
+.splitPanel--hero {
+  /* Paints the whole panel above the header image it overlaps, not just the positioned photo */
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .splitPanel--hero {
+    margin-top: calc(-10% - 2rem);
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+}

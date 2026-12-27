@@ -13,8 +13,8 @@ eleventyComputed:
 
 {% set authorDetails = post.author | authorLookup(people) %}
 
-<main class="mt-12 px-4">
-  <header class="mx-auto lg:container mb-4">
+<main class="region">
+  <header class="glbContainer mb-4">
     {% if post.featured_media %}
     <div
       class="sm:aspect-[16/7] w-full sm:bg-cover sm:bg-center sm:overflow-hidden sm:relative"

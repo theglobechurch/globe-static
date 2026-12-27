@@ -1,0 +1,13 @@
+/* Quiet inline link: body-coloured text with an orange underline that fades on hover */
+.textLink {
+  color: var(--petrel-blue);
+  text-decoration-color: var(--sockeye-orange);
+  text-underline-offset: 0.2rem;
+  transition: text-decoration-color 0.3s ease;
+
+  /* Fade the underline out rather than removing it, which can't be animated */
+  &:hover {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+  }
+}

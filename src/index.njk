@@ -29,48 +29,47 @@ eleventyComputed:
   </div>
 </section>
 
-<main class="p-4">
-  <section class="glbContainer">
-    <div class="joinOnSunday joinOnSunday--twoThirds">
-      <div
-        class="joinOnSunday__img block relative min-h-[200px] sm:min-h-[400px] w-full bg-cover bg-center text-white overflow-hidden"
-      >
-        {% rwdImg "./src/_assets/img/core/the-globe-church-at-ark-academy.jpg", "Sunday service at The Globe Church", [330, 550, 1024, 1500], "block h-full w-full inset-0 absolute object-cover", "(min-width: 640px) 590px, calc(100vw - 4rem)" %}
-      </div>
-
-      <div class="joinOnSunday__body p-4 flex flex-col justify-center">
-        <h2 class="heading">Join us this Sunday</h2>
-
-        <div class="max-w-lg wrap-pretty mt-2">
-          {% if meta.service.overrides %}
-          <span
-            class="rounded bg-[#dd7f67] px-2 py-1 mb-2 text-xs text-black inline-block uppercase font-bold"
-          >
-            gathering change
-          </span>
-          {% endif %} {{ meta.sundays | safe }}
+<main>
+  <section class="region">
+    <div class="glbContainer">
+      <div class="splitPanel splitPanel--hero">
+        <div class="splitPanel__media">
+          {% rwdImg "./src/_assets/img/core/the-globe-church-at-ark-academy.jpg", "Sunday service at The Globe Church", [330, 550, 1024, 1500], "", "(min-width: 640px) 590px, calc(100vw - 4rem)" %}
         </div>
-        <p class="mt-4">
-          <a
-            href="/sundays"
-            class="px-2 py-1 mr-2 rounded bg-blue text-white no-underline transition-colors hover:bg-orange"
-            >Find out more</a
-          >
-          <a
-            href="{% mapUrl meta.service.fullAddress %}"
-            class="text-blue decoration-orange"
-            target="_blank"
-            rel="noopener"
-            >See a map</a
-          >
-        </p>
+
+        <div class="splitPanel__body">
+          <h2 class="heading">Join us this Sunday</h2>
+
+          <div>
+            {% if meta.service.overrides %}
+            <span class="badge badge--light mb-2">gathering change</span>
+            {% endif %} {{ meta.sundays | safe }}
+          </div>
+
+          <p class="splitPanel__actions">
+            <a href="/sundays" class="button button--small">Find out more</a>
+            <a
+              href="{% mapUrl meta.service.fullAddress %}"
+              class="textLink"
+              target="_blank"
+              rel="noopener"
+              >See a map</a
+            >
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  {% include 'blocks/cal/eventsUpcoming.njk' %}
+  <section class="region">
+    <div class="glbContainer">
+      {% include 'blocks/cal/eventsUpcoming.njk' %}
+    </div>
+  </section>
 
-  <div class="mx-auto lg:container mb-4">
-    {% include 'blocks/latestSermon.njk' %}
-  </div>
+  <section class="region">
+    <div class="glbContainer">
+      {% include 'blocks/latestSermon.njk' %}
+    </div>
+  </section>
 </main>

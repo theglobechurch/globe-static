@@ -4,15 +4,15 @@ eventsFuture | eventsTagged(eventFilter) | eventsSort | limit(4) %} {% endif %}
 <!-- No events to display -->
 {% else %}
 
-<section class="m-4 border border-cream lg:container mx-auto sm:my-8">
-  <div class="sectionHeader sectionHeader--inset">
+<section class="flow">
+  <div class="sectionHeader">
     <h2 class="heading">Upcoming events</h2>
-    <a href="/calendar" class="sectionHeader__link"
-      >See the church calendar</a
-    >
+    <a href="/calendar" class="textLink">
+      See the church calendar
+    </a>
   </div>
 
-  <div class="p-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="card-grid card-grid--four">
     {% if eventFilter and taggedEvents %} {% for event in taggedEvents %} {%
     include 'blocks/cal/simpleEvent.njk' %} {% endfor %} {% else %} {% set
     featuredEvent = events | eventsFuture | eventsFeatured | eventsSort |

@@ -3,17 +3,17 @@
 <a
   href="{{ event.url }}"
   {% if dialogId %}data-event-dialog="{{ dialogId }}"{% endif %}
-  class="w-full text-blue group no-underline transition-colors bg-orange/10 p-4 first:bg-blue/10 hover:bg-orange/20 hover:first:bg-blue/20">
-
-  <p class="text-sm flex gap-2 items-center">
-    {% svgIcon "icon-calendar", "shrink-0 h-4 w-4", "Date" %}
-    <span>{{ event.startDate | globeDate }}{% if not event.allDay %} at {{ event.startDate | formatTime }}{% endif %}</span>
-  </p>
-
-  <strong class="block mb-2">{{ event.title }}</strong>
-  <span class="underline group-hover:no-underline">
-    More information
-  </span>
+  class="card card--link card--text card--highlightFirst">
+  <div class="card__content">
+    <div class="card__header">
+      <p class="card__meta">
+        {% svgIcon "icon-calendar", "", "Date" %}
+        <span>{{ event.startDate | globeDate }}{% if not event.allDay %} at {{ event.startDate | formatTime }}{% endif %}</span>
+      </p>
+      <p class="card__title">{{ event.title }}</p>
+    </div>
+    <p class="card__action">More information</p>
+  </div>
 </a>
 
 {% if dialogId %}

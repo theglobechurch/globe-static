@@ -1,0 +1,10 @@
+/* Section heading over a full-width rule, with an optional .textLink on the right */
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding: 0 1rem 1rem;
+  border-bottom: 1px solid currentColor;
+}

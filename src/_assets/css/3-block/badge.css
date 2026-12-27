@@ -10,3 +10,9 @@
   font-weight: 700;
   text-transform: uppercase;
 }
+
+/* Lighter orange with dark text, e.g. "Gathering change" on the home page */
+.badge--light {
+  background-color: color-mix(in srgb, var(--sockeye-orange) 80%, white);
+  color: var(--text);
+}

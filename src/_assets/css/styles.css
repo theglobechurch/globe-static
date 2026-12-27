@@ -7,6 +7,8 @@
 @import "1-composition/container.css";
 @import "1-composition/card-grid.css";
 @import "1-composition/sidebar-layout.css";
+@import "1-composition/region.css";
+@import "1-composition/flow.css";
 
 /* UTILITIES */
 @import "2-utilities/index.css";
@@ -15,7 +17,7 @@
 @import "3-block/iconLink.css"; /* first: other blocks override it in context */
 @import "3-block/header.css";
 @import "3-block/homeHeader.css";
-@import "3-block/joinOnSunday.css";
+@import "3-block/splitPanel.css";
 @import "3-block/avatarList.css";
 @import "3-block/card.css";
 @import "3-block/calMonth.css";
@@ -27,6 +29,7 @@
 @import "3-block/button.css";
 @import "3-block/contact.css";
 @import "3-block/heading.css";
+@import "3-block/textLink.css";
 @import "3-block/sectionHeader.css";
 @import "3-block/footer.css";
 @import "3-block/values.css";

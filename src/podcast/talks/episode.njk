@@ -13,8 +13,8 @@ eleventyComputed:
 
 {% set authorDetails = episode.author | authorLookup(people) %}
 
-<main class="mt-12 px-4">
-  <header class="mx-auto lg:container mb-4">
+<main class="region">
+  <header class="glbContainer mb-4">
     <div class="sm:aspect-[16/7] w-full sm:bg-cover sm:bg-center sm:overflow-hidden sm:relative">
       {% rwdImg featuredImage, "", [550, 1024, 1512, 2056], "sm:inset-0 w-full h-full sm:absolute sm:object-cover", "100vw" %}
 
@@ -34,7 +34,7 @@ eleventyComputed:
     </div>
   </header>
 
-  <div class="mx-auto lg:container">
+  <div class="glbContainer">
 
     <div class="md:flex gap-4 px-4 mb-4">
       {% if episode.date %}
@@ -69,8 +69,8 @@ eleventyComputed:
 
 </main>
 
-<section class="mt-12 px-4">
-  <div class="mx-auto lg:container mb-4">
+<section class="region">
+  <div class="glbContainer mb-4">
 
     {% include 'blocks/latestSermon.njk' %}
 

@@ -33,6 +33,18 @@
     p {
       text-wrap: pretty;
     }
+
+    /* Keeps the action on the bottom edge, so actions line up across a row of cards */
+    > .card__action {
+      margin-top: auto;
+    }
+  }
+
+  /* Groups small details with the title so they read as one unit, e.g. an event's date and name */
+  .card__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
   }
 
   .card__title {
@@ -40,11 +52,35 @@
     text-transform: uppercase;
   }
 
+  /* Small detail line, e.g. an event's date and time */
+  .card__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+
+    svg {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
   .card__action {
     color: var(--sockeye-orange);
     text-decoration: underline;
     transition: color 0.25s;
   }
+}
+
+/* Text-only card, e.g. upcoming events: without an image above, uppercase titles are too loud */
+.card--text .card__title {
+  text-transform: none;
+}
+
+/* Tints the card when it comes first in its list, e.g. the next upcoming event (or the featured one) */
+.card--highlightFirst:first-child .card__content {
+  background-color: color-mix(in srgb, var(--petrel-blue) 10%, var(--cream));
 }
 
 .card--link {

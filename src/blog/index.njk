@@ -40,9 +40,9 @@ featuredImage: ./src/_assets/img/core/blog.jpg
   </div>
 </header>
 
-<main class="mt-12 px-4">
+<main class="region">
 
-  <div class="m-4 mx-auto lg:container grid gap-4 scroll-mt-4 lg:scroll-mt-12" id="posts">
+  <div class="my-4 glbContainer grid gap-4 scroll-mt-4 lg:scroll-mt-12" id="posts">
     {% for item in pagination.items %}
       {% set authorDetails = item.author | authorLookup(people) %}
       <a href="/blog/{{ item.slug }}" class="w-full text-blue group no-underline transition-colors bg-lark-green/10 p-4 hover:bg-lark-green/20">
@@ -73,7 +73,7 @@ featuredImage: ./src/_assets/img/core/blog.jpg
     {% endfor %}
   </div>
 
-  <nav class="m-4 mx-auto lg:container">
+  <nav class="my-4 glbContainer">
     <ol class="p-4 flex gap-2 sm:gap-4 justify-between">
       <li class="flex gap-2 sm:gap-4">
         {% if pagination.pages | length > 9 %}
