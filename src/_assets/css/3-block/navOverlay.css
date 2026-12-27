@@ -1,0 +1,91 @@
+.navOverlay {
+  background-color: var(--petrel-blue);
+  inset: 0;
+  position: fixed;
+  z-index: 20;
+  display: flex;
+
+  @media screen and (min-width: 640px) {
+    background-color: color-mix(in srgb, var(--petrel-blue) 95%, transparent);
+    left: auto;
+    width: 320px;
+  }
+}
+
+/* Menu open and close: Alpine adds these during x-transition */
+.navOverlay--animating {
+  transition:
+    opacity var(--transition-duration-slow) ease-in-out,
+    transform var(--transition-duration-slow) ease-in-out;
+}
+
+.navOverlay--offscreen {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navOverlay--offscreen {
+    transform: none;
+  }
+}
+
+.navOverlay__nav {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem;
+  margin-top: 3.75rem;
+
+  @media screen and (min-width: 640px) {
+    width: 320px;
+    text-align: right;
+  }
+}
+
+.navOverlay__links {
+  display: grid;
+  flex-grow: 1;
+  gap: 1rem;
+}
+
+.navOverlay__link {
+  color: var(--cream);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  transition: all var(--transition-duration) ease;
+  text-underline-offset: 0;
+  text-decoration-color: var(--petrel-blue);
+
+  &:hover {
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.13rem;
+    text-underline-offset: 0.3rem;
+    text-decoration-color: var(--cream);
+  }
+}
+
+.navOverlay__gathering {
+  background-color: var(--lark-green);
+  color: var(--petrel-blue);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Follows the nav's text alignment: centred, then right-aligned from 640px */
+  align-items: center;
+  gap: 0.5rem;
+  --textLink-underline: var(--petrel-blue);
+
+  @media screen and (min-width: 640px) {
+    align-items: flex-end;
+  }
+}
+
+.navOverlay__gatheringTitle {
+  font-weight: 700;
+}

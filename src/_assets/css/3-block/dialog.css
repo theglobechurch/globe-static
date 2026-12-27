@@ -17,7 +17,7 @@
   &[open] {
     display: flex;
     flex-direction: column;
-    animation: dialogIn 0.2s ease-out;
+    animation: dialogIn var(--transition-duration-slow) ease-out;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,7 @@
 .calMonth {
   /* Wide enough for the subscribe link to sit on one line */
   --sidebar-width: 272px;
-  /* Clears the fixed .topBar logo (header.css: 75px tall, pulled up 0.875rem) */
+  /* Clears the fixed .topBar logo (topBar.css: 75px tall, pulled up 0.875rem) */
   --calMonth-offset: 5rem;
 
   .calMonth__header {

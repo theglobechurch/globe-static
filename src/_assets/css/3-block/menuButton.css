@@ -1,0 +1,69 @@
+.menuButton {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--white);
+  color: var(--text);
+  padding: 0.25rem 0.75rem 0.25rem 1rem;
+  border-radius: 2rem;
+  text-decoration: none;
+  transition: all var(--transition-duration) ease;
+  min-width: 105px;
+  z-index: 21;
+
+  &:hover {
+    background: var(--sockeye-orange);
+    color: var(--white);
+    transform: scale(1.05);
+
+    i {
+      background: var(--white);
+    }
+  }
+
+  i {
+    background: var(--text);
+    border-radius: 0.25rem;
+    height: 0.15rem;
+    position: absolute;
+    transition: all var(--transition-duration) cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+  }
+}
+
+.menuButton__icon {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 1.25rem;
+  width: 1.25rem;
+
+  i:nth-child(1) {
+    transform: translateY(-0.3rem);
+  }
+
+  i:nth-child(3) {
+    transform: translateY(0.3rem);
+  }
+}
+
+.menuButton__text {
+  display: block;
+  text-transform: uppercase;
+  width: 100%;
+  text-align: center;
+}
+
+.menuButton--open .menuButton__icon {
+  i:nth-child(1) {
+    transform: translateY(0) rotate(45deg);
+  }
+
+  i:nth-child(2) {
+    opacity: 0;
+  }
+
+  i:nth-child(3) {
+    transform: translateY(0) rotate(-45deg);
+  }
+}

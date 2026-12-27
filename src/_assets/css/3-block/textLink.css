@@ -1,7 +1,10 @@
-/* Quiet inline link: body-coloured text with an orange underline that fades on hover */
+/*
+ * Quiet inline link: body-coloured text with an underline that fades on hover.
+ * Contexts can set --textLink-underline; overriding the colour directly would also block the hover fade.
+ */
 .textLink {
   color: var(--petrel-blue);
-  text-decoration-color: var(--sockeye-orange);
+  text-decoration-color: var(--textLink-underline, var(--sockeye-orange));
   text-underline-offset: 0.2rem;
   transition: text-decoration-color var(--transition-duration) ease;
 

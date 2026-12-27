@@ -1,0 +1,85 @@
+.topBar {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0 1rem;
+  margin-top: -0.875rem;
+  margin-left: auto;
+  margin-right: auto;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  /* Magic number to beat tailwind */
+  z-index: 21;
+
+  svg {
+    color: var(--text);
+    width: 200px;
+    height: 75px;
+    z-index: 1;
+  }
+}
+
+/* The overlay covers the full width on phones, so the logo sits on blue */
+.topBar--navOpen svg {
+  color: var(--white);
+
+  @media screen and (min-width: 640px) {
+    color: var(--text);
+  }
+}
+
+.topBar__coreNav {
+  display: flex;
+  align-items: center;
+}
+
+.topBar__link {
+  display: none;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--text);
+  animation: fadeOut linear;
+  animation-timeline: scroll(root);
+  animation-range: 0px 200px;
+  animation-fill-mode: both;
+  padding: 0.25rem 0.75rem;
+  transition: all var(--transition-duration) ease;
+  border-radius: 2rem;
+  filter: drop-shadow(0 0 8px var(--white));
+
+  @media screen and (min-width: 640px) {
+    display: block;
+  }
+
+  &:nth-child(1) {
+    margin-right: -0.25rem;
+  }
+
+  &:nth-child(2) {
+    margin-right: 0.25rem;
+  }
+
+  .page-home & {
+    color: var(--white);
+    filter: drop-shadow(0 0 8px var(--text));
+  }
+}
+
+/* Same specificity as the .page-home rule, so it must come after it */
+.topBar__link:hover {
+  filter: none;
+  background: var(--white);
+  color: var(--text);
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
