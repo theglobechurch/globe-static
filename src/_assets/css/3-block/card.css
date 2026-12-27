@@ -55,14 +55,16 @@
   /* Small detail line, e.g. an event's date and time */
   .card__meta {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.5rem;
     font-size: 0.875rem;
 
+    /* Centred on the first line, so it stays there when the text wraps */
     svg {
       flex-shrink: 0;
       width: 1rem;
       height: 1rem;
+      margin-block: calc((1lh - 1rem) / 2);
     }
   }
 
