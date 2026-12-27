@@ -9,6 +9,7 @@
 @import "1-composition/sidebar-layout.css";
 @import "1-composition/region.css";
 @import "1-composition/flow.css";
+@import "1-composition/inset.css";
 
 /* UTILITIES */
 @import "2-utilities/index.css";
@@ -18,6 +19,7 @@
 @import "3-block/header.css";
 @import "3-block/homeHeader.css";
 @import "3-block/splitPanel.css";
+@import "3-block/promo.css";
 @import "3-block/avatarList.css";
 @import "3-block/card.css";
 @import "3-block/calMonth.css";

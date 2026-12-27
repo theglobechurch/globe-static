@@ -1,0 +1,4 @@
+/* 1rem inset around content, lining it up with card grids under a .sectionHeader */
+.inset {
+  padding: 1rem;
+}

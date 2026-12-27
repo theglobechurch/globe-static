@@ -7,17 +7,13 @@
   <a href="/preaching#allSeries" class="textLink">All preaching</a>
 </div>
 
-<div class="px-4 pt-4">
-    <a href="/resources/{{ latestSermon.slug }}" class="relative block lg:container mx-auto mb-4 w-full bg-cover bg-center min-h-[250px] text-white overflow-hidden group">
-    {% rwdImg latestSermon.sermonImage, "", [550, 1024, 1512, 2056], "inset-0 w-full h-full absolute object-cover", "100vw" %}
-    <div class="absolute inset-0 flex flex-col justify-end items-start bg-blue/50 p-4 transition-colors group-hover:bg-blue/20">
-      <p class="text-lg">
-        Listen back to the latest sermon
-      </p>
-      <p class="text-2xl font-bold uppercase">
-        {{ latestSermon.title }}
-      </p>
-      <span class="button button--small mt-2">Listen now</span>
+<div class="inset">
+  <a href="/resources/{{ latestSermon.slug }}" class="promo">
+    {% rwdImg latestSermon.sermonImage, "", [550, 1024, 1512, 2056], "", "100vw" %}
+    <div class="promo__body">
+      <p class="promo__intro">Listen back to the latest sermon</p>
+      <p class="promo__title">{{ latestSermon.title }}</p>
+      <span class="promo__action button button--small">Listen now</span>
     </div>
   </a>
 </div>

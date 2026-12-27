@@ -16,8 +16,8 @@ eleventyComputed:
 {% set sermons = series | sermonsInSeries(preaching) | sort(true, true, 'sermonDate') %}
 {% endif %}
 
-<main class="mt-16 px-4">
-  <header class="m-4 mx-auto lg:container">
+<main class="region">
+  <header class="glbContainer mb-4">
     {% if series.artwork_url %}
       <div class="sm:aspect-[16/7] w-full sm:bg-cover sm:bg-center sm:overflow-hidden sm:relative">
         {% rwdImg series.artwork_url, "", [550, 1024, 1512, 2056], "sm:inset-0 w-full h-full sm:absolute sm:object-cover", "100vw" %}
@@ -66,7 +66,7 @@ eleventyComputed:
     {% endif %}
   </header>
 
-  <div class="m-4 mx-auto lg:container flow">
+  <div class="glbContainer my-4 flow">
     <div class="sectionHeader">
       <h2 class="heading">In this series</h2>
     </div>

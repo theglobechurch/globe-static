@@ -89,22 +89,16 @@ eleventyComputed:
 
     <audio class="px-4 mb-4 w-full" src="{{ preaching.sermon_data.url }}" preload="metadata" controls></audio>
 
-    <a href="/preaching/{{ series.slug }}" class="relative block lg:container mx-auto sm:my-8 w-full bg-cover bg-center min-h-[250px] text-white overflow-hidden group">
-      {% rwdImg series.artwork_url, "", [550, 1024, 1512, 2056], "sm:inset-0 w-full h-full sm:absolute sm:object-cover", "100vw" %}
-
-      <div class="absolute inset-0 flex flex-col justify-end items-start bg-blue/50 p-4 transition-colors group-hover:bg-blue/20">
-
-        <p class="text-lg">
-          This recording is part of the series…
-        </p>
-
-        <p class="text-2xl font-bold uppercase">
-          {{ series.title }}
-        </p>
-
-        <span class="mt-2 inline-block px-2 py-1 rounded bg-orange text-white no-underline transition-colors hover:bg-blue">Go to series</span>
-      </div>
-    </a>
+    <div class="inset">
+      <a href="/preaching/{{ series.slug }}" class="promo">
+        {% rwdImg series.artwork_url, "", [550, 1024, 1512, 2056], "", "100vw" %}
+        <div class="promo__body">
+          <p class="promo__intro">This recording is part of the series…</p>
+          <p class="promo__title">{{ series.title }}</p>
+          <span class="promo__action button button--orange button--small">Go to series</span>
+        </div>
+      </a>
+    </div>
 
 
   </div>

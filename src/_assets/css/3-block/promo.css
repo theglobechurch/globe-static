@@ -1,0 +1,55 @@
+/* Image link with a blue wash and text over it, e.g. latest sermon, "part of the series" */
+.promo {
+  position: relative;
+  display: block;
+  min-height: 250px;
+  overflow: hidden;
+  color: var(--white);
+  text-decoration: none;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .promo__body {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 1rem;
+    background-color: color-mix(in srgb, var(--petrel-blue) 50%, transparent);
+    /* Keeps the text readable on light photos, even when the wash lightens on hover */
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--petrel-blue) 60%, transparent),
+      transparent 70%
+    );
+    transition: background-color 0.15s;
+  }
+
+  &:hover .promo__body {
+    background-color: color-mix(in srgb, var(--petrel-blue) 20%, transparent);
+  }
+
+  .promo__intro {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  .promo__title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .promo__action {
+    margin-top: 0.5rem;
+  }
+}
