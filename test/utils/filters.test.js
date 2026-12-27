@@ -70,6 +70,21 @@ describe('Format time', () => {
   });
 });
 
+describe('Entity decode', () => {
+  test('Turns escaped text back into plain text', () => {
+    expect(filters.entDecode('Flood &amp; the next generation')).toBe('Flood & the next generation');
+    expect(filters.entDecode('it&#8217;s')).toBe('it’s');
+  });
+
+  test('Leaves plain text alone', () => {
+    expect(filters.entDecode('Rest & work')).toBe('Rest & work');
+  });
+
+  test('Handles no input', () => {
+    expect(filters.entDecode()).toBe('');
+  });
+});
+
 describe('Events this week', () => {
   test('Only return events happening in current week', () => {
     jest

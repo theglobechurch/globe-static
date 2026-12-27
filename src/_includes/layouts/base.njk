@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" class="scroll-smooth">
   {% set pageTitle %} {% if title %}{{ title | safe }} &middot; {% endif %}{{
-  meta.title }} {% endset %} {% set pageDescription %} {% if description %} {{
-  description }} {% else %} {{ content | striptags | truncate(256) }} {% endif
+  meta.title }} {% endset %} {# Descriptions arrive escaped (computed front matter), raw (plain or JS data)
+  or with HTML entities (stripped content): capture them unescaped, then decode
+  to plain text so the meta tags escape them exactly once #}
+  {% set pageDescription %} {% if description %} {{
+  description | safe }} {% else %} {{ content | striptags | truncate(256) | safe }} {% endif
   %} {% endset %}
   <head>
     <meta charset="utf-8" />
@@ -30,12 +33,12 @@
     />
 
     {% if noindex %}<meta name="robots" content="noindex, nofollow" />{% endif %}
-    <meta name="description" content="{{ pageDescription | trim }}" />
-    <meta itemprop="description" content="{{ pageDescription | trim }}" />
+    <meta name="description" content="{{ pageDescription | entDecode | trim }}" />
+    <meta itemprop="description" content="{{ pageDescription | entDecode | trim }}" />
     <meta property="og:site_name" content="{{ meta.title }}" />
     <meta property="og:title" content="{{ pageTitle | safe | trim }}" />
     <meta property="og:url" content="https://www.globe.church{{ page.url }}" />
-    <meta property="og:description" content="{{ pageDescription | trim }}" />
+    <meta property="og:description" content="{{ pageDescription | entDecode | trim }}" />
     <meta property="og:type" content="website" />
     {% if featuredImage %}
     <meta

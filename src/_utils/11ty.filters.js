@@ -188,6 +188,12 @@ export const filters = {
     return ent.encode(str);
   },
 
+  // Back to plain text, e.g. for text that may or may not already be escaped
+  entDecode: (str) => {
+    if (!str) { return ""; }
+    return ent.decode(String(str));
+  },
+
   includes: (arr, key) => {
     return arr.includes(key)
   },
