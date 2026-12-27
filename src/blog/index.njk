@@ -10,32 +10,24 @@ featuredImage: ./src/_assets/img/core/blog.jpg
 {% set latestPost = posts | limit(1) | first %}
 {% set latestAuthor = latestPost.author | authorLookup(people) %}
 
-<header class="relative">
-
-  <div class="sm:grid sm:grid-cols-2 min-h-[30vh] sm:min-h-[80vh]">
-    <div class="hidden sm:block bg-green text-white">
-    </div>
-
-    <div class="min-h-[30vh] sm:min-h-[auto] bg-[#ccc] relative w-full bg-cover bg-center overflow-hidden">
-      {% rwdImg "./src/_assets/img/core/blog.jpg", "The Globe Church Blog", [330, 550, 1024, 1500, 2560], "block h-full w-full inset-0 absolute object-cover", "50vw" %}
-    </div>
+<header class="landingHeader landingHeader--green">
+  <div class="landingHeader__media">
+    {% rwdImg "./src/_assets/img/core/blog.jpg", "The Globe Church Blog", [330, 550, 1024, 1500, 2560], "landingHeader__image", "50vw" %}
   </div>
 
-  <div class="bg-lark-green">
-    <div class="inset-4 mx-auto lg:container grid items-center sm:bg-transparent sm:absolute">
-      <div class="p-8 sm:px-4 sm:max-w-[40%] text-blue lg:text-lg">
-        <h1 class="heading text-blue lg:text-2xl">Church Blog</h1>
-        <p class="my-4">
-          Throughout the year we invite members of our church family to reflect on topics like what God is teaching them in through our sermon series, things that are happening in the world, and more…
-        </p>
-        <p class="my-4">The latest post is <a class="text-blue" href="/blog/{{ latestPost.slug }}">{{ latestPost.title | safe }}</a> by {{ latestAuthor.name }}</p>
-        <p class="my-4">
-          <a href="#posts" class="text-blue no-underline inline-flex gap-2 items-center group">
-            {% svgIcon "icon-arrowDown", "h-6 w-6 inline-block transition group-hover:translate-y-1" %}
-            <span class="underline hover:no-underline">All posts</span>
-          </a>
-        </p>
-      </div>
+  <div class="landingHeader__body glbContainer">
+    <div class="landingHeader__content flow">
+      <h1 class="heading landingHeader__title">Church Blog</h1>
+      <p>
+        Throughout the year we invite members of our church family to reflect on topics like what God is teaching them in through our sermon series, things that are happening in the world, and more…
+      </p>
+      <p>The latest post is <a class="textLink" href="/blog/{{ latestPost.slug }}">{{ latestPost.title | safe }}</a> by {{ latestAuthor.name }}</p>
+      <p>
+        <a href="#posts" class="iconLink iconLink--down">
+          {% svgIcon "icon-arrowDown" %}
+          <span>All posts</span>
+        </a>
+      </p>
     </div>
   </div>
 </header>

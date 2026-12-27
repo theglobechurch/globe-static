@@ -1,0 +1,21 @@
+/* "Listen on…" podcast app badges: as many equal columns as fit, capped so each stays under 200px */
+.appBadges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 1rem;
+  max-width: calc(3 * 200px + 2rem);
+
+  a {
+    transition: transform var(--transition-duration) ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}

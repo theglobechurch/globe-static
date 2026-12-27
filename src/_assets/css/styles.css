@@ -36,6 +36,8 @@
 @import "3-block/heading.css";
 @import "3-block/pageHeader.css";
 @import "3-block/breadcrumbs.css";
+@import "3-block/landingHeader.css";
+@import "3-block/appBadges.css";
 @import "3-block/textLink.css";
 @import "3-block/sectionHeader.css";
 @import "3-block/footer.css";

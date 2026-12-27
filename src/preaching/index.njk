@@ -5,49 +5,33 @@ layout: layouts/base.njk
 featuredImage: ./src/_assets/img/core/the-globe-church-preaching.jpg
 ---
 
-<header class="relative">
-  <div class="sm:grid sm:grid-cols-2 min-h-[30vh] sm:min-h-[80vh]">
-    <div class="hidden sm:block bg-orange text-white"></div>
-
-    <div
-      class="min-h-[30vh] sm:min-h-[auto] bg-[#ccc] relative w-full bg-cover bg-center overflow-hidden"
-    >
-      {% rwdImg "./src/_assets/img/core/the-globe-church-preaching.jpg",
-      "Members of The Globe Church", [330, 550, 1024, 1500, 2560], "block h-full
-      w-full inset-0 absolute object-cover", "50vw" %}
-    </div>
+<header class="landingHeader">
+  <div class="landingHeader__media">
+    {% rwdImg "./src/_assets/img/core/the-globe-church-preaching.jpg", "Members of The Globe Church", [330, 550, 1024, 1500, 2560], "landingHeader__image", "50vw" %}
   </div>
 
-  <div class="bg-orange">
-    <div
-      class="inset-4 mx-auto lg:container grid items-center sm:bg-transparent sm:absolute"
-    >
-      <div class="p-8 sm:px-4 sm:max-w-[40%] text-white lg:text-lg">
-        <h1 class="heading text-white lg:text-2xl">{{ title }}</h1>
-        <p class="my-4">
-          We believe that the Bible is the Word of God. It is utterly true,
-          relevant and life transforming. God speaks to us today as we carefully
-          and humbly listen to His Word.
-        </p>
-        <p class="my-4">
-          That is why preaching is so central to all we do at The Globe Church.
-          As God’s Word is unfolded and applied then we understand God’s Word to
-          us. It isn’t just preaching though… in small groups, one to one,
-          individually, we are serious about being changed by what God says in
-          the Bible.
-        </p>
+  <div class="landingHeader__body glbContainer">
+    <div class="landingHeader__content flow">
+      <h1 class="heading landingHeader__title">{{ title }}</h1>
+      <p>
+        We believe that the Bible is the Word of God. It is utterly true,
+        relevant and life transforming. God speaks to us today as we carefully
+        and humbly listen to His Word.
+      </p>
+      <p>
+        That is why preaching is so central to all we do at The Globe Church.
+        As God’s Word is unfolded and applied then we understand God’s Word to
+        us. It isn’t just preaching though… in small groups, one to one,
+        individually, we are serious about being changed by what God says in
+        the Bible.
+      </p>
 
-        <p>
-          <a
-            href="#allSeries"
-            class="text-white no-underline inline-flex gap-2 items-center group"
-          >
-            {% svgIcon "icon-arrowDown", "h-6 w-6 inline-block transition
-            group-hover:translate-y-1" %}
-            <span class="underline hover:no-underline">All series</span>
-          </a>
-        </p>
-      </div>
+      <p>
+        <a href="#allSeries" class="iconLink iconLink--down">
+          {% svgIcon "icon-arrowDown" %}
+          <span>All series</span>
+        </a>
+      </p>
     </div>
   </div>
 </header>

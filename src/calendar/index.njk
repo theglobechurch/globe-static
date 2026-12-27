@@ -5,54 +5,30 @@ description: "We would love to meet you at The Globe Church. We gather each Sund
 featuredImage: "./src/_assets/img/core/the-globe-church-calendar.jpg"
 ---
 
-<header class="relative">
-  <div class="sm:grid sm:grid-cols-2 min-h-[30vh] sm:min-h-[80vh]">
-    <div class="hidden sm:block bg-orange text-white"></div>
-
-    <div
-      class="min-h-[30vh] sm:min-h-[auto] bg-[#ccc] relative w-full bg-cover bg-center overflow-hidden"
-    >
-      {% rwdImg "./src/_assets/img/core/the-globe-church-calendar.jpg", "Members
-      of The Globe Church", [330, 550, 1024, 1500, 2560], "block h-full w-full
-      inset-0 absolute object-cover", "50vw" %}
-    </div>
+<header class="landingHeader">
+  <div class="landingHeader__media">
+    {% rwdImg "./src/_assets/img/core/the-globe-church-calendar.jpg", "Members of The Globe Church", [330, 550, 1024, 1500, 2560], "landingHeader__image", "50vw" %}
   </div>
 
-  <div class="bg-orange">
-    <div
-      class="inset-4 mx-auto lg:container grid items-center sm:bg-transparent sm:absolute"
-    >
-      <div class="p-8 sm:px-4 sm:max-w-[40%] text-white lg:text-lg">
-        <h1 class="heading text-white lg:text-2xl">Church Calendar</h1>
+  <div class="landingHeader__body glbContainer">
+    <div class="landingHeader__content flow">
+      <h1 class="heading landingHeader__title">Church Calendar</h1>
 
-        {% if meta.service.overrides %}
-        <span
-          class="mt-6 rounded text-orange px-2 py-1 mb-2 text-xs bg-white inline-block uppercase font-bold"
-        >
-          gathering change
-        </span>
-        {% endif %}
-        <p class="mb-4">{{ meta.sundays | safe }}</p>
+      {% if meta.service.overrides %}
+      <span class="badge badge--inverse">gathering change</span>
+      {% endif %}
+      <div>{{ meta.sundays | safe }}</div>
 
-        <p class="my-4">
-          <a
-            href="/sundays"
-            class="button button--small bg-blue hover:bg-white hover:text-orange"
-            >Join us this Sunday</a
-          >
-        </p>
+      <p>
+        <a href="/sundays" class="button button--small">Join us this Sunday</a>
+      </p>
 
-        <p class="py-2">
-          <a
-            href="#thisWeek"
-            class="text-white no-underline inline-flex gap-2 items-center group"
-          >
-            {% svgIcon "icon-arrowDown", "h-6 w-6 inline-block transition
-            group-hover:translate-y-1" %}
-            <span class="underline hover:no-underline">All events</span>
-          </a>
-        </p>
-      </div>
+      <p>
+        <a href="#thisWeek" class="iconLink iconLink--down">
+          {% svgIcon "icon-arrowDown" %}
+          <span>All events</span>
+        </a>
+      </p>
     </div>
   </div>
 </header>

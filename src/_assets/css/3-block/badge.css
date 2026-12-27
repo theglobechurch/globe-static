@@ -16,3 +16,9 @@
   background-color: color-mix(in srgb, var(--sockeye-orange) 80%, white);
   color: var(--text);
 }
+
+/* White with orange text, for use on an orange panel */
+.badge--inverse {
+  background-color: var(--white);
+  color: var(--sockeye-orange);
+}
