@@ -19,16 +19,11 @@ export default async () => {
 
   console.log("[ 👤 ] Fetching fresh people");
 
-  const allPeople = await wpPaginator(`${process.env.API_BASE}users?per_page=50`);
-
-  allPeople.forEach((person) => {
-
-    if (person.profile_photo_url) {
-      person.profile_photo_url = person.profile_photo_url.replace('globe-assets.ams3.digitaloceanspaces.com', 'assets.globe.church');
-    }
-
-    person.hasProfilePage = person.hasProfilePage === "1" ? true : false;
-  });
+  const allPeople = (await wpPaginator(`${process.env.API_BASE}users?per_page=50`)).map((person) => ({
+    ...person,
+    profile_photo_url: person.profile_photo_url?.replace('globe-assets.ams3.digitaloceanspaces.com', 'assets.globe.church'),
+    hasProfilePage: person.hasProfilePage === "1" || person.hasProfilePage === true,
+  }));
 
   await asset.save(allPeople, "json");
 
