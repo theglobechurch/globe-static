@@ -1,22 +1,14 @@
-import esbuild from 'esbuild';
+import { bundle } from "../../_utils/11ty.esbuild.js";
 
 export default class {
   data() {
     return {
-      layout: '',
-      permalink: false,
+      permalink: "/_assets/js/main.js",
       eleventyExcludeFromCollections: true,
     };
   }
 
-  async render(data) {
-    esbuild
-      .build({
-        entryPoints: ['./src/_assets/js/main.js'],
-        bundle: true,
-        minify: true,
-        outfile: './dist/_assets/js/main.js',
-      })
-      .catch(() => process.exit(1));
+  async render() {
+    return bundle("./src/_assets/js/main.js");
   }
-};
+}
