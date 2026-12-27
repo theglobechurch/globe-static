@@ -55,11 +55,6 @@
     }
   }
 
-  .contact__heading {
-    padding: 0 1rem 1rem;
-    border-bottom: 1px solid currentColor;
-  }
-
   /* card-grid is two-up between 480px and 640px: let the third card fill its row */
   .contact__socialCard {
     @media (min-width: 480px) and (max-width: 639px) {
@@ -98,7 +93,7 @@
     align-items: flex-start;
     gap: 1rem;
 
-    .contact__heading {
+    .sectionHeader {
       align-self: stretch;
       padding-inline: 0;
     }
