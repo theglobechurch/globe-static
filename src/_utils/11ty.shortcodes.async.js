@@ -12,7 +12,7 @@ import {
 // Split out from the `rwdImg` shortcode so it can be retried against a
 // local placeholder if the original `src` (often a remote WordPress URL)
 // fails to process.
-async function buildRwdImg(src, alt, widths, cssClasses, sizes, lazy, aspectRatio) {
+async function buildRwdImg(src, alt, widths, cssClasses, sizes, lazy, aspectRatio, fetchPriority) {
   let imgWidths = widths;
   let filepath = src;
 
@@ -69,14 +69,21 @@ async function buildRwdImg(src, alt, widths, cssClasses, sizes, lazy, aspectRati
     transformOnRequest: process.env.ELEVENTY_RUN_MODE === "serve",
   });
 
-  return generateHTML(stats, {
+  const attributes = {
     "eleventy:ignore": "",
     alt,
     sizes,
     class: cssClasses,
     loading: lazy ? "lazy" : "eager",
     decoding: "async",
-  });
+  };
+
+  // For the LCP image: lets the browser fetch it ahead of other images.
+  if (fetchPriority) {
+    attributes.fetchpriority = fetchPriority;
+  }
+
+  return generateHTML(stats, attributes);
 }
 
 export const asyncShortcodes = {
@@ -111,18 +118,19 @@ export const asyncShortcodes = {
     cssClasses = "",
     sizes = "(min-width: 22em) 30vw, 100vw",
     lazy = true,
-    aspectRatio = null
+    aspectRatio = null,
+    fetchPriority = null
   ) {
 
     if (!src) {
-      return buildRwdImg(PLACEHOLDER_IMAGE_PATH, alt, widths, cssClasses, sizes, lazy, aspectRatio);
+      return buildRwdImg(PLACEHOLDER_IMAGE_PATH, alt, widths, cssClasses, sizes, lazy, aspectRatio, fetchPriority);
     }
 
     try {
-      return await buildRwdImg(src, alt, widths, cssClasses, sizes, lazy, aspectRatio);
+      return await buildRwdImg(src, alt, widths, cssClasses, sizes, lazy, aspectRatio, fetchPriority);
     } catch (e) {
       console.warn(`[rwdImg] Failed to process "${src}": ${e.message}. Falling back to a placeholder image.`);
-      return buildRwdImg(PLACEHOLDER_IMAGE_PATH, alt, widths, cssClasses, sizes, lazy, aspectRatio);
+      return buildRwdImg(PLACEHOLDER_IMAGE_PATH, alt, widths, cssClasses, sizes, lazy, aspectRatio, fetchPriority);
     }
   },
 }

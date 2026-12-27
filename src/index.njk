@@ -7,16 +7,11 @@ eleventyComputed:
 
 <section class="homeHeader">
   <div class="homeHeader__image js-imageBanner">
-    {% rwdImg './src/_assets/img/core/home/01.jpg', "", [330, 550, 1024, 1500],
-    "ani-cf-01", "(min-width: 640px) 66vh, 100vw" %} {% rwdImg
-    './src/_assets/img/core/home/02.jpg', "", [330, 550, 1024, 1500],
-    "ani-cf-02", "(min-width: 640px) 66vh, 100vw" %} {% rwdImg
-    './src/_assets/img/core/home/04.jpg', "", [330, 550, 1024, 1500],
-    "ani-cf-04", "(min-width: 640px) 66vh, 100vw" %} {% rwdImg
-    './src/_assets/img/core/home/03.jpg', "", [330, 550, 1024, 1500],
-    "ani-cf-03", "(min-width: 640px) 66vh, 100vw" %} {% rwdImg
-    './src/_assets/img/core/home/05.jpg', "", [330, 550, 1024, 1500],
-    "ani-cf-05", "(min-width: 640px) 66vh, 100vw" %}
+    {% rwdImg './src/_assets/img/core/home/01.jpg', "", [330, 550, 1024, 1500, 2048], "ani-cf-01", "(min-width: 675px) max(66vw, 118vh), 100vw", false, null, "high" %}
+    {% rwdImg './src/_assets/img/core/home/02.jpg', "", [330, 550, 1024, 1500, 2048], "ani-cf-02", "(min-width: 675px) max(66vw, 118vh), 100vw" %}
+    {% rwdImg './src/_assets/img/core/home/04.jpg', "", [330, 550, 1024, 1500, 2048], "ani-cf-04", "(min-width: 675px) max(66vw, 118vh), 100vw" %}
+    {% rwdImg './src/_assets/img/core/home/03.jpg', "", [330, 550, 1024, 1500, 2048], "ani-cf-03", "(min-width: 675px) max(66vw, 118vh), 100vw" %}
+    {% rwdImg './src/_assets/img/core/home/05.jpg', "", [330, 550, 1024, 1500, 2048], "ani-cf-05", "(min-width: 675px) max(66vw, 118vh), 100vw" %}
   </div>
 
   <div class="homeHeader__container glbContainer">
@@ -40,10 +35,7 @@ eleventyComputed:
       <div
         class="joinOnSunday__img block relative min-h-[200px] sm:min-h-[400px] w-full bg-cover bg-center text-white overflow-hidden"
       >
-        {% rwdImg "./src/_assets/img/core/the-globe-church-at-ark-academy.jpg",
-        "Sunday service at The Globe Church", [330, 550, 1024, 1500], "block
-        h-full w-full inset-0 absolute object-cover", "(min-width: 640px) 50vw,
-        100vw" %}
+        {% rwdImg "./src/_assets/img/core/the-globe-church-at-ark-academy.jpg", "Sunday service at The Globe Church", [330, 550, 1024, 1500], "block h-full w-full inset-0 absolute object-cover", "(min-width: 640px) 590px, calc(100vw - 4rem)" %}
       </div>
 
       <div class="joinOnSunday__body p-4 flex flex-col justify-center">
