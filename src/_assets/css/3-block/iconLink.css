@@ -9,7 +9,7 @@
   span {
     text-underline-offset: 0.2rem;
     text-decoration: underline;
-    transition: all 0.3s ease;
+    transition: all var(--transition-duration) ease;
   }
 
   svg {
@@ -17,7 +17,7 @@
     height: 1rem;
     color: var(--text);
     display: inline-block;
-    transition: all 0.3s ease;
+    transition: all var(--transition-duration) ease;
   }
 
   &:hover span {

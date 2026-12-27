@@ -35,7 +35,7 @@
 
   .values__img {
     border-bottom: 0.3rem solid var(--value-color);
-    transition: transform 0.3s;
+    transition: transform var(--transition-duration);
   }
 
   .values__body {

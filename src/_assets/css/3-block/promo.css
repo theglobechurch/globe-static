@@ -30,7 +30,7 @@
       color-mix(in srgb, var(--petrel-blue) 60%, transparent),
       transparent 70%
     );
-    transition: background-color 0.15s;
+    transition: background-color var(--transition-duration);
   }
 
   &:hover .promo__body {

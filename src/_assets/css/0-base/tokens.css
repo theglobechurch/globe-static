@@ -11,4 +11,7 @@
   --carol-blue: hsl(196, 52%, 45%);
   --cherry-pink: hsl(353, 54%, 57%);
   --sheer-lilac: hsl(290, 25%, 67%);
+
+  /* Standard speed for hover and state transitions */
+  --transition-duration: 0.15s;
 }

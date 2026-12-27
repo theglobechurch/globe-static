@@ -44,7 +44,7 @@
     font-weight: 700;
     text-decoration: none;
     border-radius: 0.25rem;
-    transition: color 0.25s;
+    transition: color var(--transition-duration);
 
     &::after {
       content: "";

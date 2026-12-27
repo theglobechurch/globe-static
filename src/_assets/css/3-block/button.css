@@ -5,7 +5,7 @@
   background-color: var(--petrel-blue);
   color: var(--white);
   text-decoration: none;
-  transition: background-color 0.25s;
+  transition: background-color var(--transition-duration);
 
   &:hover {
     background-color: var(--sockeye-orange);

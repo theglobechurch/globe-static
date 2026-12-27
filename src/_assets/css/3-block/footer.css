@@ -1,5 +1,85 @@
-/* :where() keeps this at one class, so utilities on individual links still win */
-.footer :where(a) {
-  color: var(--petrel-blue);
-  text-decoration-color: var(--sockeye-orange);
+/* Site footer: intro line, link columns, legal small print */
+.footer {
+  padding-bottom: 1rem;
+
+  /*
+   * Underlined links (column headings, small print): the underline fades out on hover, like .textLink.
+   * :where() keeps these at one class, so the element rules below win.
+   */
+  :where(a) {
+    color: var(--petrel-blue);
+    text-decoration-color: var(--sockeye-orange);
+    transition: text-decoration-color var(--transition-duration) ease;
+
+    &:hover {
+      /* Needed to beat tw.css's a:hover { text-decoration: none } */
+      text-decoration-line: underline;
+      text-decoration-color: transparent;
+    }
+  }
+
+  .footer__intro {
+    padding: 1rem;
+    border-bottom: 1px solid currentColor;
+    font-size: 1rem;
+    line-height: 1.5rem;
+
+    @media (min-width: 640px) {
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+    }
+  }
+
+  .footer__nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    @media (min-width: 1024px) {
+      display: flex;
+      gap: 2rem;
+    }
+  }
+
+  .footer__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .footer__heading {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* Underline fades in on hover: the reverse of .textLink */
+  .footer__link {
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--transition-duration) ease;
+
+    &:hover {
+      /* Needed to beat tw.css's a:hover { text-decoration: none } */
+      text-decoration-line: underline;
+      text-decoration-color: var(--sockeye-orange);
+    }
+  }
+
+  .footer__legal {
+    padding: 1rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
 }
