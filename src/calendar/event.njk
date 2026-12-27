@@ -10,15 +10,15 @@ eleventyComputed:
   description: "{{ event.body | striptags | truncate(256) }}"
 ---
 
-<main class="mt-16 px-4" itemscope itemtype="https://schema.org/Event">
-  <header class="mx-auto lg:container mb-4">
-    <div class="px-4 pt-4">
-
-      <a href="/calendar#thisWeek" class="hidden sm:block">All events</a>
+<main class="region" itemscope itemtype="https://schema.org/Event">
+  <header class="pageHeader glbContainer">
+    <div class="pageHeader__body">
+      {% set crumbs = [{ url: "/calendar#thisWeek", title: "All events" }] %}
+      {% include "blocks/breadcrumbs.njk" %}
 
       {% include 'blocks/cal/eventTags.njk' %}
 
-      <h1 class="heading md:text-2xl" itemprop="name">
+      <h1 class="heading pageHeader__title" itemprop="name">
         {{ title | safe}}
       </h1>
 

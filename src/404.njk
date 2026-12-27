@@ -6,21 +6,20 @@ permalink: /404.html
 ---
 
 <article class="region">
-  <header class="glbContainer mb-4">
-
-    <div class="sm:aspect-[16/7] w-full sm:bg-cover sm:bg-center sm:overflow-hidden sm:relative">
-      {% rwdImg "./src/_assets/img/core/sheep.jpg", "", [550, 1024, 1512, 2056], "sm:inset-0 sm:absolute sm:object-cover sm:h-full", "100vw" %}
-
-      <div class="px-4 pt-4 sm:absolute sm:inset-0 bg-gradient-to-b from-transparent via-cream/20 to-cream sm:flex sm:flex-col sm:justify-end sm:items-start">
-
-        <h1 class="heading md:text-2xl">
-          Sorry, the page you are looking for cannot be found.
-        </h1>
-        <a href="/" class="sm:flex gap-1 items-center group">
-          {% svgIcon "icon-arrowLeft", "shrink-0 h-4 w-4 transition group-hover:-translate-x-2", "Date" %}
+  <header class="pageHeader glbContainer">
+    <div class="pageHeader__media">
+      {% rwdImg "./src/_assets/img/core/sheep.jpg", "", [550, 1024, 1512, 2056], "pageHeader__image", "100vw" %}
+    </div>
+    <div class="pageHeader__body">
+      <h1 class="heading pageHeader__title">
+        Sorry, the page you are looking for cannot be found.
+      </h1>
+      <p>
+        <a href="/" class="iconLink iconLink--back">
+          {% svgIcon "icon-arrowLeft", "", "Back to" %}
           <span>Maybe go back to the home page?</span>
         </a>
-      </div>
+      </p>
     </div>
   </header>
 

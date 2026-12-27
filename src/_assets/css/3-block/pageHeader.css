@@ -1,0 +1,85 @@
+/*
+ * Page title area: optional back link trail, title and meta, with an optional wide image.
+ * With an image, from 640px the body sits over it on a gradient that fades into the page.
+ */
+.pageHeader {
+  padding-block-end: 1rem;
+}
+
+.pageHeader__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 1rem 1rem 0;
+}
+
+/* Imported after heading.css so this wins at equal specificity */
+.pageHeader__title {
+  @media (min-width: 768px) {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+
+.pageHeader__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+  }
+
+  > * {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  svg {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.pageHeader__image {
+  display: block;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .pageHeader:has(.pageHeader__media) {
+    display: grid;
+
+    .pageHeader__media,
+    .pageHeader__body {
+      grid-area: 1 / 1;
+    }
+
+    .pageHeader__media {
+      position: relative;
+      aspect-ratio: 16 / 7;
+      overflow: hidden;
+    }
+
+    .pageHeader__image {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Positioned so it paints above the (positioned) media */
+    .pageHeader__body {
+      position: relative;
+      justify-content: flex-end;
+      background-image: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--cream) 20%, transparent), var(--cream));
+    }
+  }
+}

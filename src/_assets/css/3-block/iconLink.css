@@ -9,6 +9,7 @@
   span {
     text-underline-offset: 0.2rem;
     text-decoration: underline;
+    text-decoration-color: var(--sockeye-orange);
     transition: all var(--transition-duration) ease;
   }
 
@@ -20,14 +21,19 @@
     transition: all var(--transition-duration) ease;
   }
 
+  /* Fades out like .textLink */
   &:hover span {
-    text-decoration-color: var(--sockeye-orange);
+    text-decoration-color: transparent;
   }
 }
 
 /* Nudges the icon on hover; contexts like the dialog set their own direction */
 .iconLink--animate:hover svg {
   transform: translateX(0.25rem);
+}
+
+.iconLink--back:hover svg {
+  transform: translateX(-0.25rem);
 }
 
 /* Larger icon on wider screens, e.g. the home page header and contact social links */

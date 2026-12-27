@@ -15,47 +15,18 @@ eleventyComputed:
 {% set series = preaching.sermon_series[0] | seriesLookup(sermonseries) %}
 
 <main class="region">
-  <header class="glbContainer mb-4">
+  <header class="pageHeader glbContainer">
     {% if preaching.sermonImage %}
-      <div class="sm:aspect-[16/7] w-full sm:bg-cover sm:bg-center sm:overflow-hidden sm:relative">
-        {% rwdImg preaching.sermonImage, "", [550, 1024, 1512, 2056], "sm:inset-0 w-full h-full sm:absolute sm:object-cover", "100vw" %}
-
-        <div class="px-4 pt-4 sm:absolute sm:inset-0 bg-gradient-to-b from-transparent via-cream/20 to-cream sm:flex sm:flex-col sm:justify-end sm:items-start">
-
-          <div class="group inline-flex gap-1 items-center">
-            {% svgIcon "icon-arrowLeft", "shrink-0 h-4 w-4 transition group-hover:-translate-x-2", "Date" %}
-            <a href="/preaching" class="text-orange/50 sm:inline-flex gap-1 items-center">
-              <span>Preaching</span>
-            </a>
-            /
-            <a href="/preaching/{{ series.slug }}" class="">
-              {{ series.title }}
-            </a>
-          </div>
-
-          <h1 class="heading md:text-2xl">
-            {{ title }}
-          </h1>
-
-        </div>
-      </div>
-
-    {% else %}
-    <div class="px-4 pt-4">
-
-      <div>
-        <a href="/preaching" class="text-orange/50">Preaching</a> /
-        <a href="/preaching/{{ series.slug }}" class="hidden sm:inline-block">
-          {{ series.title }}
-        </a>
-      </div>
-
-      <h1 class="heading md:text-2xl">
-        {{ title }}
-      </h1>
-
+    <div class="pageHeader__media">
+      {% rwdImg preaching.sermonImage, "", [550, 1024, 1512, 2056], "pageHeader__image", "100vw" %}
     </div>
     {% endif %}
+    <div class="pageHeader__body">
+      {% set crumbs = [{ url: "/preaching", title: "Preaching" }, { url: "/preaching/" ~ series.slug, title: series.title }] %}
+      {% include "blocks/breadcrumbs.njk" %}
+
+      <h1 class="heading pageHeader__title">{{ title }}</h1>
+    </div>
   </header>
 
   <div class="glbContainer">

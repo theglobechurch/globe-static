@@ -14,23 +14,15 @@ eleventyComputed:
 {% set authorDetails = episode.author | authorLookup(people) %}
 
 <main class="region">
-  <header class="glbContainer mb-4">
-    <div class="sm:aspect-[16/7] w-full sm:bg-cover sm:bg-center sm:overflow-hidden sm:relative">
-      {% rwdImg featuredImage, "", [550, 1024, 1512, 2056], "sm:inset-0 w-full h-full sm:absolute sm:object-cover", "100vw" %}
+  <header class="pageHeader glbContainer">
+    <div class="pageHeader__media">
+      {% rwdImg featuredImage, "", [550, 1024, 1512, 2056], "pageHeader__image", "100vw" %}
+    </div>
+    <div class="pageHeader__body">
+      {% set crumbs = [{ url: "/podcast/talks", title: "Globe Talks Podcast" }] %}
+      {% include "blocks/breadcrumbs.njk" %}
 
-      <div class="px-4 pt-4 sm:absolute sm:inset-0 bg-gradient-to-b from-transparent via-cream/20 to-cream sm:flex sm:flex-col sm:justify-end sm:items-start">
-
-        <a href="/podcast/talks" class="hidden sm:flex gap-1 items-center group">
-          {% svgIcon "icon-arrowLeft", "shrink-0 h-4 w-4 transition group-hover:-translate-x-2", "Date" %}
-          <span>Globe Talks Podcast</span>
-        </a>
-
-        <h1 class="heading md:text-2xl">
-          {{ title }}
-        </h1>
-      </div>
-
-
+      <h1 class="heading pageHeader__title">{{ title }}</h1>
     </div>
   </header>
 

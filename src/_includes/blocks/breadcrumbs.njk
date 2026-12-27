@@ -1,0 +1,14 @@
+{% if crumbs %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    {% for crumb in crumbs %}
+    <li>
+      <a href="{{ crumb.url }}" class="iconLink{% if loop.first %} iconLink--back{% endif %}">
+        {% if loop.first %}{% svgIcon "icon-arrowLeft", "" %}{% endif %}
+        <span>{{ crumb.title }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}
