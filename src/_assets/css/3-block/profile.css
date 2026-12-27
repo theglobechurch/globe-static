@@ -1,0 +1,23 @@
+/* An .avatar beside a short bio: side by side, then stacked from 1024px */
+.profile {
+  display: flex;
+  gap: 1rem;
+
+  @media (min-width: 1024px) {
+    flex-direction: column;
+  }
+}
+
+.profile__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  @media (min-width: 768px) {
+    justify-content: flex-start;
+  }
+}
+
+.profile__name {
+  font-weight: 700;
+}

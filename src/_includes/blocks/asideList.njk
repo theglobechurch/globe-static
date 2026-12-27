@@ -1,0 +1,17 @@
+{#
+  Sidebar section listing posts or sermons. Set asideList first:
+  { title, items, urlPrefix } and, optionally, allUrl and allLabel
+#}
+{% if asideList.items | length %}
+<div class="articleAside__section">
+  <p class="articleAside__title">{{ asideList.title }}</p>
+  <ol class="articleAside__list">
+    {% for item in asideList.items %}
+    <li><a href="{{ asideList.urlPrefix }}{{ item.slug }}/">{{ item.title | safe }}</a></li>
+    {% endfor %}
+  </ol>
+  {% if asideList.allUrl %}
+  <a href="{{ asideList.allUrl }}">{{ asideList.allLabel }}</a>
+  {% endif %}
+</div>
+{% endif %}

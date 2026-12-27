@@ -1,0 +1,9 @@
+/* Round profile photo, applied straight to the <img> */
+.avatar {
+  display: block;
+  flex-shrink: 0;
+  width: 8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}

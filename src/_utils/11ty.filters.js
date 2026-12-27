@@ -155,6 +155,12 @@ export const filters = {
     return allAuthors.find((author) => parseInt(author.id) === parseInt(authorId))
   },
 
+  // Posts or sermons by one person (both store the person's id as `author`)
+  byAuthor: (items, authorId) => {
+    if (!items) { return [] }
+    return items.filter((item) => parseInt(item.author) === parseInt(authorId))
+  },
+
   augmentedPageCheck: (pages, slug) => {
     if (!pages || !slug) { return;}
     return pages.find((page) => page.fileSlug === slug)

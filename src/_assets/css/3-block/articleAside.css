@@ -1,0 +1,48 @@
+/* Sidebar beside an article (blog post, person page): a profile and recent posts. Two columns between 640px and 1024px, then a sticky column */
+.articleAside {
+  padding-top: 1rem;
+  border-block: 1px solid var(--petrel-blue);
+  line-height: 1.75rem;
+
+  @media (min-width: 640px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 1024px) {
+    display: block;
+    position: sticky;
+    top: 6rem;
+    padding-top: 0;
+    border-block: 0;
+    font-size: 1.125rem;
+    line-height: 2;
+  }
+}
+
+.articleAside__section {
+  padding: 0 1rem 1rem;
+
+  & + & {
+    padding-top: 1rem;
+    border-top: 1px solid var(--petrel-blue);
+  }
+
+  /* Side by side, so no rule between them */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    & + & {
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+}
+
+.articleAside__title {
+  font-weight: 700;
+}
+
+.articleAside__list {
+  list-style: disc;
+  padding-inline-start: 1rem;
+}

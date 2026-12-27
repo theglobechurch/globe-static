@@ -8,3 +8,14 @@
     align-items: start;
   }
 }
+
+/* Sidebar after the content in source order, shown on the right */
+.sidebar-layout--end {
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr) var(--sidebar-width, 200px);
+  }
+}
+
+.sidebar-layout--quarter {
+  --sidebar-width: 25%;
+}
