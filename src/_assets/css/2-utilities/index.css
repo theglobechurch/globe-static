@@ -24,3 +24,11 @@
     overflow: hidden;
   }
 }
+
+.wrap-balance {
+  text-wrap: balance;
+}
+
+.wrap-pretty {
+  text-wrap: pretty;
+}

@@ -24,3 +24,7 @@
     background-color: var(--petrel-blue);
   }
 }
+
+.button--small {
+  padding: 0.25rem 0.5rem;
+}

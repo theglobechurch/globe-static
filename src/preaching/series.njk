@@ -29,7 +29,7 @@ eleventyComputed:
             <span>Preaching</span>
           </a>
 
-          <h1 class="glbHeading md:text-2xl">
+          <h1 class="heading md:text-2xl">
             {{ series.title }}
           </h1>
           {% if series.start_date %}
@@ -53,7 +53,7 @@ eleventyComputed:
           <span>Preaching</span>
         </a>
 
-        <h1 class="glbHeading md:text-2xl">{{ series.title }}</h1>
+        <h1 class="heading md:text-2xl">{{ series.title }}</h1>
         {% if series.start_date %}
           <p class="text-sm block">{% dateRange sermons.at(0).sermonDate, sermons.at(-1).sermonDate %}</p>
         {% endif %}
@@ -68,7 +68,7 @@ eleventyComputed:
 
   <div class="m-4 mx-auto lg:container">
     <div class="border-b pb-4">
-      <h2 class="px-4 glbHeading">In this series</h2>
+      <h2 class="px-4 heading">In this series</h2>
     </div>
 
     <div class="w-full grid grid-cols-1 divide-y divide-orange/30">

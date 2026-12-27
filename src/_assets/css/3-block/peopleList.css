@@ -1,0 +1,28 @@
+/* Team block from WordPress: the class name is set by WordPress */
+.glb_peopleList {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+  text-align: center;
+  margin: 0 auto;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  img {
+    margin: 0 auto;
+    border-radius: 100%;
+    max-width: 100%;
+    width: 5rem;
+    height: 5rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}

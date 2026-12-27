@@ -1,4 +1,6 @@
 /* BASE */
+@import "0-base/tokens.css";
+@import "0-base/fonts.css";
 @import "0-base/index.css";
 
 /* COMPOSITION */
@@ -24,5 +26,10 @@
 @import "3-block/badge.css";
 @import "3-block/button.css";
 @import "3-block/contact.css";
+@import "3-block/heading.css";
+@import "3-block/footer.css";
+@import "3-block/values.css";
+@import "3-block/peopleList.css";
+@import "3-block/wordpress.css";
 
 /* EXCEPTIONS */

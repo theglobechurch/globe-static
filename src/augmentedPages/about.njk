@@ -7,18 +7,18 @@ pagePosition: bottom
 <ul class="values">
 
   {% for value in values %}
-    <li class="value__{{ value.title | slugify }}">
+    <li class="values__item values__item--{{ value.title | slugify }}">
       {% rwdImg
         './src/_assets/img/core/values/' + (value.title | slugify) + '.jpg',
         value.imgAlt,
         [330, 550, 875, 1200],
-        "",
+        "values__img",
         "(min-width: 640px) 350px, calc(100vw - 2rem)"
       %}
 
-      <div>
-        <h3>{{ value.title }}</h3>
-        <p>{{ value.tag }}</p>
+      <div class="values__body">
+        <h3 class="values__title">{{ value.title }}</h3>
+        <p class="values__tag">{{ value.tag }}</p>
         <p>{{ value.description }}</p>
       </div>
     </li>

@@ -1,0 +1,78 @@
+/* Church values on the about page */
+.values {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(1, 1fr);
+  margin: 3rem 1rem;
+  color: var(--white);
+
+  @media (min-width: 640px) {
+    overflow-x: scroll;
+    grid-template-columns: repeat(5, 1fr);
+    scrollbar-color: var(--sockeye-orange) transparent;
+    scrollbar-gutter: stable;
+  }
+
+  .values__item {
+    list-style: none;
+    border-radius: 0.3rem;
+    background: var(--petrel-blue);
+    overflow: hidden;
+    text-wrap: pretty;
+
+    @supports (background: color-mix(in srgb, red, black)) {
+      background: color-mix(in hsl, var(--value-color), black 65%);
+    }
+
+    @media (min-width: 640px) {
+      min-width: 20rem;
+    }
+
+    &:hover .values__img {
+      transform: scale(1.05);
+    }
+  }
+
+  .values__img {
+    border-bottom: 0.3rem solid var(--value-color);
+    transition: transform 0.3s;
+  }
+
+  .values__body {
+    padding: 1rem;
+  }
+
+  .values__title {
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.1rem;
+    line-height: 100%;
+    font-size: 1.875rem;
+    margin-bottom: 1rem;
+  }
+
+  .values__tag {
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+}
+
+.values__item--dependent {
+  --value-color: var(--carol-blue);
+}
+
+.values__item--relational {
+  --value-color: var(--cherry-pink);
+}
+
+.values__item--discipling {
+  --value-color: var(--gold-braid);
+}
+
+.values__item--missional {
+  --value-color: var(--lark-green);
+}
+
+.values__item--generous {
+  --value-color: var(--sheer-lilac);
+}

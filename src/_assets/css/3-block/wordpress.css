@@ -1,0 +1,23 @@
+/* Fixes for markup that arrives in WordPress content: class names are set by WordPress */
+
+.wp-block-embed__wrapper {
+  position: relative;
+}
+
+.wp-embed-aspect-16-9 {
+  .wp-block-embed__wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.wp-block-audio audio {
+  width: 100%;
+}

@@ -1,0 +1,5 @@
+/* :where() keeps this at one class, so utilities on individual links still win */
+.footer :where(a) {
+  color: var(--petrel-blue);
+  text-decoration-color: var(--sockeye-orange);
+}
