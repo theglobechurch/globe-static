@@ -32,12 +32,9 @@
     justify-content: center;
     align-items: flex-start;
     gap: 1rem;
-    padding: 1.5rem;
+    /* Same 1rem inset as the home header box, cards and promos */
+    padding: 1rem;
     background-color: var(--cream-burnt);
-
-    @media (min-width: 640px) {
-      padding: 2rem;
-    }
 
     p {
       max-width: 32rem;

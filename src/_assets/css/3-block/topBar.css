@@ -9,7 +9,9 @@
   margin-right: auto;
   position: fixed;
   top: 0;
-  width: 100%;
+  /* Same 1rem outer gutter as .region, so the logo lines up with the page text at every width */
+  inset-inline: 1rem;
+  width: auto;
   /* Magic number to beat tailwind */
   z-index: 21;
 

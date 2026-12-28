@@ -54,6 +54,23 @@
   text-align: center;
 }
 
+/* Icon only on small phones, so the logo and button fit beside each other; the label stays for screen readers */
+@media (max-width: 399px) {
+  .menuButton {
+    min-width: auto;
+    padding: 0.5rem;
+  }
+
+  .menuButton__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
 .menuButton--open .menuButton__icon {
   i:nth-child(1) {
     transform: translateY(0) rotate(45deg);

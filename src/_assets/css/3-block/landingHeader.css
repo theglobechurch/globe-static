@@ -66,6 +66,8 @@
 @media (min-width: 640px) {
   .landingHeader {
     display: grid;
+    /* One column that can shrink below its content, so the body's gutter never pushes it past the screen */
+    grid-template-columns: minmax(0, 1fr);
     min-height: 80vh;
     background-image: linear-gradient(to right, var(--landingHeader-bg) 50%, transparent 50%);
   }
@@ -84,12 +86,13 @@
     position: relative;
     display: grid;
     align-items: center;
+    /* Same 1rem outer gutter as .region, so the text lines up with the logo */
+    width: calc(100% - 2rem);
     padding: 1rem;
     background-color: transparent;
   }
 
   .landingHeader__content {
     max-width: 40%;
-    padding-inline: 1rem;
   }
 }
