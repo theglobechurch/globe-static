@@ -1,0 +1,6 @@
+/* Items in a row that wraps, with an even gap, e.g. a run of tags */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cluster-space, 0.25rem);
+}

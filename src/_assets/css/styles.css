@@ -11,6 +11,7 @@
 @import "1-composition/flow.css";
 @import "1-composition/inset.css";
 @import "1-composition/with-icon.css";
+@import "1-composition/cluster.css";
 
 /* UTILITIES */
 @import "2-utilities/index.css";

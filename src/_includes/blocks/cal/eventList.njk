@@ -38,9 +38,9 @@
       >
 
         {% if event.data.tags %}
-          <div class="rounded bg-orange px-2 py-1 mb-2 text-xs text-white inline-block uppercase font-bold">
+          <span class="badge mb-2">
             {{ event.data.tags | first }}
-          </div>
+          </span>
         {% endif %}
 
         <p class="font-bold group-hover:text-orange" itemprop="name">
