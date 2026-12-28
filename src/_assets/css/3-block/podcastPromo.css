@@ -1,0 +1,35 @@
+/* "Subscribe to the podcast" box: centred, with the cover overlapping the top border */
+.podcastPromo {
+  text-align: center;
+}
+
+.podcastPromo__box {
+  max-width: 28rem;
+  /* Room above for the cover to overlap the border */
+  margin: 50px auto 0;
+  padding: 0 1rem 1rem;
+  border: 1px solid var(--petrel-blue);
+  border-radius: 0.25rem;
+  text-wrap: pretty;
+}
+
+.podcastPromo__cover {
+  display: block;
+  width: 8rem;
+  height: 8rem;
+  margin: -40px auto 1rem;
+}
+
+.podcastPromo__title {
+  font-weight: 700;
+}
+
+.podcastPromo__note {
+  font-size: 0.875rem;
+}
+
+/* Centres the badges, which are capped narrower than the box */
+.podcastPromo .appBadges {
+  margin: 1rem auto;
+  justify-content: center;
+}

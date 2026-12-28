@@ -31,17 +31,13 @@ featuredImage: ./src/_assets/img/core/the-globe-church-talks.jpg
         </a>
       </p>
 
-      <div class="appBadges">
-        <a href="https://open.spotify.com/show/2qaR0htulytC8cVOmqInjc" target="_blank" rel="noopener">
-          <img src="/_assets/img/podcast/spotify.svg" loading="lazy" decoding="async" alt="Listen on Spotify" />
-        </a>
-        <a href="https://podcasts.apple.com/gb/podcast/globe-talks/id1721203492" target="_blank" rel="noopener">
-          <img src="/_assets/img/podcast/apple-podcasts.svg" loading="lazy" decoding="async" alt="Listen on Apple Podcasts" />
-        </a>
-        <a href="https://pca.st/qb6mgbd0" target="_blank" rel="noopener">
-          <img src="/_assets/img/podcast/pocketcasts.svg" loading="lazy" decoding="async" alt="Listen on Pocket Casts" />
-        </a>
-      </div>
+      {% set talksBadges = {
+        spotify: "https://open.spotify.com/show/2qaR0htulytC8cVOmqInjc",
+        apple: "https://podcasts.apple.com/gb/podcast/globe-talks/id1721203492",
+        pocketCasts: "https://pca.st/qb6mgbd0"
+      } %}
+      {% set appBadges = talksBadges %}
+      {% include "blocks/appBadges.njk" %}
     </div>
   </div>
 </header>
@@ -78,5 +74,18 @@ featuredImage: ./src/_assets/img/core/the-globe-church-talks.jpg
 
     {% include 'blocks/latestSermon.njk' %}
 
+  </div>
+</section>
+
+<section class="region">
+  <div class="glbContainer">
+    {% set podcastPromo = {
+      cover: "./src/_assets/img/passThrough/globe-talks-cover.jpg",
+      coverAlt: "Globe Talks podcast cover",
+      title: "Globe Talks",
+      description: "Conversations to encourage and strengthen our church family.",
+      badges: talksBadges
+    } %}
+    {% include 'blocks/podcast.njk' %}
   </div>
 </section>

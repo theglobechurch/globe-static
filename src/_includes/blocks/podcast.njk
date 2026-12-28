@@ -1,23 +1,31 @@
-<section class="text-center">
+{#
+  "Subscribe to the podcast" box. Shows the sermon podcast unless podcastPromo is set first:
+  { cover, coverAlt, title, description, badges: { spotify, apple, pocketCasts } }
+#}
+{% set promo = podcastPromo or {
+  cover: "./src/_assets/img/passThrough/podcast-cover.jpg",
+  coverAlt: "The Globe Church podcast cover",
+  title: "Sermons from The Globe Church",
+  description: "Get Sunday's sermon in your podcatcher each week.",
+  badges: {
+    spotify: "https://open.spotify.com/show/08loxZkdYlbxwxy5HVduEQ?si=jD1CwmvsTyiGmqNcb1YXHw",
+    apple: "https://podcasts.apple.com/gb/podcast/the-globe-church-sermons/id1436294537",
+    pocketCasts: "https://pca.st/21Vk"
+  }
+} %}
 
-  <header class="c-podcast-promo__header">
-    <h1 class="heading text-2xl">Subscribe to the podcast</h1>
-  </header>
+<section class="podcastPromo flow">
+  <h2 class="heading">Subscribe to the podcast</h2>
 
-  <main class="mx-auto max-w-md border border-blue rounded mt-[50px]">
-    {% rwdImg "./src/_assets/img/passThrough/podcast-cover.jpg", "The Globe Church podcast cover", [128, 256, 512], "block mx-auto w-32 h-32 mt-[-40px] mb-4", "8rem" %}
+  <div class="podcastPromo__box">
+    {% rwdImg promo.cover, promo.coverAlt, [128, 256, 512], "podcastPromo__cover", "8rem" %}
 
-    <h1 class="font-bold">Sermons from The Globe Church</h1>
-    <p>Get Sunday's sermon in your podcatcher each week</p>
+    <p class="podcastPromo__title">{{ promo.title }}</p>
+    <p>{{ promo.description }}</p>
 
-    <div class="my-2 px-4 grid grid-cols-2 gap-4 md:flex md:justify-center">
-      <a target="_blank" rel="noopener" href="https://podcasts.apple.com/gb/podcast/the-globe-church-sermons/id1436294537" class="button button--orange button--small bg-[#852dc4]">Apple Podcasts</a>
-      <a target="_blank" rel="noopener" href="https://pca.st/21Vk" class="button button--orange button--small bg-[#f43e38]">Pocket Casts</a>
-      <a target="_blank" rel="noopener" href="https://open.spotify.com/show/08loxZkdYlbxwxy5HVduEQ?si=jD1CwmvsTyiGmqNcb1YXHw" class="button button--orange button--small bg-[#1eba54]">Spotify</a>
-      <a target="_blank" rel="noopener" href="/podcast/sermon.rss" class="button button--orange button--small">RSS Feed</a>
-    </div>
+    {% set appBadges = promo.badges %}
+    {% include "blocks/appBadges.njk" %}
 
-    <p class="text-sm mb-2">Or wherever you listen to podcasts…</p>
-  </main>
-
+    <p class="podcastPromo__note">Or wherever you listen to podcasts…</p>
+  </div>
 </section>

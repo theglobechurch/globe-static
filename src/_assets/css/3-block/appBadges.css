@@ -1,7 +1,14 @@
-/* "Listen on…" podcast app badges: as many equal columns as fit, capped so each stays under 200px */
+/*
+ * "Listen on…" podcast app badges: three in a row, or one column when three 7rem badges won't fit (23rem),
+ * never two and one. Below 23rem the (23rem - 100%) * 999 term outgrows a third, forcing one column.
+ * Each badge stays under 200px.
+ */
 .appBadges {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    min(200px, 100%, max((100% - 2rem) / 3, (23rem - 100%) * 999))
+  );
   gap: 1rem;
   max-width: calc(3 * 200px + 2rem);
 
