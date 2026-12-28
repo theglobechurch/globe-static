@@ -25,6 +25,10 @@
   }
 }
 
+.gutter {
+  padding-inline: 1rem;
+}
+
 .wrap-balance {
   text-wrap: balance;
 }

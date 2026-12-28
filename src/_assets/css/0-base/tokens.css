@@ -12,6 +12,9 @@
   --cherry-pink: hsl(353, 54%, 57%);
   --sheer-lilac: hsl(290, 25%, 67%);
 
+  /* Comfortable line length for body text */
+  --measure: 65ch;
+
   /* Standard speed for hover and state transitions */
   --transition-duration: 0.15s;
   --transition-duration-slow: 0.3s;

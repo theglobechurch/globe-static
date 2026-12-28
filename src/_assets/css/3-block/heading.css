@@ -1,5 +1,6 @@
-/* Uppercase section heading used across most pages */
-.heading {
+/* Uppercase section heading used across most pages, and for h2s in WordPress content */
+.heading,
+.prose :where(h2) {
   color: var(--petrel-blue);
   font-size: 1.25rem;
   line-height: 1.75rem;

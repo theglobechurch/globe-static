@@ -1,0 +1,97 @@
+/*
+ * Body text from WordPress, which arrives without classes.
+ * Every inner selector is wrapped in :where() to stay at 0,1,0: enough to beat Tailwind's preflight,
+ * low enough for WordPress fixes such as .glb_peopleList and wordpress.css to override.
+ */
+.prose {
+  max-width: var(--measure);
+  font-size: 1rem;
+  line-height: 1.75;
+
+  @media (min-width: 1024px) {
+    font-size: 1.25rem;
+    line-height: 1.8;
+  }
+}
+
+/* Space only between block siblings, so the first child of any wrapper never gets a top margin */
+.prose :where(* + :is(p, ul, ol, li, dl, blockquote, figure, h2, h3, h4, hr, div, footer, iframe, audio, video, table)) {
+  margin-block-start: var(--flow-space, 1.25em);
+}
+
+.prose :where(* + :is(figure, iframe, video, hr)),
+.prose :where(* + :is(h2, h3, h4)) {
+  margin-block-start: 2em;
+}
+
+.prose :where(:is(h2, h3, h4) + *) {
+  margin-block-start: 0.5rem;
+}
+
+.prose :where(li + li) {
+  margin-block-start: 0.5em;
+}
+
+.prose :where(h3, h4, strong, b) {
+  font-weight: 700;
+}
+
+.prose :where(h3) {
+  font-size: 1.25em;
+}
+
+.prose :where(ul) {
+  list-style-type: disc;
+  padding-inline-start: 1.625em;
+}
+
+/* Without [type], so a list's own type attribute still applies */
+.prose :where(ol:not([type])) {
+  list-style-type: decimal;
+}
+
+.prose :where(ol) {
+  padding-inline-start: 1.625em;
+}
+
+.prose :where(li) {
+  padding-inline-start: 0.375em;
+}
+
+.prose :where(li)::marker {
+  color: var(--petrel-blue);
+}
+
+.prose :where(blockquote) {
+  font-style: italic;
+  border-inline-start: 0.25rem solid var(--petrel-blue);
+  padding-inline-start: 1em;
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
+
+.prose :where(blockquote p:first-of-type)::before {
+  content: open-quote;
+}
+
+.prose :where(blockquote p:last-of-type)::after {
+  content: close-quote;
+}
+
+.prose :where(figcaption) {
+  font-size: 0.875em;
+  line-height: 1.43;
+  margin-block-start: 0.75em;
+}
+
+.prose :where(hr) {
+  border: 0;
+  border-block-start: 1px solid var(--petrel-blue);
+}
+
+.prose :where(img, iframe, video) {
+  max-width: 100%;
+}
+
+.prose :where(img, video) {
+  height: auto;
+}
