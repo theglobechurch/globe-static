@@ -28,3 +28,16 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* Smaller tiles, e.g. series artwork: two columns, three from 640px, four from 768px */
+.card-grid--tiles {
+  grid-template-columns: repeat(2, 1fr);
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -6,7 +6,6 @@
 
   .card__img {
     border-bottom: 4px solid var(--sockeye-orange);
-    transition: transform var(--transition-duration);
     aspect-ratio: 16/9;
     position: relative;
     background-size: cover;
@@ -19,6 +18,7 @@
       position: absolute;
       object-fit: cover;
       height: 100%;
+      transition: transform var(--transition-duration);
     }
   }
 
@@ -68,6 +68,16 @@
     }
   }
 
+  /* Longer text under the title, e.g. a blog post's summary, kept to a readable line length */
+  .card__summary {
+    max-width: var(--measure);
+  }
+
+  /* A row of meta details, e.g. a post's date and author */
+  .cluster {
+    --cluster-space: 0.25rem 1rem;
+  }
+
   .card__action {
     color: var(--sockeye-orange);
     text-decoration: underline;
@@ -90,12 +100,49 @@
   text-decoration: none;
 }
 
-.card--link:hover {
-  .card__img {
+/* Zooms the photo inside its frame, so the frame and border stay put beside the text */
+@media (prefers-reduced-motion: no-preference) {
+  .card--link:hover .card__img img {
     transform: scale(1.05);
   }
+}
 
+.card--link:hover {
   .card__action {
     color: var(--text);
+  }
+}
+
+/* Spans the whole grid with the image beside the text, e.g. the newest blog post */
+.card--feature {
+  grid-column: 1 / -1;
+
+  @media (min-width: 640px) {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+
+    .card__img {
+      border-bottom: 0;
+      border-right: 4px solid var(--sockeye-orange);
+    }
+
+    /* Centred as one group; there's no row of cards to line the action up with */
+    .card__content {
+      justify-content: center;
+
+      > .card__action {
+        margin-top: 0;
+      }
+    }
+  }
+
+  .card__title {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+
+    @media (min-width: 1024px) {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
   }
 }

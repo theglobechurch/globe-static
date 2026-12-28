@@ -1,7 +1,7 @@
 ---
 pagination:
   data: posts
-  size: 5
+  size: 10
 title: Blog
 description: On The Globe Church blog members of our church family share their reflections on faith, life, and living in London…
 layout: default
@@ -34,33 +34,37 @@ featuredImage: ./src/_assets/img/core/blog.jpg
 
 <main class="region">
 
-  <div class="my-4 glbContainer grid gap-4 scroll-mt-4 lg:scroll-mt-12" id="posts">
+  <div class="glbContainer card-grid scroll-mt-4 lg:scroll-mt-12" id="posts">
     {% for item in pagination.items %}
       {% set authorDetails = item.author | authorLookup(people) %}
-      <a href="/blog/{{ item.slug }}" class="w-full text-blue group no-underline transition-colors bg-lark-green/10 p-4 hover:bg-lark-green/20">
-        <div class="flex flex-col sm:flex-col-reverse">
-          <h2 class="uppercase font-bold">{{ item.title | safe }}</h2>
-          <div class="flex flex-col sm:flex-row gap-1 sm:gap-4">
-            <date class="text-sm with-icon">
-              {% svgIcon "icon-calendar", "icon", "Date" %}
-              <span>{{ item.date | globeDate }}</span>
-            </date>
-            {% if authorDetails %}
-            <p class="text-sm with-icon">
-              {% svgIcon "icon-person", "icon", "Author" %}
-              <span>{{ authorDetails.name }}</span>
-            </p>
-            {% endif %}
-          </div>
+      {% set postImage = item.featured_img_url or "./src/_assets/img/passThrough/placeholder/1.jpg" %}
+      <a href="/blog/{{ item.slug }}" class="card card--link{% if loop.first %} card--feature{% endif %}">
+        <div class="card__img">
+          {% if loop.first %}
+            {% rwdImg postImage, "", [550, 850, 1200, 1600], "", "(min-width: 640px) 60vw, 100vw", false, "16:9" %}
+          {% else %}
+            {% rwdImg postImage, "", [400, 600, 850], "", "(min-width: 640px) calc(33vw - 6rem), (min-width: 480px) calc(50vw - 4.5rem), calc(100vw - 4rem)", true, "16:9" %}
+          {% endif %}
         </div>
-
-        <p class="my-2 max-w-prose">
-          {{ item.description }}
-        </p>
-
-        <button class="underline group-hover:no-underline">
-          Keep reading
-        </button>
+        <div class="card__content">
+          <div class="card__header">
+            <h2 class="card__title">{{ item.title | safe }}</h2>
+            <div class="cluster">
+              <p class="card__meta">
+                {% svgIcon "icon-calendar", "", "Date" %}
+                <span>{{ item.date | globeDate }}</span>
+              </p>
+              {% if authorDetails %}
+              <p class="card__meta">
+                {% svgIcon "icon-person", "", "Author" %}
+                <span>{{ authorDetails.name }}</span>
+              </p>
+              {% endif %}
+            </div>
+          </div>
+          <p class="card__summary">{{ item.description }}</p>
+          <p class="card__action">Keep reading</p>
+        </div>
       </a>
     {% endfor %}
   </div>

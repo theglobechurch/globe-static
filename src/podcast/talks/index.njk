@@ -45,26 +45,12 @@ featuredImage: ./src/_assets/img/core/the-globe-church-talks.jpg
 <section class="region scroll-mt-4" id="allEpisodes">
   <div class="glbContainer mb-4">
 
-    <div class="w-full grid grid-cols-1 divide-y divide-orange/30">
+    <ol class="talkList" role="list">
     {% for episode in podcast %}
-      <a href="/podcast/talks/{{ episode.slug }}" class="p-4 no-underline flex gap-2 justify-between items-center hover:underline group">
-        <div>
-          <h3 class="font-bold">Globe Talks: {{ episode.title }}</h3>
-
-          <p class="text-sm text-blue with-icon">
-            {% svgIcon "icon-calendar", "icon", "Date" %}
-            <span>{{ episode.date | globeDate }}</span>
-          </p>
-        </div>
-        <div class="flex-shrink-0">
-          <p class="with-icon">
-            <span>Listen now</span>
-            {% svgIcon "icon-play", "icon icon--large icon--nudge", "Play icon" %}
-          </p>
-        </div>
-      </a>
+      {% set talk = { url: "/podcast/talks/" ~ episode.slug, title: "Globe Talks: " ~ episode.title, date: episode.date } %}
+      {% include "blocks/talkListItem.njk" %}
     {% endfor %}
-    </div>
+    </ol>
 
   </div>
 </section>

@@ -1,0 +1,33 @@
+/* Rows of talks, e.g. sermons in a series: title and details, with "Listen now" on the right */
+.talkList {
+  li + li {
+    border-top: 1px solid color-mix(in srgb, var(--sockeye-orange) 30%, transparent);
+  }
+}
+
+.talkList__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.talkList__title {
+  font-weight: 700;
+}
+
+.talkList__meta {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--petrel-blue);
+}
+
+.talkList__action {
+  flex-shrink: 0;
+}

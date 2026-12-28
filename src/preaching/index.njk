@@ -47,32 +47,22 @@ featuredImage: ./src/_assets/img/core/the-globe-church-preaching.jpg
     <div class="sectionHeader">
       <h2 class="heading">Sermon Series</h2>
     </div>
-    <div class="inset">
-      <div
-        class="grid gap-4 grid-cols-2 sm:gap-8 sm:grid-cols-3 md:grid-cols-4"
-      >
-        {% for series in sermonseries | sort(true, true, 'start_date') %}
-        <a href="/preaching/{{ series.slug }}" class="block no-underline group">
-          <div
-            class="aspect-square rounded bg-cover bg-center overflow-hidden relative"
-          >
-            {% rwdImg series.artwork_url, "", [450, 600], "inset-0 w-full h-full
-            absolute object-cover saturate-100 transition
-            group-hover:saturate-[1.1] group-hover:scale-110", "33vw" %}
+    <ul class="card-grid card-grid--tiles" role="list">
+      {% for series in sermonseries | sort(true, true, 'start_date') %}
+      <li>
+        <a href="/preaching/{{ series.slug }}" class="seriesTile">
+          <div class="seriesTile__art">
+            {% rwdImg series.artwork_url, "", [450, 600], "", "(min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw" %}
           </div>
-          <div class="px-1">
-            <p class="uppercase font-bold wrap-balance">{{ series.title }}</p>
-            {% if series.start_date %} {% set sermons = series |
-            sermonsInSeries(preaching) | sort(false, true, 'sermonDate') %}
-            <p class="text-sm text-blue">
-              {% dateRange sermons.at(0).sermonDate, sermons.at(-1).sermonDate %}
-            </p>
-            {% endif %}
-          </div>
+          <p class="seriesTile__title">{{ series.title }}</p>
+          {% if series.start_date %}
+          {% set sermons = series | sermonsInSeries(preaching) | sort(false, true, 'sermonDate') %}
+          <p class="seriesTile__date">{% dateRange sermons.at(0).sermonDate, sermons.at(-1).sermonDate %}</p>
+          {% endif %}
         </a>
-        {% endfor %}
-      </div>
-    </div>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 

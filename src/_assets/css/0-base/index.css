@@ -14,6 +14,13 @@ figcaption {
   text-wrap: balance;
 }
 
+/* Lists marked role="list" are layout, not prose; :where keeps this below any composition's spacing */
+:where(ul, ol)[role="list"] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 @view-transition {
   navigation: auto;
 }

@@ -53,32 +53,12 @@ eleventyComputed:
       <h2 class="heading">In this series</h2>
     </div>
 
-    <div class="w-full grid grid-cols-1 divide-y divide-orange/30">
-
+    <ol class="talkList" role="list">
       {% for sermon in sermons %}
-        <a href="/resources/{{ sermon.slug }}" class="p-4 no-underline flex gap-2 justify-between items-center hover:underline group">
-          <div>
-            <h3 class="font-bold">{{ sermon.title }}</h3>
-            {% if sermon.meta.glb_sermon_passage %}
-            <p class="text-sm text-blue with-icon">
-              {% svgIcon "icon-book", "icon", "Preaching passage" %}
-              <span>{{ sermon.meta.glb_sermon_passage }}</span>
-            </p>
-            {% endif %}
-            <p class="text-sm text-blue with-icon">
-              {% svgIcon "icon-calendar", "icon", "Date" %}
-              <span>{{ sermon.sermonDate | globeDate }}</span>
-            </p>
-          </div>
-          <div class="flex-shrink-0">
-            <p class="with-icon">
-              <span>Listen now</span>
-              {% svgIcon "icon-play", "icon icon--large icon--nudge", "Play icon" %}
-            </p>
-          </div>
-        </a>
+        {% set talk = { url: "/resources/" ~ sermon.slug, title: sermon.title, passage: sermon.meta.glb_sermon_passage, date: sermon.sermonDate } %}
+        {% include "blocks/talkListItem.njk" %}
       {% endfor %}
-    </div>
+    </ol>
   </div>
 
 </main>

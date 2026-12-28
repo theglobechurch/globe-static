@@ -1,0 +1,24 @@
+{#
+  One row of a .talkList. Set talk first: { url, title, date } and, optionally, passage
+#}
+<li>
+  <a href="{{ talk.url }}" class="talkList__link">
+    <div>
+      <h3 class="talkList__title">{{ talk.title }}</h3>
+      {% if talk.passage %}
+      <p class="talkList__meta with-icon">
+        {% svgIcon "icon-book", "icon", "Preaching passage" %}
+        <span>{{ talk.passage }}</span>
+      </p>
+      {% endif %}
+      <p class="talkList__meta with-icon">
+        {% svgIcon "icon-calendar", "icon", "Date" %}
+        <span>{{ talk.date | globeDate }}</span>
+      </p>
+    </div>
+    <p class="talkList__action with-icon">
+      <span>Listen now</span>
+      {% svgIcon "icon-play", "icon icon--large icon--nudge", "Play icon" %}
+    </p>
+  </a>
+</li>
