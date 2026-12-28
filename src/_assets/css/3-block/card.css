@@ -146,3 +146,11 @@
     }
   }
 }
+
+/* Set inline per post, so the image moves into the post's header; reduced motion keeps the plain crossfade */
+@media (prefers-reduced-motion: no-preference) {
+  .card__img {
+    view-transition-name: var(--view-transition-name, none);
+    view-transition-class: sharedImage;
+  }
+}

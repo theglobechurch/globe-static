@@ -24,3 +24,10 @@ figcaption {
 @view-transition {
   navigation: auto;
 }
+
+/* Shared images differ in shape between pages (16:9 card, 16:7 header), so crop rather than stretch */
+::view-transition-old(*.sharedImage),
+::view-transition-new(*.sharedImage) {
+  height: 100%;
+  object-fit: cover;
+}

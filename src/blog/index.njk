@@ -39,7 +39,7 @@ featuredImage: ./src/_assets/img/core/blog.jpg
       {% set authorDetails = item.author | authorLookup(people) %}
       {% set postImage = item.featured_img_url or "./src/_assets/img/passThrough/placeholder/1.jpg" %}
       <a href="/blog/{{ item.slug }}" class="card card--link{% if loop.first %} card--feature{% endif %}">
-        <div class="card__img">
+        <div class="card__img"{% if item.featured_media %} style="--view-transition-name: post-{{ item.id }}"{% endif %}>
           {% if loop.first %}
             {% rwdImg postImage, "", [550, 850, 1200, 1600], "", "(min-width: 640px) 60vw, 100vw", false, "16:9" %}
           {% else %}

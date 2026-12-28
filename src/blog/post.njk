@@ -16,7 +16,7 @@ eleventyComputed:
 <main class="region">
   <header class="pageHeader glbContainer">
     {% if post.featured_media %}
-    <div class="pageHeader__media">
+    <div class="pageHeader__media" style="--view-transition-name: post-{{ post.id }}">
       {% rwdImg post.featured_img_url, "", [550, 1024, 1512, 2056], "pageHeader__image", "100vw", false %}
     </div>
     {% endif %}

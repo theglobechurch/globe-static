@@ -48,9 +48,19 @@
   }
 }
 
+/* 16:9 to match the blog cards, so a card's image scales into the header without changing shape */
+.pageHeader__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
 .pageHeader__image {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 @media (min-width: 640px) {
@@ -62,24 +72,33 @@
       grid-area: 1 / 1;
     }
 
-    .pageHeader__media {
-      position: relative;
-      aspect-ratio: 16 / 7;
-      overflow: hidden;
-    }
-
-    .pageHeader__image {
+    /* On the media rather than the body, so in a view transition the fade moves with the image */
+    .pageHeader__media::after {
+      content: "";
       position: absolute;
       inset: 0;
-      height: 100%;
-      object-fit: cover;
+      background-image: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--cream) 20%, transparent), var(--cream));
     }
 
     /* Positioned so it paints above the (positioned) media */
     .pageHeader__body {
       position: relative;
       justify-content: flex-end;
-      background-image: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--cream) 20%, transparent), var(--cream));
+    }
+  }
+}
+
+/* Pairs with .card__img on the blog list: see card.css */
+@media (prefers-reduced-motion: no-preference) {
+  .pageHeader__media {
+    view-transition-name: var(--view-transition-name, none);
+    view-transition-class: sharedImage;
+  }
+
+  /* A moving image is drawn above the page, hiding the title until it lands; naming the body draws it above the image instead */
+  @media (min-width: 640px) {
+    .pageHeader:has(.pageHeader__media) .pageHeader__body {
+      view-transition-name: pageHeaderBody;
     }
   }
 }
