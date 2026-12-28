@@ -1,5 +1,5 @@
-<date class="flex gap-2 items-start">
-  {% svgIcon "clock", "shrink-0 h-4 w-4 mt-1", "Event time" %}
+<date class="with-icon">
+  {% svgIcon "clock", "icon", "Event time" %}
 
   <span>
     {% set startDay = event.startDate | globeDate %}
@@ -16,8 +16,8 @@
 </date>
 
 {% if event.venue %}
-<p class="flex gap-2 items-start" itemprop="location" itemscope itemtype="https://schema.org/Place">
-  {% svgIcon "pin", "shrink-0 h-4 w-4 mt-1", "Event location" %}
+<p class="with-icon" itemprop="location" itemscope itemtype="https://schema.org/Place">
+  {% svgIcon "pin", "icon", "Event location" %}
   <span class="venue">
     <span itemprop="name">{{ event.venue.name }}</span>
     {% if event.venue.address %}
@@ -36,8 +36,8 @@
 
 {% set link = event.data.url | webLink %}
 {% if link %}
-<p class="flex gap-2 items-start">
-  {% svgIcon "web", "shrink-0 h-4 w-4 mt-1", "Website" %}
+<p class="with-icon">
+  {% svgIcon "web", "icon", "Website" %}
   <a itemprop="url" href="{{ link.href }}" target="_blank" rel="noopener">More info on {{ link.domain }}</a>
 </p>
 {% endif %}

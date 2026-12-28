@@ -41,13 +41,13 @@ featuredImage: ./src/_assets/img/core/blog.jpg
         <div class="flex flex-col sm:flex-col-reverse">
           <h2 class="uppercase font-bold">{{ item.title | safe }}</h2>
           <div class="flex flex-col sm:flex-row gap-1 sm:gap-4">
-            <date class="text-sm flex gap-1 items-center">
-              {% svgIcon "icon-calendar", "shrink-0 h-4 w-4", "Date" %}
+            <date class="text-sm with-icon">
+              {% svgIcon "icon-calendar", "icon", "Date" %}
               <span>{{ item.date | globeDate }}</span>
             </date>
             {% if authorDetails %}
-            <p class="text-sm flex gap-1 items-center">
-              {% svgIcon "icon-person", "shrink-0 h-4 w-4", "Author" %}
+            <p class="text-sm with-icon">
+              {% svgIcon "icon-person", "icon", "Author" %}
               <span>{{ authorDetails.name }}</span>
             </p>
             {% endif %}

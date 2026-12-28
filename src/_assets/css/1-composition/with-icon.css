@@ -1,0 +1,10 @@
+/* Icon beside text, centred on the first line so it stays there when the text wraps */
+.with-icon {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--with-icon-gap, 0.5rem);
+
+  > .icon {
+    margin-block: calc((1lh - var(--icon-size, 1rem)) / 2);
+  }
+}

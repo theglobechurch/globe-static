@@ -1,0 +1,27 @@
+/* Inline icon; --icon-size lets compositions such as .with-icon line it up with text */
+.icon {
+  flex-shrink: 0;
+  width: var(--icon-size, 1rem);
+  height: var(--icon-size, 1rem);
+}
+
+.icon--large {
+  --icon-size: 1.5rem;
+}
+
+/* Moves right when the link around it is hovered, e.g. "Listen now" on a whole-row link */
+.icon--nudge {
+  --icon-nudge: translateX(0.25rem);
+  transition: transform var(--transition-duration) ease;
+}
+
+/*
+ * The one hover-movement rule for icons. Blocks and contexts choose the direction by setting --icon-nudge;
+ * left unset, the icon stays put.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button):hover .icon--nudge,
+  .iconLink:hover svg {
+    transform: var(--icon-nudge, none);
+  }
+}

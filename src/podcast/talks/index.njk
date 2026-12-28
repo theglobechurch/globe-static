@@ -55,15 +55,15 @@ featuredImage: ./src/_assets/img/core/the-globe-church-talks.jpg
         <div>
           <h3 class="font-bold">Globe Talks: {{ episode.title }}</h3>
 
-          <p class="text-sm text-blue flex gap-2 items-top">
-            {% svgIcon "icon-calendar", "shrink-0 h-4 w-4", "Date" %}
+          <p class="text-sm text-blue with-icon">
+            {% svgIcon "icon-calendar", "icon", "Date" %}
             <span>{{ episode.date | globeDate }}</span>
           </p>
         </div>
         <div class="flex-shrink-0">
-          <p class="flex items-center">
+          <p class="with-icon">
             <span>Listen now</span>
-            {% svgIcon "icon-play", "ml-1 h-6 w-6 inline-block transition group-hover:translate-x-1", "Play icon" %}
+            {% svgIcon "icon-play", "icon icon--large icon--nudge", "Play icon" %}
           </p>
         </div>
       </a>

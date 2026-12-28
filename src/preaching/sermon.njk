@@ -26,33 +26,33 @@ eleventyComputed:
       {% include "blocks/breadcrumbs.njk" %}
 
       <h1 class="heading pageHeader__title">{{ title }}</h1>
+
+      <div class="pageHeader__meta">
+        {% if preaching.sermonDate %}
+        <date>
+          {% svgIcon "icon-calendar", "", "Date" %}
+          <span>{{ preaching.sermonDate | globeDate }}</span>
+        </date>
+        {% endif %}
+
+        {% if preaching.meta.glb_sermon_passage %}
+        <p>
+          {% svgIcon "icon-book", "", "Preaching passage" %}
+          <span>{{ preaching.meta.glb_sermon_passage }}</span>
+        </p>
+        {% endif %}
+
+        {% if authorDetails %}
+        <p>
+          {% svgIcon "icon-person", "", "Preached by" %}
+          <span>{{ authorDetails.name }}</span>
+        </p>
+        {% endif %}
+      </div>
     </div>
   </header>
 
   <div class="glbContainer">
-
-    <div class="md:flex gap-4 px-4 mb-4">
-      {% if preaching.sermonDate %}
-      <date class="text-sm flex gap-2 items-center">
-        {% svgIcon "icon-calendar", "shrink-0 h-4 w-4", "Date" %}
-        <span>{{ preaching.sermonDate | globeDate }}</span>
-      </date>
-      {% endif %}
-
-      {% if preaching.meta.glb_sermon_passage %}
-      <p class="text-sm flex gap-2 items-center">
-        {% svgIcon "icon-book", "shrink-0 h-4 w-4", "Preaching passage" %}
-        <span>{{ preaching.meta.glb_sermon_passage }}</span>
-      </p>
-      {% endif %}
-
-      {% if authorDetails %}
-      <p class="text-sm flex gap-2 items-center">
-        {% svgIcon "icon-person", "shrink-0 h-4 w-4", "Preached by" %}
-        <span>{{ authorDetails.name }}</span>
-      </p>
-      {% endif %}
-    </div>
 
     <div class="prose gutter mb-4">
       {{ preaching.content | safe }}

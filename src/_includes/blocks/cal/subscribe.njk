@@ -1,9 +1,9 @@
-<a
-  href="#subscribe"
+<button
+  type="button"
   x-data
-  @click.prevent="document.getElementById('subscribe').showModal()"
-  class="text-black no-underline inline-flex gap-1 items-center group"
+  @click="document.getElementById('subscribe').showModal()"
+  class="iconLink"
 >
-  {% svgIcon "icon-calendar", "h-4 w-4 inline-block transition" %}
-  <span class="underline hover:no-underline">Subscribe to the church calendar</span>
-</a>
+  {% svgIcon "icon-calendar" %}
+  <span>Subscribe to the church calendar</span>
+</button>

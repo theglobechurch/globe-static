@@ -10,12 +10,14 @@
 @import "1-composition/region.css";
 @import "1-composition/flow.css";
 @import "1-composition/inset.css";
+@import "1-composition/with-icon.css";
 
 /* UTILITIES */
 @import "2-utilities/index.css";
 
 /* BLOCKS */
 @import "3-block/iconLink.css"; /* first: other blocks override it in context */
+@import "3-block/icon.css";
 @import "3-block/header.css";
 @import "3-block/topBar.css";
 @import "3-block/menuButton.css";

@@ -1,14 +1,20 @@
 /*
- * Icon beside underlined text. Contexts can set --iconLink-underline;
- * overriding the colour directly would also block the hover fade.
+ * Icon beside underlined text: an <a> when it navigates, a <button> when it runs an action.
+ * Contexts can set --iconLink-underline; overriding the colour directly would also block the hover fade.
+ * Size and hover movement come from icon.css through --icon-size and --icon-nudge.
  */
 .iconLink {
   text-decoration: none;
   display: flex;
   gap: 0.25rem;
-  align-items: center;
+  align-items: flex-start;
   color: var(--text);
   margin-top: 0.5rem;
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 
   span {
     text-underline-offset: 0.2rem;
@@ -17,11 +23,13 @@
     transition: all var(--transition-duration) ease;
   }
 
+  /* Centred on the first line, so it stays there when the text wraps */
   svg {
-    width: 1rem;
-    height: 1rem;
-    display: inline-block;
-    transition: all var(--transition-duration) ease;
+    flex-shrink: 0;
+    width: var(--icon-size, 1rem);
+    height: var(--icon-size, 1rem);
+    margin-block: calc((1lh - var(--icon-size, 1rem)) / 2);
+    transition: transform var(--transition-duration) ease;
   }
 
   /* Fades out like .textLink */
@@ -30,25 +38,21 @@
   }
 }
 
-/* Nudges the icon on hover; contexts like the dialog set their own direction */
-.iconLink--animate:hover svg {
-  transform: translateX(0.25rem);
+.iconLink--animate {
+  --icon-nudge: translateX(0.25rem);
 }
 
-.iconLink--back:hover svg {
-  transform: translateX(-0.25rem);
+.iconLink--back {
+  --icon-nudge: translateX(-0.25rem);
 }
 
-.iconLink--down:hover svg {
-  transform: translateY(0.25rem);
+.iconLink--down {
+  --icon-nudge: translateY(0.25rem);
 }
 
 /* Larger icon on wider screens, e.g. the home page header and contact social links */
 .iconLink--med {
   @media (min-width: 675px) {
-    svg {
-      width: 1.5rem;
-      height: 1.5rem;
-    }
+    --icon-size: 1.5rem;
   }
 }
