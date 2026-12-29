@@ -1,4 +1,4 @@
-/* Padding sits outside glbContainer so the max width matches the page header and footer */
+/* Padding sits outside container so the max width matches the page header and footer */
 .contact {
   margin-block: 3rem;
   padding-inline: 1rem;

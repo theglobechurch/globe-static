@@ -15,7 +15,7 @@ featuredImage: ./src/_assets/img/core/blog.jpg
     {% rwdImg "./src/_assets/img/core/blog.jpg", "The Globe Church Blog", [330, 550, 1024, 1500, 2560], "landingHeader__image", "50vw" %}
   </div>
 
-  <div class="landingHeader__body glbContainer">
+  <div class="landingHeader__body container">
     <div class="landingHeader__content flow">
       <h1 class="heading landingHeader__title">Church Blog</h1>
       <p>
@@ -34,7 +34,7 @@ featuredImage: ./src/_assets/img/core/blog.jpg
 
 <main class="region">
 
-  <div class="glbContainer card-grid scroll-target" id="posts">
+  <div class="container card-grid scroll-target" id="posts">
     {% for item in pagination.items %}
       {% set authorDetails = item.author | authorLookup(people) %}
       {% set postImage = item.featured_img_url or "./src/_assets/img/passThrough/placeholder/1.jpg" %}
@@ -69,7 +69,7 @@ featuredImage: ./src/_assets/img/core/blog.jpg
     {% endfor %}
   </div>
 
-  <nav class="pagination glbContainer" aria-label="Blog pages">
+  <nav class="pagination container" aria-label="Blog pages">
     <p class="pagination__step">
       {% if pagination.href.previous %}
       <a class="iconLink iconLink--back" href="{{ pagination.href.previous }}">

@@ -17,7 +17,7 @@ eleventyComputed:
 {% endif %}
 
 <main class="region">
-  <header class="pageHeader glbContainer">
+  <header class="pageHeader container">
     {% if series.artwork_url %}
     <div class="pageHeader__media">
       {% rwdImg series.artwork_url, "", [550, 1024, 1512, 2056], "pageHeader__image", "100vw" %}
@@ -41,14 +41,14 @@ eleventyComputed:
   </header>
 
   {% if series.description %}
-  <div class="glbContainer">
+  <div class="container">
     <div class="prose gutter">
       <p>{{ series.description }}</p>
     </div>
   </div>
   {% endif %}
 
-  <div class="glbContainer flow">
+  <div class="container flow">
     <div class="sectionHeader">
       <h2 class="heading">In this series</h2>
     </div>
@@ -64,7 +64,7 @@ eleventyComputed:
 </main>
 
 <div class="region">
-  <div class="glbContainer">
+  <div class="container">
 
     {% include 'blocks/podcast.njk' %}
 

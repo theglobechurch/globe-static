@@ -15,7 +15,7 @@ eleventyComputed:
 {% set series = preaching.sermon_series[0] | seriesLookup(sermonseries) %}
 
 <main class="region">
-  <header class="pageHeader glbContainer">
+  <header class="pageHeader container">
     {% if preaching.sermonImage %}
     <div class="pageHeader__media">
       {% rwdImg preaching.sermonImage, "", [550, 1024, 1512, 2056], "pageHeader__image", "100vw" %}
@@ -52,7 +52,7 @@ eleventyComputed:
     </div>
   </header>
 
-  <div class="glbContainer flow">
+  <div class="container flow">
 
     <div class="prose gutter">
       {{ preaching.content | safe }}
@@ -78,7 +78,7 @@ eleventyComputed:
 </main>
 
 <div class="region">
-  <div class="glbContainer">
+  <div class="container">
 
     {% include 'blocks/podcast.njk' %}
 

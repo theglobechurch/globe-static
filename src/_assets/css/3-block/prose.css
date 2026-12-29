@@ -1,6 +1,6 @@
 /*
  * Body text from WordPress, which arrives without classes.
- * Every inner selector is wrapped in :where() to stay at 0,1,0: enough to beat Tailwind's preflight,
+ * Every inner selector is wrapped in :where() to stay at 0,1,0: enough to beat the element rules in 0-base,
  * low enough for WordPress fixes such as .glb_peopleList and wordpress.css to override.
  */
 .prose {

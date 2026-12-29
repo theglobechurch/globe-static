@@ -7,7 +7,7 @@
   x-data="coreNav"
   @click.outside="close()"
 >
-  <div class="topBar glbContainer" x-bind:class="navOpen && 'topBar--navOpen'">
+  <div class="topBar container" x-bind:class="navOpen && 'topBar--navOpen'">
     <a href="/" title="The Globe Church">
       <h1 class="sr-only">The Globe Church</h1>
       {% svgIcon "tgcLogoFilled", "", "The Globe Church" %}

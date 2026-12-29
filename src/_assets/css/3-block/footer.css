@@ -9,11 +9,8 @@
   :where(a) {
     color: var(--petrel-blue);
     text-decoration-color: var(--sockeye-orange);
-    transition: text-decoration-color var(--transition-duration) ease;
 
     &:hover {
-      /* Needed to beat tw.css's a:hover { text-decoration: none } */
-      text-decoration-line: underline;
       text-decoration-color: transparent;
     }
   }
@@ -68,11 +65,8 @@
   /* Underline fades in on hover: the reverse of .textLink */
   .footer__link {
     text-decoration-color: transparent;
-    transition: text-decoration-color var(--transition-duration) ease;
 
     &:hover {
-      /* Needed to beat tw.css's a:hover { text-decoration: none } */
-      text-decoration-line: underline;
       text-decoration-color: var(--sockeye-orange);
     }
   }

@@ -14,7 +14,7 @@ eleventyComputed:
 {% set authorDetails = post.author | authorLookup(people) %}
 
 <main class="region">
-  <header class="pageHeader glbContainer">
+  <header class="pageHeader container">
     {% if post.featured_media %}
     <div class="pageHeader__media" style="--view-transition-name: post-{{ post.id }}">
       {% rwdImg post.featured_img_url, "", [550, 1024, 1512, 2056], "pageHeader__image", "100vw", false %}
@@ -42,7 +42,7 @@ eleventyComputed:
     </div>
   </header>
 
-  <div class="glbContainer sidebar-layout sidebar-layout--end sidebar-layout--quarter">
+  <div class="container sidebar-layout sidebar-layout--end sidebar-layout--quarter">
     <article class="prose gutter">
       {{ post.body | safe }}
     </article>

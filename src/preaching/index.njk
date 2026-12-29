@@ -10,7 +10,7 @@ featuredImage: ./src/_assets/img/core/the-globe-church-preaching.jpg
     {% rwdImg "./src/_assets/img/core/the-globe-church-preaching.jpg", "Members of The Globe Church", [330, 550, 1024, 1500, 2560], "landingHeader__image", "50vw" %}
   </div>
 
-  <div class="landingHeader__body glbContainer">
+  <div class="landingHeader__body container">
     <div class="landingHeader__content flow">
       <h1 class="heading landingHeader__title">{{ title }}</h1>
       <p>
@@ -37,13 +37,13 @@ featuredImage: ./src/_assets/img/core/the-globe-church-preaching.jpg
 </header>
 
 <section class="region">
-  <div class="glbContainer">
+  <div class="container">
     {% include 'blocks/latestSermon.njk' %}
   </div>
 </section>
 
 <section class="region scroll-target" id="allSeries">
-  <div class="glbContainer flow">
+  <div class="container flow">
     <div class="sectionHeader">
       <h2 class="heading">Sermon Series</h2>
     </div>
@@ -68,5 +68,5 @@ featuredImage: ./src/_assets/img/core/the-globe-church-preaching.jpg
 
 {# TODO: This needs a bit of a tidy here #}
 <div class="region">
-  <div class="glbContainer">{% include 'blocks/podcast.njk' %}</div>
+  <div class="container">{% include 'blocks/podcast.njk' %}</div>
 </div>

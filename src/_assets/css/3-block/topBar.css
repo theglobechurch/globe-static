@@ -12,7 +12,7 @@
   /* Same 1rem outer gutter as .region, so the logo lines up with the page text at every width */
   inset-inline: 1rem;
   width: auto;
-  /* Magic number to beat tailwind */
+  /* Above .navOverlay (20), so the menu button stays usable while it's open */
   z-index: 21;
 
   svg {

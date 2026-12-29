@@ -11,7 +11,7 @@ eleventyComputed:
 ---
 
 <main class="region" itemscope itemtype="https://schema.org/Event">
-  <header class="pageHeader glbContainer">
+  <header class="pageHeader container">
     <div class="pageHeader__body">
       {% set crumbs = [{ url: "/calendar#thisWeek", title: "All events" }] %}
       {% include "blocks/breadcrumbs.njk" %}
@@ -24,7 +24,7 @@ eleventyComputed:
     </div>
   </header>
 
-  <div class="glbContainer sidebar-layout sidebar-layout--quarter">
+  <div class="container sidebar-layout sidebar-layout--quarter">
     <aside class="articleAside">
       <div class="articleAside__section">
         {% include 'blocks/cal/eventMeta.njk' %}
@@ -46,7 +46,7 @@ eleventyComputed:
 </main>
 
 <div class="region">
-  <div class="glbContainer">
+  <div class="container">
     {% include 'blocks/cal/eventsUpcoming.njk' %}
   </div>
 </div>

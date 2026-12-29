@@ -1,7 +1,7 @@
 ---
 ---
 <main class="region">
-  <header class="pageHeader glbContainer">
+  <header class="pageHeader container">
     <div class="pageHeader__body">
       {% set crumbs = [{ url: "/about/team", title: "The team" }] %}
       {% include "blocks/breadcrumbs.njk" %}
@@ -10,7 +10,7 @@
     </div>
   </header>
 
-  <div class="glbContainer sidebar-layout sidebar-layout--end sidebar-layout--quarter">
+  <div class="container sidebar-layout sidebar-layout--end sidebar-layout--quarter">
     <article class="prose gutter">
       {{ person.profile_big_bio | safe | nl2br }}
     </article>

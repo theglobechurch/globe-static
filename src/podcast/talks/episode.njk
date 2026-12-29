@@ -14,7 +14,7 @@ eleventyComputed:
 {% set authorDetails = episode.author | authorLookup(people) %}
 
 <main class="region">
-  <header class="pageHeader glbContainer">
+  <header class="pageHeader container">
     <div class="pageHeader__media">
       {% rwdImg featuredImage, "", [550, 1024, 1512, 2056], "pageHeader__image", "100vw" %}
     </div>
@@ -49,7 +49,7 @@ eleventyComputed:
     </div>
   </header>
 
-  <div class="glbContainer flow">
+  <div class="container flow">
 
     <div class="prose gutter">
       {{ episode.content | safe }}
@@ -63,7 +63,7 @@ eleventyComputed:
 </main>
 
 <section class="region">
-  <div class="glbContainer">
+  <div class="container">
 
     {% include 'blocks/latestSermon.njk' %}
 

@@ -1,5 +1,6 @@
 /* BASE */
 @import "0-base/tokens.css";
+@import "0-base/reset.css";
 @import "0-base/fonts.css";
 @import "0-base/index.css";
 

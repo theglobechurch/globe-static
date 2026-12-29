@@ -26,4 +26,4 @@ Twitter: https://twitter.com/phil_tinker
 
 /* SITE */
 
-Components: Eleventy (11ty), Tailwind CSS, Hosted with Netlify
+Components: Eleventy (11ty), CUBE CSS, Hosted with Netlify

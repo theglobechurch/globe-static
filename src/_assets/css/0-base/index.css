@@ -1,6 +1,21 @@
 html {
+  font-family: "brandon-grotesque", sans-serif;
   color: var(--petrel-blue);
   background-color: var(--cream);
+}
+
+/* The underline fades out on hover rather than vanishing, which can't be animated */
+a {
+  color: var(--sockeye-orange);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.2rem;
+  transition: text-decoration-color var(--transition-duration) ease;
+}
+
+/* :where keeps this at element weight, so blocks that set their own link colours still win */
+a:where(:hover) {
+  text-decoration-color: transparent;
 }
 
 h1,
@@ -12,13 +27,6 @@ h6,
 caption,
 figcaption {
   text-wrap: balance;
-}
-
-/* Lists marked role="list" are layout, not prose; :where keeps this below any composition's spacing */
-:where(ul, ol)[role="list"] {
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 @view-transition {

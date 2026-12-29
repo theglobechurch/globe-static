@@ -1,4 +1,4 @@
-/* Vertical gap between page regions, with side gutters outside the max width (.glbContainer inside) */
+/* Vertical gap between page regions, with side gutters outside the max width (.container inside) */
 .region {
   margin-top: 3rem;
   padding-inline: 1rem;

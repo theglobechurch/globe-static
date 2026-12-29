@@ -10,7 +10,7 @@ featuredImage: ./src/_assets/img/core/the-globe-church-talks.jpg
     {% rwdImg featuredImage, "", [330, 550, 1024, 1500, 2560], "landingHeader__image", "50vw" %}
   </div>
 
-  <div class="landingHeader__body glbContainer">
+  <div class="landingHeader__body container">
     <div class="landingHeader__content flow">
       <h1 class="heading landingHeader__title">{{ title }}</h1>
       <p>
@@ -43,7 +43,7 @@ featuredImage: ./src/_assets/img/core/the-globe-church-talks.jpg
 </header>
 
 <section class="region scroll-target" id="allEpisodes">
-  <div class="glbContainer">
+  <div class="container">
 
     <ol class="talkList" role="list">
     {% for episode in podcast %}
@@ -56,7 +56,7 @@ featuredImage: ./src/_assets/img/core/the-globe-church-talks.jpg
 </section>
 
 <section class="region">
-  <div class="glbContainer">
+  <div class="container">
 
     {% include 'blocks/latestSermon.njk' %}
 
@@ -64,7 +64,7 @@ featuredImage: ./src/_assets/img/core/the-globe-church-talks.jpg
 </section>
 
 <section class="region">
-  <div class="glbContainer">
+  <div class="container">
     {% set podcastPromo = {
       cover: "./src/_assets/img/passThrough/globe-talks-cover.jpg",
       coverAlt: "Globe Talks podcast cover",

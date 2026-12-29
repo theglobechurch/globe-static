@@ -8,7 +8,7 @@
 {% endif %}
 
 <main class="region">
-  <header class="pageHeader glbContainer">
+  <header class="pageHeader container">
     {% if p.featured_img_url %}
     <div class="pageHeader__media">
       {% rwdImg p.featured_img_url, "", [550, 1024, 1512, 2056], "pageHeader__image", "100vw", false %}
@@ -27,7 +27,7 @@
   <div class="flow">
     {% set augLocation = "top" %} {% include 'blocks/augmentedPages.njk' %}
 
-    <div class="glbContainer">
+    <div class="container">
       <article class="prose gutter">{{ p.body | safe }}</article>
     </div>
   </div>
@@ -40,7 +40,7 @@
 {# Keep reading block pulls in parent, child, and sibling pages #}
 {% if childPages | length > 0 or parentPage | length > 0 %}
 <div class="region">
-  <div class="glbContainer flow">
+  <div class="container flow">
 
     <div class="sectionHeader">
       <h2 class="heading">Keep reading…</h2>

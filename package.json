@@ -9,12 +9,8 @@
   },
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "dev": "concurrently npm:dev:11ty npm:dev:css",
-    "build": "concurrently npm:build:11ty npm:build:css",
-    "dev:11ty": "ELEVENTY_ENV=development eleventy --serve",
-    "dev:css": "tailwindcss -i src/_assets/tw.css -o dist/_assets/tw.css --watch",
-    "build:11ty": "ELEVENTY_ENV=production eleventy",
-    "build:css": "tailwindcss -i src/_assets/tw.css -o dist/_assets/tw.css --minify"
+    "dev": "ELEVENTY_ENV=development eleventy --serve",
+    "build": "ELEVENTY_ENV=production eleventy"
   },
   "author": "",
   "license": "ISC",
@@ -25,10 +21,7 @@
     "@11ty/eleventy-plugin-directory-output": "^1.1.0",
     "@11ty/eleventy-plugin-rss": "^3.1.0",
     "@jest/globals": "^30.2.0",
-    "@tailwindcss/container-queries": "^0.1.1",
-    "@tailwindcss/forms": "^0.5.10",
     "alpinejs": "^3.15.3",
-    "concurrently": "^9.1.2",
     "dayjs": "^1.11.13",
     "eleventy-plugin-svg-sprite": "^2.4.4",
     "ent": "^2.2.2",
@@ -37,8 +30,7 @@
     "jest": "^30.2.0",
     "netlify-plugin-cache": "^1.0.3",
     "node-ical": "^0.27.7",
-    "striptags": "^3.2.0",
-    "tailwindcss": "^3.4.17"
+    "striptags": "^3.2.0"
   },
   "overrides": {
     "eleventy-plugin-svg-sprite": {
