@@ -22,6 +22,11 @@
  * Only the first photo shows until bannerImage.js takes over. It then fades each new photo (.is-active) in
  * above the one it replaces (.is-leaving). The fade is on .is-active alone, so a photo that drops out hides at once.
  */
+/* display: none (not just opacity) stops the browser fetching these lazy photos while the first one is still loading */
+.homeHeader__image:not(.is-rotating) picture:not(:first-child) {
+  display: none;
+}
+
 .homeHeader__image picture:not(:first-child) img,
 .homeHeader__image.is-rotating img {
   opacity: 0;

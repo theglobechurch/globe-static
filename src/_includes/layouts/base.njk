@@ -117,6 +117,6 @@
     {% include 'blocks/templateDialog.njk' %}
 
     <!-- last build: {{ data.env }} | {{ data.timestamp | dateToRfc822('Europe/London') }} -->
-    <script defer src="/_assets/js/main.js"></script>
+    <script defer src="/_assets/js/main.js?v={{ data.timestamp }}"></script>
   </body>
 </html>

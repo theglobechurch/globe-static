@@ -1,5 +1,5 @@
 // Slow crossfade between the home header photos. CSS (homeHeader.css) shows only the first until this runs.
-const INTERVAL = 7000;
+const INTERVAL = 5000;
 
 export const bannerImageCrossFade = () => {
   const banner = document.querySelector('.js-imageBanner');
@@ -12,9 +12,6 @@ export const bannerImageCrossFade = () => {
   let current = 0;
   // After the first photo, start at a random one so the second photo varies between visits
   let next = 1 + Math.floor(Math.random() * (slides.length - 1));
-
-  banner.classList.add('is-rotating');
-  slides[current].classList.add('is-active');
 
   const advance = async () => {
     const img = slides[next].querySelector('img');
@@ -41,5 +38,16 @@ export const bannerImageCrossFade = () => {
     setTimeout(advance, INTERVAL);
   };
 
-  setTimeout(advance, INTERVAL);
+  // is-rotating reveals the other photos, which starts their downloads, so wait until the page has loaded
+  const start = () => {
+    banner.classList.add('is-rotating');
+    slides[current].classList.add('is-active');
+    setTimeout(advance, INTERVAL);
+  };
+
+  if (document.readyState === 'complete') {
+    start();
+  } else {
+    addEventListener('load', start, { once: true });
+  }
 };

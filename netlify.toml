@@ -51,3 +51,19 @@ status = 302
 from = "/hello"
 to = "/"
 status = 302
+
+# Built image names carry a content hash, and the CSS and JS URLs carry a per-build ?v=, so all are safe to cache forever
+[[headers]]
+for = "/_assets/img/built/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/_assets/css/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/_assets/js/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"

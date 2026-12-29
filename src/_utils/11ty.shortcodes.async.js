@@ -12,7 +12,7 @@ import {
 // Split out from the `rwdImg` shortcode so it can be retried against a
 // local placeholder if the original `src` (often a remote WordPress URL)
 // fails to process.
-async function buildRwdImg(src, alt, widths, cssClasses, sizes, lazy, aspectRatio, fetchPriority) {
+async function buildRwdImg(src, alt, widths, cssClasses, sizes, lazy, aspectRatio, fetchPriority, avif) {
   let imgWidths = widths;
   let filepath = src;
 
@@ -59,7 +59,7 @@ async function buildRwdImg(src, alt, widths, cssClasses, sizes, lazy, aspectRati
     widths: imgWidths,
     urlPath: IMAGE_URL_PATH,
     outputDir: IMAGE_OUTPUT_DIR,
-    formats: ['webp', 'jpg'],
+    formats: avif ? ['avif', 'webp', 'jpg'] : ['webp', 'jpg'],
     cacheOptions: IMAGE_CACHE_OPTIONS,
 
     // Defer the (expensive) multi-width/multi-format generation until
@@ -121,16 +121,18 @@ export const asyncShortcodes = {
     aspectRatio = null,
     fetchPriority = null
   ) {
+    // AVIF is slow to encode, so it's kept to the homepage, the page whose load speed is measured
+    const avif = this.page?.url === "/";
 
     if (!src) {
-      return buildRwdImg(PLACEHOLDER_IMAGE_PATH, alt, widths, cssClasses, sizes, lazy, aspectRatio, fetchPriority);
+      return buildRwdImg(PLACEHOLDER_IMAGE_PATH, alt, widths, cssClasses, sizes, lazy, aspectRatio, fetchPriority, avif);
     }
 
     try {
-      return await buildRwdImg(src, alt, widths, cssClasses, sizes, lazy, aspectRatio, fetchPriority);
+      return await buildRwdImg(src, alt, widths, cssClasses, sizes, lazy, aspectRatio, fetchPriority, avif);
     } catch (e) {
       console.warn(`[rwdImg] Failed to process "${src}": ${e.message}. Falling back to a placeholder image.`);
-      return buildRwdImg(PLACEHOLDER_IMAGE_PATH, alt, widths, cssClasses, sizes, lazy, aspectRatio, fetchPriority);
+      return buildRwdImg(PLACEHOLDER_IMAGE_PATH, alt, widths, cssClasses, sizes, lazy, aspectRatio, fetchPriority, avif);
     }
   },
 }
