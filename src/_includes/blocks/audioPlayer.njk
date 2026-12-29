@@ -1,0 +1,18 @@
+{#
+  Branded audio controls over the native player (globeAudio.js, audioPlayer.css).
+  Expects `audio`: { src, length, title }. Without JS, only the native player shows.
+#}
+<globe-audio class="audioPlayer gutter" data-title="{{ audio.title }}">
+  <audio src="{{ audio.src }}" preload="metadata" controls></audio>
+
+  <div class="audioPlayer__controls">
+    <button type="button" class="audioPlayer__play" data-play aria-label="Play">
+      {% svgIcon "icon-playSolid", "icon audioPlayer__iconPlay" %}
+      {% svgIcon "icon-pauseSolid", "icon audioPlayer__iconPause" %}
+    </button>
+    <span class="audioPlayer__time" data-current>0:00</span>
+    <input type="range" class="audioPlayer__seek" data-seek min="0" max="0" step="5" value="0" aria-label="Position">
+    <span class="audioPlayer__time" data-duration>{{ audio.length or "0:00" }}</span>
+    <button type="button" class="audioPlayer__rate" data-rate aria-label="Playback speed, 1 times">1×</button>
+  </div>
+</globe-audio>

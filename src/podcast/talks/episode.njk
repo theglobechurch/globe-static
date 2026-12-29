@@ -55,7 +55,8 @@ eleventyComputed:
       {{ episode.content | safe }}
     </div>
 
-    <audio class="audioPlayer gutter" src="{{ episode.podcast_data.url }}" preload="metadata" controls></audio>
+    {% set audio = { src: episode.podcast_data.url, length: episode.podcast_data.length, title: title } %}
+    {% include "blocks/audioPlayer.njk" %}
 
   </div>
 
