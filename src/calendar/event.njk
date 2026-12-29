@@ -21,17 +21,26 @@ eleventyComputed:
       <h1 class="heading pageHeader__title" itemprop="name">
         {{ title | safe}}
       </h1>
-
-      {% include 'blocks/cal/eventMeta.njk' %}
     </div>
   </header>
 
-  <div class="glbContainer">
-    <article class="prose gutter">
+  <div class="glbContainer sidebar-layout sidebar-layout--quarter">
+    <aside class="articleAside">
+      <div class="articleAside__section">
+        {% include 'blocks/cal/eventMeta.njk' %}
+      </div>
 
+      {% if event.venue.map %}
+      <div class="articleAside__section">
+        {% set venue = event.venue %}
+        {% include 'blocks/venueMap.njk' %}
+      </div>
+      {% endif %}
+    </aside>
+
+    <article class="prose gutter">
       {% include 'blocks/cal/eventDescription.njk' %}
     </article>
-
   </div>
 
 </main>
