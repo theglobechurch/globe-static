@@ -34,7 +34,7 @@ featuredImage: "./src/_assets/img/core/the-globe-church-calendar.jpg"
 </header>
 
 <main class="region">
-  <div class="glbContainer scroll-mt-4 lg:scroll-mt-12" id="thisWeek">
+  <div class="glbContainer scroll-target" id="thisWeek">
     {% set eventList = events | eventsFuture | eventsSort %}
     {% include 'blocks/cal/eventList.njk' %}
   </div>

@@ -23,10 +23,13 @@
     </div>
   </header>
 
-  {% set augLocation = "top" %} {% include 'blocks/augmentedPages.njk' %}
+  {# flow spaces any augmented "top" block (e.g. the Sundays notice) from the article #}
+  <div class="flow">
+    {% set augLocation = "top" %} {% include 'blocks/augmentedPages.njk' %}
 
-  <div class="mx-auto lg:container">
-    <article class="prose gutter">{{ p.body | safe }}</article>
+    <div class="glbContainer">
+      <article class="prose gutter">{{ p.body | safe }}</article>
+    </div>
   </div>
 </main>
 
@@ -37,7 +40,7 @@
 {# Keep reading block pulls in parent, child, and sibling pages #}
 {% if childPages | length > 0 or parentPage | length > 0 %}
 <div class="region">
-  <div class="my-4 glbContainer flow">
+  <div class="glbContainer flow">
 
     <div class="sectionHeader">
       <h2 class="heading">Keep reading…</h2>

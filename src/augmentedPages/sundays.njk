@@ -3,16 +3,15 @@ pagePosition: top
 ---
 
 {% if meta.service.overrides %}
-<div class="mx-auto lg:container mb-4 border-orange border p-4">
-
-    <span class="badge mb-2">
-      gathering change
-    </span>
+<div class="glbContainer">
+  <div class="notice">
+    <span class="badge">gathering change</span>
 
     <p>The Globe Church is meeting this Sunday, <strong>{{ meta.service.time }}</strong> at <strong>{{ meta.service.fullAddress }}</strong>.</p>
 
     <p>It's a few minutes walk from {{ meta.service.underground }} Underground station.</p>
 
-    <p><a href="{% mapUrl meta.service.fullAddress %}" class="text-blue decoration-orange" target="_blank" rel="noopener">See a map</a>.</p>
+    <p><a href="{% mapUrl meta.service.fullAddress %}" class="textLink" target="_blank" rel="noopener">See a map</a>.</p>
+  </div>
 </div>
 {% endif %}

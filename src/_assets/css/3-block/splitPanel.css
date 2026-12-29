@@ -62,3 +62,8 @@
     grid-template-columns: 1fr 2fr 1fr;
   }
 }
+
+/* Sits above the Sunday details it qualifies, e.g. "gathering change" on the home page */
+.splitPanel__body .badge {
+  margin-bottom: 0.5rem;
+}

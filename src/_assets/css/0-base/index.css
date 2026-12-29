@@ -31,3 +31,15 @@ figcaption {
   height: 100%;
   object-fit: cover;
 }
+
+/* Only for people who haven't asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Clears the fixed .topBar (topBar.css) */
+#site-content {
+  margin-top: 3rem;
+}

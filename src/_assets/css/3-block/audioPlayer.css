@@ -1,0 +1,5 @@
+/* Native audio controls across the content column */
+.audioPlayer {
+  display: block;
+  width: 100%;
+}

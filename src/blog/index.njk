@@ -34,7 +34,7 @@ featuredImage: ./src/_assets/img/core/blog.jpg
 
 <main class="region">
 
-  <div class="glbContainer card-grid scroll-mt-4 lg:scroll-mt-12" id="posts">
+  <div class="glbContainer card-grid scroll-target" id="posts">
     {% for item in pagination.items %}
       {% set authorDetails = item.author | authorLookup(people) %}
       {% set postImage = item.featured_img_url or "./src/_assets/img/passThrough/placeholder/1.jpg" %}
@@ -69,60 +69,48 @@ featuredImage: ./src/_assets/img/core/blog.jpg
     {% endfor %}
   </div>
 
-  <nav class="my-4 glbContainer">
-    <ol class="p-4 flex gap-2 sm:gap-4 justify-between">
-      <li class="flex gap-2 sm:gap-4">
-        {% if pagination.pages | length > 9 %}
-        {% if page.url != pagination.href.first %}<a href="{{ pagination.href.first }}">First</a>{% endif %}
-        {% endif %}
-        {% if pagination.href.previous %}
-          <a href="{{ pagination.href.previous }}" aria-label="Previous">Prev</a>
-        {% else %}&nbsp;{% endif %}
-      </li>
-      <li class="hidden sm:block">
-        <ol class="flex gap-2 sm:gap-4">
-        {% if pagination.pages | length > 9 %}
-          {% for pageEntry in pagination.pages %}
-            {% if loop.index0 >= pagination.pageNumber - 4 and loop.index0 <= pagination.pageNumber + 4 %}
+  <nav class="pagination glbContainer" aria-label="Blog pages">
+    <p class="pagination__step">
+      {% if pagination.href.previous %}
+      <a class="iconLink iconLink--back" href="{{ pagination.href.previous }}">
+        {% svgIcon "icon-arrowLeft" %}
+        <span>Newer posts</span>
+      </a>
+      {% endif %}
+    </p>
 
-              <li>
-                {% if page.url == pagination.hrefs[ loop.index0 ] %}
-                  <span>{{ loop.index }}</span>
-                {% else %}
-                <a href="{{ pagination.hrefs[ loop.index0 ] }}" {% if page.url == pagination.hrefs[ loop.index0 ] %} aria-current="page" {% endif %}>
-                  {{ loop.index }}
-                </a>
-                {% endif %}
-              </li>
-
+    {# The first and last pages, and two either side of the current one, with "…" over any gap #}
+    {% set current = pagination.pageNumber %}
+    {% set last = pagination.pages | length - 1 %}
+    {% set shown = null %}
+    <ol class="pagination__pages" role="list">
+      {% for href in pagination.hrefs %}
+        {% set i = loop.index0 %}
+        {% if i == 0 or i == last or (i - current) | abs <= 2 %}
+          {% if shown !== null and i - shown > 1 %}
+          <li class="pagination__gap" aria-hidden="true">…</li>
+          {% endif %}
+          <li>
+            {% if i == current %}
+            <span class="pagination__page" aria-current="page">{{ loop.index }}</span>
+            {% else %}
+            <a class="pagination__page" href="{{ href }}" aria-label="Page {{ loop.index }}">{{ loop.index }}</a>
             {% endif %}
-          {% endfor %}
-        {% else %}
-          {% for pageEntry in pagination.pages %}
-            <li>
-              {% if page.url == pagination.hrefs[ loop.index0 ] %}
-                <span>{{ loop.index }}</span>
-              {% else %}
-              <a href="{{ pagination.hrefs[ loop.index0 ] }}" {% if page.url == pagination.hrefs[ loop.index0 ] %} aria-current="page" {% endif %}>
-                {{ loop.index }}
-              </a>
-              {% endif %}
-            </li>
-          {% endfor %}
+          </li>
+          {% set shown = i %}
         {% endif %}
-        </ol>
-      </li>
-
-      <li class="flex gap-2 sm:gap-4">
-        {% if pagination.href.next %}
-          <a href="{{ pagination.href.next }}">Next</a>
-        {% else %}<span>&nbsp;</span>{% endif %}
-
-        {% if pagination.pages | length > 9 %}
-        {% if page.url != pagination.href.last %}<a href="{{ pagination.href.last }}">Last</a>{% endif %}
-        {% endif %}
-      </li>
-
+      {% endfor %}
     </ol>
+
+    <p class="pagination__status">Page {{ current + 1 }} of {{ last + 1 }}</p>
+
+    <p class="pagination__step pagination__step--next">
+      {% if pagination.href.next %}
+      <a class="iconLink iconLink--animate" href="{{ pagination.href.next }}">
+        <span>Older posts</span>
+        {% svgIcon "icon-arrowRight" %}
+      </a>
+      {% endif %}
+    </p>
   </nav>
 </main>

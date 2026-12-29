@@ -57,6 +57,9 @@
 @import "3-block/values.css";
 @import "3-block/peopleList.css";
 @import "3-block/linkTree.css";
+@import "3-block/audioPlayer.css";
+@import "3-block/notice.css";
+@import "3-block/pagination.css";
 @import "3-block/wordpress.css";
 
 /* EXCEPTIONS */

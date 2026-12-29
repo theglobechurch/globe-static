@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" class="scroll-smooth">
+<html lang="en" dir="ltr">
   {% set pageTitle %} {% if title %}{{ title | safe }} &middot; {% endif %}{{
   meta.title }} {% endset %} {# Descriptions arrive escaped (computed front matter), raw (plain or JS data)
   or with HTML entities (stripped content): capture them unescaped, then decode
@@ -115,7 +115,7 @@
       ></iframe></noscript
     >{% endif %} {% include 'blocks/header.njk' %}
 
-    <div id="site-content" class="mt-12">
+    <div id="site-content">
       {{ content | safe }} {% include 'blocks/footer.njk' %}
     </div>
 

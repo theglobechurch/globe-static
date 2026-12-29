@@ -1,0 +1,9 @@
+/* Bordered callout for a temporary change, e.g. a different Sunday venue */
+.notice {
+  padding: 1rem;
+  border: 1px solid var(--sockeye-orange);
+
+  .badge {
+    margin-bottom: 0.5rem;
+  }
+}

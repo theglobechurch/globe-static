@@ -49,20 +49,20 @@ eleventyComputed:
     </div>
   </header>
 
-  <div class="glbContainer">
+  <div class="glbContainer flow">
 
-    <div class="prose gutter mb-4">
+    <div class="prose gutter">
       {{ episode.content | safe }}
     </div>
 
-    <audio class="px-4 mb-4 w-full" src="{{ episode.podcast_data.url }}" preload="metadata" controls></audio>
+    <audio class="audioPlayer gutter" src="{{ episode.podcast_data.url }}" preload="metadata" controls></audio>
 
   </div>
 
 </main>
 
 <section class="region">
-  <div class="glbContainer mb-4">
+  <div class="glbContainer">
 
     {% include 'blocks/latestSermon.njk' %}
 
