@@ -1,0 +1,12 @@
+---
+permalink: _headers
+---
+# Built image names carry a content hash, and the CSS and JS URLs carry a per-build ?v=, so all are safe to cache forever
+/_assets/img/built/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
