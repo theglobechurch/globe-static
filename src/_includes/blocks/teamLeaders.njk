@@ -1,0 +1,18 @@
+{# Leaders' photos beside their names. Expects `leaders`: [{ name, thumbnail }] #}
+{% if leaders %}
+<div class="teamLeaders">
+  <div class="avatarList avatarList--small">
+    {% for leader in leaders %}
+      {% if leader.thumbnail %}
+      {% rwdImg leader.thumbnail, leader.name, [50, 100], "avatar avatar--small", "50px" %}
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <p>
+    <span class="teamLeaders__label">Team leader{% if leaders | length > 1 %}s{% endif %}:</span>
+    {# One line, so no stray spaces before the commas #}
+    {% for leader in leaders %}{% if not loop.first %}{% if loop.last %} and {% else %}, {% endif %}{% endif %}{{ leader.name }}{% endfor %}
+  </p>
+</div>
+{% endif %}

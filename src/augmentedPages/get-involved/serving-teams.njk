@@ -11,110 +11,59 @@ pagePosition: bottom
     <div class="card-grid">
     {% for team in teams | sort(false, false, "title")  %}
       {% if team.teamTypes | includesFromKey("slug", "serving-teams") %}
-        <div
-          class="flex"
-          x-data="{ open: false }"
-          x-init="$watch('open', val => document.body.classList.toggle('overflow-hidden', val))"
-        >
-          <a
-            class="card card--link flex-grow"
-            href="/get-involved/{{ team.teamTypes[0].slug }}/{{ team.slug }}"
-            @click.prevent="open = !open"
-            @keyup.window.escape="open = false"
-          >
-            <div class="card__img">
-              {% if team.featuredImage.url %}
-              {% rwdImg team.featuredImage.url, team.featuredImage.alt, [250, 400, 600], "", "(min-width: 640px) 33vw, (min-width: 480px) 50vw, 100vw", true, [16, 9] %}
-              {% else %}
-              {% set imgPath = "src/_assets/img/passThrough/placeholder/" + (1 | randomNumber(4)) + ".jpg" %}
-              {% rwdImg imgPath, "", [250, 400, 600], "", "(min-width: 640px) 33vw, (min-width: 480px) 50vw, 100vw", true, [16, 9] %}
-              {% endif %}
-            </div>
-
-            <div class="card__content">
-              <h3 class="card__title">{{ team.title }}</h3>
-              <p>{{ team.summary }}</p>
-              {% if team.content and team.content != "" %}
-                <p
-                  class="card__action"
-                >
-                  Find out more
-                </p>
-              {% endif %}
-            </div>
-          </a>
-
-          <div
-            x-cloak
-            x-show="open"
-            @click.self="open = false"
-            x-transition.opacity
-            class="fixed p-4 inset-0 z-50 flex items-center justify-center overflow-auto bg-black bg-opacity-50"
-          >
-            <div class="relative bg-cream rounded-md mx-4 overflow-scroll max-w-screen-sm" style="max-height: calc(100vh - 2rem)">
-              <button
-                @click.prevent="open = false"
-                class="sticky float-right right-2 top-2 bg-white rounded-full aspect-square w-8 h-8 flex items-center justify-center z-10 hover:text-orange hover:rotate-12 hover:bg-cream transition-all"
-              >
-                {% svgIcon "close", "icon icon--large", "Close" %}
-              </button>
-
-              {% if team.featuredImage.url %}
-                {% rwdImg team.featuredImage.url,
-                  team.featuredImage.alt, [330, 640], "w-full top-0 sticky float-left mb-4 -mt-8", "(min-width: 640px) 50vw, 640px", true, [16,9]
-                %}
-                {% endif %}
-
-                <div class="p-4">
-                  <h1 class="heading mb-4">{{ team.title }}</h1>
-
-                  <div class="flex gap-4 flex-col mb-4 items-start border-b border-cream-dark pb-4">
-
-                  {% if team.teamLeaders %}
-                  <div class="flex flex-col sm:flex-row gap-1 sm:items-center">
-                    <div class="avatarList avatarList--small">
-                    {% for leader in team.teamLeaders %}
-                      {% if leader.thumbnail %}
-                      {% rwdImg leader.thumbnail, leader.name, [50, 100], "avatar avatar--small", "50px" %}
-                      {% endif %}
-                    {% endfor %}
-                    </div>
-
-                    <div>
-                      <span class="block text-sm">
-                      {% if team.teamLeaders | length > 1 %}
-                        Team leaders:
-                      {% else %}
-                        Team leader:
-                      {% endif %}
-                      </span>
-
-                      {# Team leader… all on one line to get the commas to play nicely #}
-                      {% for leader in team.teamLeaders %}{% if not loop.first %}{% if loop.last %}, and {% else %}, {% endif %}{% endif %}{{ leader.name }}{% endfor %}
-                    </div>
-
-                  </div>
-                  {% endif %}
-
-                  {% if team.signups[0].acceptsSignup == true %}
-                    <a
-                      target="_blank"
-                      href="{{ team.signups[0].signUpUrl if team.signups[0].signUpUrl else '/contact' }}"
-                      class="button button--orange button--small"
-                    >
-                      Request to join
-                    </a>
-                  {% endif %}
-
-                  </div>
-
-                  <div class="prose">
-                    {{ team.content | safe }}
-                  </div>
-                </div>
-            </div>
+        {% set teamUrl = "/get-involved/" ~ team.teamTypes[0].slug ~ "/" ~ team.slug ~ "/" %}
+        <a class="card card--link" href="{{ teamUrl }}" data-dialog-template="team-{{ team.slug }}">
+          <div class="card__img">
+            {% if team.featuredImage.url %}
+            {% rwdImg team.featuredImage.url, team.featuredImage.alt, [250, 400, 600], "", "(min-width: 640px) 33vw, (min-width: 480px) 50vw, 100vw", true, [16, 9] %}
+            {% else %}
+            {% set imgPath = "src/_assets/img/passThrough/placeholder/" + (1 | randomNumber(4)) + ".jpg" %}
+            {% rwdImg imgPath, "", [250, 400, 600], "", "(min-width: 640px) 33vw, (min-width: 480px) 50vw, 100vw", true, [16, 9] %}
+            {% endif %}
           </div>
-        </div>
+
+          <div class="card__content">
+            <h3 class="card__title">{{ team.title }}</h3>
+            <p>{{ team.summary }}</p>
+            {% if team.content and team.content != "" %}
+              <p class="card__action">Find out more</p>
+            {% endif %}
+          </div>
+        </a>
+
+        <template
+          id="team-{{ team.slug }}"
+          data-title="{{ team.title | escape }}"
+          data-share-text="{{ team.title | escape }}: {{ team.summary | escape }}"
+          data-url="{{ teamUrl }}"
+        >
+          {% if team.featuredImage.url %}
+          <div class="dialog__media">
+            {% rwdImg team.featuredImage.url, team.featuredImage.alt, [330, 640], "", "(min-width: 672px) 592px, calc(100vw - 5rem)", true, [16, 9] %}
+          </div>
+          {% endif %}
+
+          <div class="dialog__meta">
+            {% set leaders = team.teamLeaders %}
+            {% include "blocks/teamLeaders.njk" %}
+
+            {% if team.signups[0].acceptsSignup == true %}
+            <p>
+              <a
+                target="_blank"
+                href="{{ team.signups[0].signUpUrl if team.signups[0].signUpUrl else '/contact' }}"
+                class="button button--orange button--small"
+              >
+                Request to join
+              </a>
+            </p>
+            {% endif %}
+          </div>
+
+          <div class="prose">
+            {{ team.content | safe }}
+          </div>
+        </template>
       {% endif %}
     {% endfor %}
     </div>

@@ -1,11 +1,11 @@
 import Alpine from 'alpinejs';
 import coreNav from './alpine/navigation.js';
-import eventDialog from './alpine/eventDialog.js';
+import templateDialog from './alpine/templateDialog.js';
 import { bannerImageCrossFade } from './bannerImage.js';
 
 window.Alpine = Alpine;
 Alpine.data('coreNav', coreNav);
-Alpine.data('eventDialog', eventDialog);
+Alpine.data('templateDialog', templateDialog);
 Alpine.start();
 
 bannerImageCrossFade();

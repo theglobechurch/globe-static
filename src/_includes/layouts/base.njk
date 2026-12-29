@@ -119,6 +119,9 @@
       {{ content | safe }} {% include 'blocks/footer.njk' %}
     </div>
 
+    {# One shared dialog for any link marked with data-dialog-template #}
+    {% include 'blocks/templateDialog.njk' %}
+
     <!-- last build: {{ data.env }} | {{ data.timestamp | dateToRfc822('Europe/London') }} -->
     <script defer src="/_assets/js/main.js"></script>
   </body>

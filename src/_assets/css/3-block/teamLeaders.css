@@ -1,0 +1,13 @@
+/* Team leaders' photos beside their names, e.g. a serving team's dialog and page */
+.teamLeaders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.teamLeaders__label {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}

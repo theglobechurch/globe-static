@@ -1,21 +1,21 @@
-// Progressively enhances calendar links marked with data-event-dialog:
-// a plain click opens the event's <template> in this dialog, anything else follows the link.
+// Progressively enhances links marked with data-dialog-template (events, serving teams):
+// a plain click opens the named <template> in this dialog, anything else follows the link.
 export default () => ({
   canShare: 'share' in navigator,
   shareData: null,
 
   init() {
-    document.querySelectorAll('a[data-event-dialog]').forEach((link) => {
+    document.querySelectorAll('a[data-dialog-template]').forEach((link) => {
       link.setAttribute('aria-haspopup', 'dialog');
     });
 
     document.addEventListener('click', (event) => {
-      const link = event.target.closest('a[data-event-dialog]');
+      const link = event.target.closest('a[data-dialog-template]');
 
       if (!link || event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-      const template = document.getElementById(link.dataset.eventDialog);
+      const template = document.getElementById(link.dataset.dialogTemplate);
       if (!template) return;
 
       event.preventDefault();

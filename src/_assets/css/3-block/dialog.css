@@ -10,20 +10,54 @@
   box-shadow: 0 1rem 3rem color-mix(in srgb, var(--text) 40%, transparent);
   overflow: hidden;
 
+  /*
+   * Fades and rises in, and back out on close. Animating display and overlay (allow-discrete)
+   * keeps the dialog in the top layer until the exit finishes; @starting-style is the entry point.
+   * Browsers without these simply open and close without the transition.
+   */
+  --dialog-duration: 0.35s;
+  --dialog-from: translateY(1rem) scale(0.98);
+  opacity: 0;
+  transform: var(--dialog-from);
+  transition:
+    opacity var(--dialog-duration) ease,
+    transform var(--dialog-duration) cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay var(--dialog-duration) allow-discrete,
+    display var(--dialog-duration) allow-discrete;
+
+  /* Fallbacks for browsers where ::backdrop doesn't inherit custom properties */
   &::backdrop {
-    background-color: color-mix(in srgb, var(--text) 90%, transparent);
+    background-color: transparent;
+    transition:
+      background-color var(--dialog-duration, 0.35s) ease,
+      overlay var(--dialog-duration, 0.35s) allow-discrete,
+      display var(--dialog-duration, 0.35s) allow-discrete;
   }
 
   &[open] {
     display: flex;
     flex-direction: column;
-    animation: dialogIn var(--transition-duration-slow) ease-out;
+    opacity: 1;
+    transform: none;
+
+    @starting-style {
+      opacity: 0;
+      transform: var(--dialog-from);
+    }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    &[open] {
-      animation: none;
+  &[open]::backdrop {
+    background-color: color-mix(in srgb, var(--text) 90%, transparent);
+
+    @starting-style {
+      background-color: transparent;
     }
+  }
+
+  /* A quicker fade, without the movement */
+  @media (prefers-reduced-motion: reduce) {
+    --dialog-duration: 0.15s;
+    --dialog-from: none;
   }
 
   .dialog__body {
@@ -102,6 +136,18 @@
     gap: 1rem;
   }
 
+  /* Rounded like the venue map shown in event dialogs */
+  .dialog__media {
+    border-radius: 0.375rem;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
   .dialog__meta {
     display: flex;
     flex-direction: column;
@@ -127,9 +173,3 @@
   overflow: hidden;
 }
 
-@keyframes dialogIn {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-}
