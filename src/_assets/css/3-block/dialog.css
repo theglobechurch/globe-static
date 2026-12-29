@@ -136,9 +136,8 @@
     gap: 1rem;
   }
 
-  /* Rounded like the venue map shown in event dialogs */
   .dialog__media {
-    border-radius: 0.375rem;
+    border-radius: var(--radius);
     overflow: hidden;
 
     img {

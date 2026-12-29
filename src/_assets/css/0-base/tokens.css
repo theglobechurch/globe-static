@@ -12,6 +12,9 @@
   --cherry-pink: hsl(353, 54%, 57%);
   --sheer-lilac: hsl(290, 25%, 67%);
 
+  /* Corner rounding shared by blocks, e.g. buttons, badges, promos and tiles */
+  --radius: 0.25rem;
+
   /* Comfortable line length for body text */
   --measure: 65ch;
 

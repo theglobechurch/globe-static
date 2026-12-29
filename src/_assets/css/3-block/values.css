@@ -15,7 +15,7 @@
 
   .values__item {
     list-style: none;
-    border-radius: 0.3rem;
+    border-radius: var(--radius);
     background: var(--petrel-blue);
     overflow: hidden;
     text-wrap: pretty;

@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  border-radius: 0.375rem;
+  border-radius: var(--radius);
   background-color: var(--cream-burnt);
 
   .venueMap__link {

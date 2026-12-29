@@ -1,7 +1,7 @@
 .button {
   display: inline-block;
   padding: 0.5rem 1rem;
-  border-radius: 0.25rem;
+  border-radius: var(--radius);
   background-color: var(--petrel-blue);
   color: var(--white);
   text-decoration: none;

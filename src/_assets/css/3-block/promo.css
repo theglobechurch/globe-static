@@ -4,6 +4,7 @@
   display: block;
   min-height: 250px;
   overflow: hidden;
+  border-radius: var(--radius);
   color: var(--white);
   text-decoration: none;
 
