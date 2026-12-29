@@ -4,11 +4,14 @@ html {
   background-color: var(--cream);
 }
 
-/* The underline fades out on hover rather than vanishing, which can't be animated */
+/*
+ * Links keep the surrounding text colour, with an orange underline: orange text is too faint on the cream background.
+ * The underline fades out on hover rather than vanishing, which can't be animated.
+ */
 a {
-  color: var(--sockeye-orange);
+  color: inherit;
   text-decoration: underline;
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--sockeye-orange);
   text-underline-offset: 0.2rem;
   transition: text-decoration-color var(--transition-duration) ease;
 }

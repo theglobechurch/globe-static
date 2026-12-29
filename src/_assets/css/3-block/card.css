@@ -65,10 +65,18 @@
     --cluster-space: 0.25rem 1rem;
   }
 
+  /* Dark text with an orange underline, like .iconLink: orange text is too faint on the card background */
   .card__action {
-    color: var(--sockeye-orange);
+    color: var(--text);
     text-decoration: underline;
-    transition: color var(--transition-duration);
+    text-decoration-color: var(--sockeye-orange);
+    text-underline-offset: 0.2rem;
+    transition: text-decoration-color var(--transition-duration) ease;
+
+    /* A link on its own, e.g. the contact page's email address */
+    &:is(a):hover {
+      text-decoration-color: transparent;
+    }
   }
 }
 
@@ -94,10 +102,9 @@
   }
 }
 
-.card--link:hover {
-  .card__action {
-    color: var(--text);
-  }
+/* The underline fades when anywhere on the card is hovered */
+.card--link:hover .card__action {
+  text-decoration-color: transparent;
 }
 
 /* Spans the whole grid with the image beside the text, e.g. the newest blog post */

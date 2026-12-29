@@ -12,10 +12,6 @@
   gap: 0.5rem;
   padding: 1rem;
   text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
 }
 
 .talkList__title {
@@ -28,6 +24,23 @@
   color: var(--petrel-blue);
 }
 
+/* Like .card__action: dark text with an orange underline that fades when the row is hovered */
 .talkList__action {
   flex-shrink: 0;
+
+  span {
+    text-decoration: underline;
+    text-decoration-color: var(--sockeye-orange);
+    text-underline-offset: 0.2rem;
+    transition: text-decoration-color var(--transition-duration) ease;
+  }
+
+  /* An icon only needs 3:1 against the background, which orange on cream meets */
+  .icon {
+    color: var(--sockeye-orange);
+  }
+}
+
+.talkList__link:hover .talkList__action span {
+  text-decoration-color: transparent;
 }
