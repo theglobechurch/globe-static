@@ -29,10 +29,10 @@ eleventyComputed:
 
       <div class="pageHeader__meta">
         {% if preaching.sermonDate %}
-        <date>
+        <p>
           {% svgIcon "icon-calendar", "", "Date" %}
-          <span>{{ preaching.sermonDate | globeDate }}</span>
-        </date>
+          <time datetime="{{ preaching.sermonDate | globeDate('YYYY-MM-DD') }}">{{ preaching.sermonDate | globeDate }}</time>
+        </p>
         {% endif %}
 
         {% if preaching.meta.glb_sermon_passage %}

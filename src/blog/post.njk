@@ -27,10 +27,10 @@ eleventyComputed:
       <h1 class="heading pageHeader__title">{{ title | safe }}</h1>
 
       <div class="pageHeader__meta">
-        <date>
+        <p>
           {% svgIcon "icon-calendar", "", "Date" %}
-          <span>{{ post.date | globeDate }}</span>
-        </date>
+          <time datetime="{{ post.date | globeDate('YYYY-MM-DD') }}">{{ post.date | globeDate }}</time>
+        </p>
 
         {% if authorDetails %}
         <p>

@@ -1,0 +1,9 @@
+/* One column, two from 768px, e.g. the calendar's events; children can span both with grid-column: 1 / -1 */
+.two-column {
+  display: grid;
+  gap: var(--two-column-space, 1rem);
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -26,10 +26,10 @@ eleventyComputed:
 
       <div class="pageHeader__meta">
         {% if episode.date %}
-        <date>
+        <p>
           {% svgIcon "icon-calendar", "", "Date" %}
-          <span>{{ episode.date | globeDate }}</span>
-        </date>
+          <time datetime="{{ episode.date | globeDate('YYYY-MM-DD') }}">{{ episode.date | globeDate }}</time>
+        </p>
         {% endif %}
 
         {% if preaching.meta.glb_sermon_passage %}

@@ -35,6 +35,8 @@
    * so the two underlines line up: 4px + 32px line + 8px = 44px.
    */
   .calMonth__title {
+    margin-top: 2rem;
+
     @media (min-width: 1024px) {
       margin: 0 -1rem;
       padding: 0.25rem 1rem 0.5rem;
@@ -51,6 +53,13 @@
   }
 
   .calMonth__dayHeading {
+    grid-column: 1 / -1;
+    padding: 0.5rem 1rem;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+    color: var(--text);
+    border-bottom: 1px solid var(--text);
     scroll-margin-top: var(--calMonth-offset);
   }
 }

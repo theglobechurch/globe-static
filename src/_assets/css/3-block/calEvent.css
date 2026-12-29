@@ -1,0 +1,37 @@
+/* One event in the calendar list: tag, title, time and place, as one link */
+.calEvent {
+  padding-inline: 1rem;
+
+  .badge {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.calEvent__link {
+  display: block;
+  color: var(--petrel-blue);
+  text-decoration: none;
+}
+
+.calEvent__title {
+  font-weight: 700;
+}
+
+/* Same orange underline as .iconLink, fading out on hover */
+.calEvent__action {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--sockeye-orange);
+  text-underline-offset: 0.2rem;
+  transition: text-decoration-color var(--transition-duration) ease;
+}
+
+.calEvent__link:hover {
+  .calEvent__title {
+    color: var(--sockeye-orange);
+  }
+
+  .calEvent__action {
+    text-decoration-color: transparent;
+  }
+}

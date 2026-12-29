@@ -1,19 +1,19 @@
-<date class="with-icon">
+<p class="with-icon">
   {% svgIcon "clock", "icon", "Event time" %}
 
   <span>
     {% set startDay = event.startDate | globeDate %}
     {% if event.allDay %}
       {% set lastDay = event.endDate | previousDay | globeDate %}
-      <date itemprop="startDate" content="{{ event.startDate }}">{{ startDay }}</date>
-      {%- if lastDay != startDay %} to <date itemprop="endDate" content="{{ event.endDate }}">{{ lastDay }}</date>{% endif %}
+      <time itemprop="startDate" datetime="{{ event.startDate }}">{{ startDay }}</time>
+      {%- if lastDay != startDay %} to <time itemprop="endDate" datetime="{{ event.endDate }}">{{ lastDay }}</time>{% endif %}
     {% else %}
       {% set endDay = event.endDate | globeDate %}
-      <date itemprop="startDate" content="{{ event.startDate }}">{{ startDay }}, {{ event.startDate | formatTime }}</date> to <date itemprop="endDate" content="{{ event.endDate }}">{% if endDay != startDay %}{{ endDay }}, {% endif %}{{ event.endDate | formatTime }}</date>
+      <time itemprop="startDate" datetime="{{ event.startDate }}">{{ startDay }}, {{ event.startDate | formatTime }}</time> to <time itemprop="endDate" datetime="{{ event.endDate }}">{% if endDay != startDay %}{{ endDay }}, {% endif %}{{ event.endDate | formatTime }}</time>
       ({{ event.duration }})
     {% endif %}
   </span>
-</date>
+</p>
 
 {% if event.venue %}
 <p class="with-icon" itemprop="location" itemscope itemtype="https://schema.org/Place">

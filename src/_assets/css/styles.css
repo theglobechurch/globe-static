@@ -6,6 +6,7 @@
 /* COMPOSITION */
 @import "1-composition/container.css";
 @import "1-composition/card-grid.css";
+@import "1-composition/two-column.css";
 @import "1-composition/sidebar-layout.css";
 @import "1-composition/region.css";
 @import "1-composition/flow.css";
@@ -31,6 +32,7 @@
 @import "3-block/talkList.css";
 @import "3-block/seriesTile.css";
 @import "3-block/calMonth.css";
+@import "3-block/calEvent.css";
 @import "3-block/miniCal.css";
 @import "3-block/dialog.css";
 @import "3-block/venue.css";

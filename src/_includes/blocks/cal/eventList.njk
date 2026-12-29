@@ -2,7 +2,7 @@
 <section class="calMonth sidebar-layout">
   <div class="calMonth__aside">
     <div class="calMonth__header">
-      <h2 class="calMonth__title heading mt-8">
+      <h2 class="calMonth__title heading">
         {{ month.key | globeDate('MMMM') }}
       </h2>
 
@@ -13,15 +13,12 @@
     </div>
   </div>
 
-  <div class="grid md:grid-cols-2 gap-4">
+  <div class="two-column">
   {% set d = null %}
   {% for event in month.events %}
 
     {% if event.startDate | formatDate !== d %}
-      <h3
-        id="date-{{ event.startDate | formatDate }}"
-        class="calMonth__dayHeading py-2 px-4 text-lg text-black font-bold border-b col-span-full"
-      >
+      <h3 id="date-{{ event.startDate | formatDate }}" class="calMonth__dayHeading">
         {{ event.startDate | globeDate('dddd D MMMM') }}
       </h3>
       {% set d = event.startDate | formatDate %}
@@ -29,34 +26,34 @@
 
     {% set dialogId = null if event.data.canonical else "event-" + (event.startDate | formatDate('YYYYMMDDHHmm')) + "-" + event.slug %}
 
-    <div class="mx-4" itemscope itemtype="https://schema.org/Event">
+    <div class="calEvent" itemscope itemtype="https://schema.org/Event">
       <a
         href="{{ event.url }}"
-        class="no-underline text-blue block group"
+        class="calEvent__link"
         itemprop="mainEntityOfPage"
         {% if dialogId %}data-event-dialog="{{ dialogId }}"{% endif %}
       >
 
         {% if event.data.tags %}
-          <span class="badge mb-2">
+          <span class="badge">
             {{ event.data.tags | first }}
           </span>
         {% endif %}
 
-        <p class="font-bold group-hover:text-orange" itemprop="name">
+        <p class="calEvent__title" itemprop="name">
           {{ event.title }}
         </p>
 
-        <date class="with-icon">
+        <p class="with-icon">
           {% svgIcon "clock", "icon", "Event time" %}
           <span>
             {% if event.allDay %}
-              <date itemprop="startDate" content="{{ event.startDate }}">All day</date>
+              <time itemprop="startDate" datetime="{{ event.startDate }}">All day</time>
             {% else %}
-              <date itemprop="startDate" content="{{ event.startDate }}">{{ event.startDate | formatTime }}</date> to <date itemprop="endDate" content="{{ event.endDate }}">{{ event.endDate | formatTime }}</date> ({{ event.duration }})
+              <time itemprop="startDate" datetime="{{ event.startDate }}">{{ event.startDate | formatTime }}</time> to <time itemprop="endDate" datetime="{{ event.endDate }}">{{ event.endDate | formatTime }}</time> ({{ event.duration }})
             {% endif %}
           </span>
-        </date>
+        </p>
 
         {% if event.venue %}
         <p class="with-icon" itemprop="location" itemscope itemtype="https://schema.org/Place">
@@ -66,7 +63,7 @@
         </p>
         {% endif %}
 
-        <p class="underline group-hover:text-orange group-hover:no-underline">
+        <p class="calEvent__action">
           More information
         </p>
 
