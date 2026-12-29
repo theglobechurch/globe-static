@@ -84,14 +84,9 @@
 }
 
 .prose :where(hr) {
-  border: 0;
-  border-block-start: 1px solid var(--petrel-blue);
+  border-color: var(--petrel-blue);
 }
 
-.prose :where(img, iframe, video) {
+.prose :where(iframe) {
   max-width: 100%;
-}
-
-.prose :where(img, video) {
-  height: auto;
 }

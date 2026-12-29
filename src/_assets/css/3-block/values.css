@@ -2,7 +2,6 @@
 .values {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(1, 1fr);
   margin: 3rem 1rem;
   color: var(--white);
 
@@ -14,15 +13,10 @@
   }
 
   .values__item {
-    list-style: none;
     border-radius: var(--radius);
-    background: var(--petrel-blue);
+    background: color-mix(in hsl, var(--value-color), black 65%);
     overflow: hidden;
     text-wrap: pretty;
-
-    @supports (background: color-mix(in srgb, red, black)) {
-      background: color-mix(in hsl, var(--value-color), black 65%);
-    }
 
     @media (min-width: 640px) {
       min-width: 20rem;
@@ -44,7 +38,7 @@
 
   .values__title {
     text-transform: uppercase;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.1rem;
     line-height: 100%;
     font-size: 1.875rem;

@@ -5,11 +5,13 @@
   background: var(--white);
   color: var(--text);
   padding: 0.25rem 0.75rem 0.25rem 1rem;
-  border-radius: 2rem;
+  border-radius: 999px;
   text-decoration: none;
-  transition: all var(--transition-duration) ease;
+  transition:
+    background-color var(--transition-duration) ease,
+    color var(--transition-duration) ease,
+    transform var(--transition-duration) ease;
   min-width: 105px;
-  z-index: 21;
 
   &:hover {
     background: var(--sockeye-orange);
@@ -26,7 +28,9 @@
     border-radius: 0.25rem;
     height: 0.15rem;
     position: absolute;
-    transition: all var(--transition-duration) cubic-bezier(0.4, 0, 0.2, 1);
+    transition-property: transform, opacity, background-color;
+    transition-duration: var(--transition-duration);
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     width: 100%;
   }
 }

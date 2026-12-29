@@ -6,8 +6,8 @@
   class="card card--link card--text card--highlightFirst">
   <div class="card__content">
     <div class="card__header">
-      <p class="card__meta">
-        {% svgIcon "icon-calendar", "", "Date" %}
+      <p class="card__meta with-icon">
+        {% svgIcon "icon-calendar", "icon", "Date" %}
         <span>{{ event.startDate | globeDate }}{% if not event.allDay %} at {{ event.startDate | formatTime }}{% endif %}</span>
       </p>
       <p class="card__title">{{ event.title }}</p>

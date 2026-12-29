@@ -9,18 +9,12 @@
   gap: 0.25rem;
   align-items: flex-start;
   color: var(--text);
-  margin-top: 0.5rem;
-  font: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
 
   span {
     text-underline-offset: 0.2rem;
     text-decoration: underline;
     text-decoration-color: var(--iconLink-underline, var(--sockeye-orange));
-    transition: all var(--transition-duration) ease;
+    transition: text-decoration-color var(--transition-duration) ease;
   }
 
   /* Centred on the first line, so it stays there when the text wraps */

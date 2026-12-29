@@ -57,7 +57,9 @@
   text-decoration: none;
   text-transform: uppercase;
   font-size: 1.5rem;
-  transition: all var(--transition-duration) ease;
+  transition-property: text-decoration-color, text-decoration-thickness, text-underline-offset;
+  transition-duration: var(--transition-duration);
+  transition-timing-function: ease;
   text-underline-offset: 0;
   text-decoration-color: var(--petrel-blue);
 

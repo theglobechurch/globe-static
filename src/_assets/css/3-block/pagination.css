@@ -7,10 +7,6 @@
   gap: 1rem;
   padding: 1rem;
   border-top: 1px solid currentColor;
-
-  .iconLink {
-    margin: 0;
-  }
 }
 
 .pagination__step--next {
@@ -56,11 +52,6 @@
   &[aria-current="page"] {
     background-color: var(--petrel-blue);
     color: var(--white);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--sockeye-orange);
-    outline-offset: 2px;
   }
 }
 

@@ -31,8 +31,8 @@ eleventyComputed:
 
       {% if series.start_date %}
       <div class="pageHeader__meta">
-        <p>
-          {% svgIcon "icon-calendar", "", "Date" %}
+        <p class="with-icon">
+          {% svgIcon "icon-calendar", "icon", "Date" %}
           <span>{% dateRange sermons.at(0).sermonDate, sermons.at(-1).sermonDate %}</span>
         </p>
       </div>
@@ -40,16 +40,14 @@ eleventyComputed:
     </div>
   </header>
 
-  {% if series.description %}
-  <div class="container">
+  <div class="container flow">
+    {% if series.description %}
     <div class="prose gutter">
       <p>{{ series.description }}</p>
     </div>
-  </div>
-  {% endif %}
+    {% endif %}
 
-  <div class="container flow">
-    <div class="sectionHeader">
+    <div class="sectionHeader" style="--flow-space: 3rem">
       <h2 class="heading">In this series</h2>
     </div>
 

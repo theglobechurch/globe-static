@@ -14,6 +14,11 @@
   padding: 1rem 1rem 0;
 }
 
+/* A link under the title, e.g. the 404's way home */
+.pageHeader__action {
+  margin-top: 0.5rem;
+}
+
 /* Imported after heading.css so this wins at equal specificity */
 .pageHeader__title {
   @media (min-width: 768px) {
@@ -22,6 +27,7 @@
   }
 }
 
+/* Rows of .with-icon details, e.g. date, passage and preacher */
 .pageHeader__meta {
   display: flex;
   flex-direction: column;
@@ -33,18 +39,6 @@
     flex-direction: row;
     flex-wrap: wrap;
     column-gap: 1rem;
-  }
-
-  > * {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  svg {
-    flex-shrink: 0;
-    width: 1rem;
-    height: 1rem;
   }
 }
 
@@ -95,10 +89,13 @@
     view-transition-class: sharedImage;
   }
 
-  /* A moving image is drawn above the page, hiding the title until it lands; naming the body draws it above the image instead */
+  /*
+   * A moving image is drawn above the page, hiding the title until it lands; naming the body draws it above the image instead.
+   * Named only where the image moves (blog posts set it inline), so other pages with header images don't morph their titles into each other.
+   */
   @media (min-width: 640px) {
     .pageHeader:has(.pageHeader__media) .pageHeader__body {
-      view-transition-name: pageHeaderBody;
+      view-transition-name: var(--view-transition-name, none);
     }
   }
 }

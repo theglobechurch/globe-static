@@ -20,21 +20,21 @@ eleventyComputed:
       {% rwdImg post.featured_img_url, "", [550, 1024, 1512, 2056], "pageHeader__image", "100vw", false %}
     </div>
     {% endif %}
-    <div class="pageHeader__body">
+    <div class="pageHeader__body"{% if post.featured_media %} style="--view-transition-name: pageHeaderBody"{% endif %}>
       {% set crumbs = [{ url: "/blog", title: "All posts" }] %}
       {% include "blocks/breadcrumbs.njk" %}
 
       <h1 class="heading pageHeader__title">{{ title | safe }}</h1>
 
       <div class="pageHeader__meta">
-        <p>
-          {% svgIcon "icon-calendar", "", "Date" %}
+        <p class="with-icon">
+          {% svgIcon "icon-calendar", "icon", "Date" %}
           <time datetime="{{ post.date | globeDate('YYYY-MM-DD') }}">{{ post.date | globeDate }}</time>
         </p>
 
         {% if authorDetails %}
-        <p>
-          {% svgIcon "icon-person", "", "Written by" %}
+        <p class="with-icon">
+          {% svgIcon "icon-person", "icon", "Written by" %}
           <span>{{ authorDetails.name }}</span>
         </p>
         {% endif %}

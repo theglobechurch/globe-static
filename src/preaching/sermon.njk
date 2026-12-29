@@ -29,22 +29,22 @@ eleventyComputed:
 
       <div class="pageHeader__meta">
         {% if preaching.sermonDate %}
-        <p>
-          {% svgIcon "icon-calendar", "", "Date" %}
+        <p class="with-icon">
+          {% svgIcon "icon-calendar", "icon", "Date" %}
           <time datetime="{{ preaching.sermonDate | globeDate('YYYY-MM-DD') }}">{{ preaching.sermonDate | globeDate }}</time>
         </p>
         {% endif %}
 
         {% if preaching.meta.glb_sermon_passage %}
-        <p>
-          {% svgIcon "icon-book", "", "Preaching passage" %}
+        <p class="with-icon">
+          {% svgIcon "icon-book", "icon", "Preaching passage" %}
           <span>{{ preaching.meta.glb_sermon_passage }}</span>
         </p>
         {% endif %}
 
         {% if authorDetails %}
-        <p>
-          {% svgIcon "icon-person", "", "Preached by" %}
+        <p class="with-icon">
+          {% svgIcon "icon-person", "icon", "Preached by" %}
           <span>{{ authorDetails.name }}</span>
         </p>
         {% endif %}

@@ -8,8 +8,6 @@
 .homeHeader__image {
   aspect-ratio: 16 / 9;
   width: 100%;
-  background-size: cover;
-  background-position: center;
 
   img {
     object-fit: cover;
@@ -19,7 +17,6 @@
     aspect-ratio: 16 / 9;
     transition: opacity 1.25s ease-in-out;
   }
-
 }
 
 .homeHeader__body {
@@ -34,10 +31,10 @@
     font-size: 1.125rem;
     line-height: 1.825rem;
   }
-}
 
-.homeHeader__container {
-  /* margin: 0 auto; */
+  .iconLink {
+    margin-top: 0.5rem;
+  }
 }
 
 @media screen and (min-width: 675px) {

@@ -16,8 +16,7 @@
 
   img {
     margin: 0 auto;
-    border-radius: 100%;
-    max-width: 100%;
+    border-radius: 50%;
     width: 5rem;
     height: 5rem;
   }

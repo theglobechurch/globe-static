@@ -2,10 +2,6 @@
   display: none !important;
 }
 
-.u-nobr {
-  white-space: nowrap
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -27,14 +23,6 @@
 
 .gutter {
   padding-inline: 1rem;
-}
-
-.wrap-balance {
-  text-wrap: balance;
-}
-
-.wrap-pretty {
-  text-wrap: pretty;
 }
 
 /* Room above an in-page link target, e.g. #posts, so it doesn't land hard against the top */

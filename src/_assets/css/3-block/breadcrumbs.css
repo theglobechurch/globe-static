@@ -3,9 +3,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 .breadcrumbs li {
@@ -17,8 +14,4 @@
 /* The empty alt text stops screen readers announcing the separator */
 .breadcrumbs li + li::before {
   content: "/" / "";
-}
-
-.breadcrumbs .iconLink {
-  margin-top: 0;
 }

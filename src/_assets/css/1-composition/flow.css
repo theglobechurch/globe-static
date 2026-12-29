@@ -1,6 +1,6 @@
 /*
  * Even vertical space between siblings, e.g. a .sectionHeader and the content under it.
- * Set --flow-space on the parent to change the gap for one context.
+ * Set --flow-space on the parent to change the gap for one context, or on one child to change only the gap above it.
  */
 .flow > * + * {
   margin-block-start: var(--flow-space, 1rem);

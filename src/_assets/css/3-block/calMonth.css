@@ -16,6 +16,10 @@
     @media (min-width: 1024px) {
       display: block;
     }
+
+    .iconLink {
+      margin-top: 0.5rem;
+    }
   }
 
   /* Subtle rule between months. At desktop the spacing replaces the title's top margin */

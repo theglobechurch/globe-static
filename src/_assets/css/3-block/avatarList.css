@@ -4,7 +4,7 @@
 
 .avatarList img {
   aspect-ratio: 1/1;
-  border-radius: 100%;
+  border-radius: 50%;
   display: inline;
   margin-left: -10px;
 }

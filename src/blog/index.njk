@@ -50,13 +50,13 @@ featuredImage: ./src/_assets/img/core/blog.jpg
           <div class="card__header">
             <h2 class="card__title">{{ item.title | safe }}</h2>
             <div class="cluster">
-              <p class="card__meta">
-                {% svgIcon "icon-calendar", "", "Date" %}
+              <p class="card__meta with-icon">
+                {% svgIcon "icon-calendar", "icon", "Date" %}
                 <span>{{ item.date | globeDate }}</span>
               </p>
               {% if authorDetails %}
-              <p class="card__meta">
-                {% svgIcon "icon-person", "", "Author" %}
+              <p class="card__meta with-icon">
+                {% svgIcon "icon-person", "icon", "Author" %}
                 <span>{{ authorDetails.name }}</span>
               </p>
               {% endif %}

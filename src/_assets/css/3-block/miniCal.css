@@ -54,18 +54,13 @@
       transform: translateX(-50%);
       width: 4px;
       height: 4px;
-      border-radius: 100%;
+      border-radius: 50%;
       background-color: var(--sockeye-orange);
     }
 
     &:hover,
     &:focus-visible {
       color: var(--sockeye-orange);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--sockeye-orange);
-      outline-offset: 2px;
     }
   }
 }

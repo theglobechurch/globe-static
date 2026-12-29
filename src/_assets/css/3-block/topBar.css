@@ -5,13 +5,13 @@
   justify-content: space-between;
   padding: 0 1rem;
   margin-top: -0.875rem;
-  margin-left: auto;
-  margin-right: auto;
   position: fixed;
   top: 0;
   /* Same 1rem outer gutter as .region, so the logo lines up with the page text at every width */
   inset-inline: 1rem;
+  /* Undoes .container's width: 100%, so the insets set the width; auto margins centre it once the max width applies */
   width: auto;
+  margin-inline: auto;
   /* Above .navOverlay (20), so the menu button stays usable while it's open */
   z-index: 21;
 
@@ -47,8 +47,11 @@
   animation-range: 0px 200px;
   animation-fill-mode: both;
   padding: 0.25rem 0.75rem;
-  transition: all var(--transition-duration) ease;
-  border-radius: 2rem;
+  transition:
+    background-color var(--transition-duration) ease,
+    color var(--transition-duration) ease,
+    filter var(--transition-duration) ease;
+  border-radius: 999px;
   filter: drop-shadow(0 0 8px var(--white));
 
   @media screen and (min-width: 640px) {
