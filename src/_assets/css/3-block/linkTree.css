@@ -1,0 +1,137 @@
+/*
+ * Link-in-bio page (WordPress "link trees", e.g. /tree): an optional faded header image,
+ * then a narrow centred column of title, intro and white rounded link buttons.
+ */
+.linkTree__media {
+  position: relative;
+
+  @media (min-width: 640px) {
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+  }
+
+  /* Fades the image into the page, so the title and intro can sit over its lower part */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      to bottom,
+      transparent 20%,
+      color-mix(in srgb, var(--cream) 80%, transparent) 55%,
+      var(--cream) 80%
+    );
+  }
+}
+
+.linkTree__image {
+  display: block;
+  width: 100%;
+
+  @media (min-width: 640px) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.linkTree__body {
+  max-width: 28rem;
+  margin-inline: auto;
+  padding-bottom: 2.5rem;
+}
+
+.linkTree__title {
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+/* With a header image, the body is pulled up over the image's faded lower part */
+.linkTree:has(.linkTree__media) {
+  .linkTree__body {
+    position: relative;
+    margin-top: -6rem;
+
+    @media (min-width: 640px) {
+      margin-top: -10rem;
+    }
+  }
+
+  .linkTree__title {
+    padding-block: 0 1rem;
+  }
+}
+
+.linkTree__intro {
+  margin-bottom: 1.5rem;
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+.linkTree__links {
+  --flow-space: 0.75rem;
+}
+
+.linkTree__link {
+  display: block;
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: var(--white);
+  color: var(--petrel-blue);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-duration) cubic-bezier(0.4, 0, 0.2, 1),
+    color var(--transition-duration) cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    background-color: var(--sockeye-orange);
+    color: var(--white);
+  }
+}
+
+.linkTree__banner {
+  display: block;
+  width: 100%;
+}
+
+.linkTree__row {
+  display: grid;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+}
+
+/* A thumbnail on the left; the matching empty column on the right keeps the text centred */
+.linkTree__row:has(.linkTree__thumb) {
+  grid-template-columns: 3.5rem 1fr 3.5rem;
+}
+
+.linkTree__thumb {
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.linkTree__text {
+  padding: 0.25rem 0.5rem;
+}
+
+.linkTree__label,
+.linkTree__desc {
+  display: block;
+}
+
+.linkTree__desc {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
