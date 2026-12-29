@@ -16,7 +16,7 @@ eleventyComputed:
 {% set sermons = series | sermonsInSeries(preaching) | sort(true, true, 'sermonDate') %}
 {% endif %}
 
-<main class="region">
+<div class="region">
   <header class="pageHeader container">
     {% if series.artwork_url %}
     <div class="pageHeader__media">
@@ -59,7 +59,7 @@ eleventyComputed:
     </ol>
   </div>
 
-</main>
+</div>
 
 <div class="region">
   <div class="container">

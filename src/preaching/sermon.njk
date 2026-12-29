@@ -14,7 +14,7 @@ eleventyComputed:
 {% set authorDetails = preaching.author | authorLookup(people) %}
 {% set series = preaching.sermon_series[0] | seriesLookup(sermonseries) %}
 
-<main class="region">
+<div class="region">
   <header class="pageHeader container">
     {% if preaching.sermonImage %}
     <div class="pageHeader__media">
@@ -75,7 +75,7 @@ eleventyComputed:
 
   </div>
 
-</main>
+</div>
 
 <div class="region">
   <div class="container">

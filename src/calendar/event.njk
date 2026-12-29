@@ -10,7 +10,7 @@ eleventyComputed:
   description: "{{ event.body | striptags | truncate(256) }}"
 ---
 
-<main class="region" itemscope itemtype="https://schema.org/Event">
+<div class="region" itemscope itemtype="https://schema.org/Event">
   <header class="pageHeader container">
     <div class="pageHeader__body">
       {% set crumbs = [{ url: "/calendar#thisWeek", title: "All events" }] %}
@@ -43,7 +43,7 @@ eleventyComputed:
     </article>
   </div>
 
-</main>
+</div>
 
 <div class="region">
   <div class="container">

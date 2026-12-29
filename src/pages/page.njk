@@ -7,7 +7,7 @@
 {% set siblingPages = parentPage | pageChildren(pages) | sort(false, false, 'menu_order') %}
 {% endif %}
 
-<main class="region">
+<div class="region">
   <header class="pageHeader container">
     {% if p.featured_img_url %}
     <div class="pageHeader__media">
@@ -31,7 +31,7 @@
       <article class="prose gutter">{{ p.body | safe }}</article>
     </div>
   </div>
-</main>
+</div>
 
 {# Drop in any augmented blocks from 11ty #}
 {% set augLocation = "bottom" %}

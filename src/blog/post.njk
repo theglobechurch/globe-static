@@ -13,7 +13,7 @@ eleventyComputed:
 
 {% set authorDetails = post.author | authorLookup(people) %}
 
-<main class="region">
+<div class="region">
   <header class="pageHeader container">
     {% if post.featured_media %}
     <div class="pageHeader__media" style="--view-transition-name: post-{{ post.id }}">
@@ -65,4 +65,4 @@ eleventyComputed:
       {% include "blocks/asideList.njk" %}
     </aside>
   </div>
-</main>
+</div>

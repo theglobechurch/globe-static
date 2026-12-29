@@ -33,10 +33,10 @@ featuredImage: "./src/_assets/img/core/the-globe-church-calendar.jpg"
   </div>
 </header>
 
-<main class="region">
+<div class="region">
   <div class="container scroll-target" id="thisWeek">
     {% set eventList = events | eventsFuture | eventsSort %}
     {% include 'blocks/cal/eventList.njk' %}
   </div>
 
-</main>
+</div>

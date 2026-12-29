@@ -109,9 +109,11 @@
       ></iframe></noscript
     >{% endif %} {% include 'blocks/header.njk' %}
 
-    <div id="site-content">
-      {{ content | safe }} {% include 'blocks/footer.njk' %}
-    </div>
+    <main id="site-content">
+      {{ content | safe }}
+    </main>
+
+    {% include 'blocks/footer.njk' %}
 
     {# One shared dialog for any link marked with data-dialog-template #}
     {% include 'blocks/templateDialog.njk' %}

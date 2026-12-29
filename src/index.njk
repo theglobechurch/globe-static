@@ -29,47 +29,45 @@ eleventyComputed:
   </div>
 </section>
 
-<main>
-  <section class="region">
-    <div class="container">
-      <div class="splitPanel splitPanel--hero">
-        <div class="splitPanel__media">
-          {% rwdImg "./src/_assets/img/core/the-globe-church-at-ark-academy.jpg", "Sunday service at The Globe Church", [330, 550, 1024, 1500], "", "(min-width: 640px) 590px, calc(100vw - 4rem)" %}
+<section class="region">
+  <div class="container">
+    <div class="splitPanel splitPanel--hero">
+      <div class="splitPanel__media">
+        {% rwdImg "./src/_assets/img/core/the-globe-church-at-ark-academy.jpg", "Sunday service at The Globe Church", [330, 550, 1024, 1500], "", "(min-width: 640px) 590px, calc(100vw - 4rem)" %}
+      </div>
+
+      <div class="splitPanel__body">
+        <h2 class="heading">Join us this Sunday</h2>
+
+        <div>
+          {% if meta.service.overrides %}
+          <span class="badge badge--light">gathering change</span>
+          {% endif %} {{ meta.sundays | safe }}
         </div>
 
-        <div class="splitPanel__body">
-          <h2 class="heading">Join us this Sunday</h2>
-
-          <div>
-            {% if meta.service.overrides %}
-            <span class="badge badge--light">gathering change</span>
-            {% endif %} {{ meta.sundays | safe }}
-          </div>
-
-          <p class="splitPanel__actions">
-            <a href="/sundays" class="button button--small">Find out more</a>
-            <a
-              href="{% mapUrl meta.service.fullAddress %}"
-              class="textLink"
-              target="_blank"
-              rel="noopener"
-              >See a map</a
-            >
-          </p>
-        </div>
+        <p class="splitPanel__actions">
+          <a href="/sundays" class="button button--small">Find out more</a>
+          <a
+            href="{% mapUrl meta.service.fullAddress %}"
+            class="textLink"
+            target="_blank"
+            rel="noopener"
+            >See a map</a
+          >
+        </p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="region">
-    <div class="container">
-      {% include 'blocks/cal/eventsUpcoming.njk' %}
-    </div>
-  </section>
+<section class="region">
+  <div class="container">
+    {% include 'blocks/cal/eventsUpcoming.njk' %}
+  </div>
+</section>
 
-  <section class="region">
-    <div class="container">
-      {% include 'blocks/latestSermon.njk' %}
-    </div>
-  </section>
-</main>
+<section class="region">
+  <div class="container">
+    {% include 'blocks/latestSermon.njk' %}
+  </div>
+</section>
