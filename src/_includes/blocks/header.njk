@@ -14,8 +14,11 @@
     </a>
 
     <div class="topBar__coreNav">
+      {# Not on the home page, where the header and the Sunday panel already link to both, just below #}
+      {% if pageClass != "home" %}
       <a href="/about" class="topBar__link" x-show="!navOpen">About</a>
       <a href="/sundays" class="topBar__link" x-show="!navOpen">Sundays</a>
+      {% endif %}
 
       <a href="#footer" @click.prevent="toggle" class="menuButton" x-bind:class="navOpen && 'menuButton--open'">
         <div class="menuButton__icon">

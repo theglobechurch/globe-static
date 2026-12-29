@@ -65,20 +65,15 @@
   &:nth-child(2) {
     margin-right: 0.25rem;
   }
-
-  .page-home & {
-    color: var(--white);
-    filter: drop-shadow(0 0 8px var(--text));
-  }
 }
 
-/* Same specificity as the .page-home rule, so it must come after it */
 .topBar__link:hover {
   filter: none;
   background: var(--white);
   color: var(--text);
 }
 
+/* Hidden at the end, not just transparent, so faded links can't be tabbed to or clicked; visibility only switches at the very end */
 @keyframes fadeOut {
   from {
     opacity: 1;
@@ -86,5 +81,6 @@
 
   to {
     opacity: 0;
+    visibility: hidden;
   }
 }

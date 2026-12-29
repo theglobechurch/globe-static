@@ -18,8 +18,8 @@
   color: var(--text);
 }
 
-/* White with orange text, for use on an orange panel */
+/* White, for use on an orange panel; dark text, since orange on white is too faint at this size */
 .badge--inverse {
   background-color: var(--white);
-  color: var(--sockeye-orange);
+  color: var(--text);
 }

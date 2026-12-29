@@ -25,8 +25,9 @@
 
   i {
     background: var(--text);
+    /* 2px bars, 5px apart: whole pixels keep the hamburger and the cross the same weight */
     border-radius: 0.25rem;
-    height: 0.15rem;
+    height: 0.125rem;
     position: absolute;
     transition-property: transform, opacity, background-color;
     transition-duration: var(--transition-duration);
@@ -43,11 +44,11 @@
   width: 1.25rem;
 
   i:nth-child(1) {
-    transform: translateY(-0.3rem);
+    transform: translateY(-0.3125rem);
   }
 
   i:nth-child(3) {
-    transform: translateY(0.3rem);
+    transform: translateY(0.3125rem);
   }
 }
 
