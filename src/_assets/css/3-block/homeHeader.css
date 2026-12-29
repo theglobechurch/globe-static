@@ -15,8 +15,28 @@
     inset: 0;
     z-index: -1;
     aspect-ratio: 16 / 9;
-    transition: opacity 1.25s ease-in-out;
   }
+}
+
+/*
+ * Only the first photo shows until bannerImage.js takes over. It then fades each new photo (.is-active) in
+ * above the one it replaces (.is-leaving). The fade is on .is-active alone, so a photo that drops out hides at once.
+ */
+.homeHeader__image picture:not(:first-child) img,
+.homeHeader__image.is-rotating img {
+  opacity: 0;
+}
+
+.homeHeader__image.is-rotating :is(.is-active, .is-leaving) img {
+  opacity: 1;
+}
+
+.homeHeader__image .is-active img {
+  transition: opacity 1.25s ease-in-out;
+}
+
+.homeHeader__image .is-leaving img {
+  z-index: -2;
 }
 
 .homeHeader__body {

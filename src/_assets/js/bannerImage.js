@@ -1,29 +1,45 @@
-export const bannerImageCrossFade = () => {
-  const imageBanner = document.querySelector('.js-imageBanner');
-  if (imageBanner) {
-    const imageBannerChildren = imageBanner.children;
+// Slow crossfade between the home header photos. CSS (homeHeader.css) shows only the first until this runs.
+const INTERVAL = 7000;
 
-    for (let i = 1; i < imageBannerChildren.length; i++) {
-      const img = imageBannerChildren[i].querySelector('img');
-      if (img) {
-        img.style.opacity = '0';
-      }
+export const bannerImageCrossFade = () => {
+  const banner = document.querySelector('.js-imageBanner');
+  const slides = banner ? [...banner.children] : [];
+
+  if (slides.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  let current = 0;
+  // After the first photo, start at a random one so the second photo varies between visits
+  let next = 1 + Math.floor(Math.random() * (slides.length - 1));
+
+  banner.classList.add('is-rotating');
+  slides[current].classList.add('is-active');
+
+  const advance = async () => {
+    const img = slides[next].querySelector('img');
+
+    // Wait for the photo to load, so a half-loaded one never fades in; skip any that fail
+    try {
+      await img.decode();
+    } catch {
+      next = (next + 1) % slides.length;
+      setTimeout(advance, INTERVAL);
+      return;
     }
 
-    let currentIndex = Math.floor(Math.random() * 4) + 1;
-    setInterval(() => {
-      const currentImg = imageBannerChildren[currentIndex].querySelector('img');
-      if (currentImg) {
-        currentImg.style.opacity = '1';
-      }
+    if (!document.hidden) {
+      // The outgoing photo stays fully visible beneath the incoming one, so the fade never dips to the background
+      banner.querySelector('.is-leaving')?.classList.remove('is-leaving');
+      slides[current].classList.replace('is-active', 'is-leaving');
+      slides[next].classList.add('is-active');
 
-      const previousIndex = (currentIndex - 1 + imageBannerChildren.length) % imageBannerChildren.length;
-      const previousImg = imageBannerChildren[previousIndex].querySelector('img');
-      if (previousImg) {
-        previousImg.style.opacity = '0';
-      }
+      current = next;
+      next = (next + 1) % slides.length;
+    }
 
-      currentIndex = (currentIndex + 1) % imageBannerChildren.length;
-    }, 7000);
-  }
+    setTimeout(advance, INTERVAL);
+  };
+
+  setTimeout(advance, INTERVAL);
 };
