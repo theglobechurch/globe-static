@@ -5,6 +5,7 @@ import advancedFormat from 'dayjs/plugin/advancedFormat.js';
 import utc from 'dayjs/plugin/utc.js';
 import timezone from 'dayjs/plugin/timezone.js';
 import ent from 'ent';
+import striptags from 'striptags';
 
 const localTimezone = "Europe/London";
 
@@ -180,6 +181,44 @@ export const filters = {
 
   pageChildren: (currentPage, allPages) => {
     return allPages.filter((page) => currentPage.id === page.parent)
+  },
+
+  // Groups subpages under the sections set in the CMS, in section then page order
+  groupBySection: (pages) => {
+    const sections = new Map();
+    const unsectioned = [];
+
+    const sortedPages = [...pages].sort((a, b) =>
+      a.menu_order - b.menu_order || a.title.localeCompare(b.title)
+    );
+
+    sortedPages.forEach((page) => {
+      if (!page.section) {
+        unsectioned.push(page);
+        return;
+      }
+
+      const { name, slug, description, order } = page.section;
+
+      if (!sections.has(slug)) {
+        sections.set(slug, {
+          name: ent.decode(name),
+          slug,
+          description: striptags(ent.decode(description || "")).trim(),
+          order: order ?? Number.MAX_SAFE_INTEGER, // No order set, so goes last
+          pages: [],
+        });
+      }
+
+      sections.get(slug).pages.push(page);
+    });
+
+    return {
+      sections: [...sections.values()]
+        .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))
+        .map(({ order, ...section }) => section),
+      unsectioned,
+    };
   },
 
   sermonsInSeries: (series, allSermons) => {

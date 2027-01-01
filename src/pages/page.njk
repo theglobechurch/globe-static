@@ -3,6 +3,7 @@
 
 {% set parentPage = p | pageParent(pages) %}
 {% set childPages = p | pageChildren(pages) | sort(false, false, 'menu_order') %}
+{% set grouped = childPages | groupBySection %}
 {% if parentPage %}
 {% set siblingPages = parentPage | pageChildren(pages) | sort(false, false, 'menu_order') %}
 {% endif %}
@@ -37,8 +38,58 @@
 {% set augLocation = "bottom" %}
 {% include 'blocks/augmentedPages.njk' %}
 
+{% if grouped.sections | length > 0 %}
+{# Child pages grouped by the sections set in the CMS #}
+{% for section in grouped.sections %}
+<section class="region" aria-labelledby="section-{{ section.slug }}">
+  <div class="container flow">
+
+    <div class="sectionHeader">
+      <h2 class="heading" id="section-{{ section.slug }}">{{ section.name }}</h2>
+    </div>
+
+    {% if section.description %}
+    <p class="inset">{{ section.description }}</p>
+    {% endif %}
+
+    <ul class="card-grid" role="list">
+      {% for page in section.pages %}
+      <li>{% renderFile "src/_includes/blocks/pageCard.liquid", { cardContent: page } %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endfor %}
+
+{# Then everything else: child pages without a section, the parent, and sibling pages #}
+{% if grouped.unsectioned | length > 0 or parentPage %}
+<section class="region" aria-labelledby="keep-reading">
+  <div class="container flow">
+
+    <div class="sectionHeader">
+      <h2 class="heading" id="keep-reading">Keep reading…</h2>
+    </div>
+
+    <ul class="card-grid" role="list">
+      {% for page in grouped.unsectioned %}
+      <li>{% renderFile "src/_includes/blocks/pageCard.liquid", { cardContent: page } %}</li>
+      {% endfor %}
+
+      {% if parentPage %}
+      <li>{% renderFile "src/_includes/blocks/pageCard.liquid", { cardContent: parentPage } %}</li>
+      {% for page in siblingPages %}
+      {% if page.url != p.url %}
+      <li>{% renderFile "src/_includes/blocks/pageCard.liquid", { cardContent: page } %}</li>
+      {% endif %}
+      {% endfor %}
+      {% endif %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
 {# Keep reading block pulls in parent, child, and sibling pages #}
-{% if childPages | length > 0 or parentPage | length > 0 %}
+{% elif childPages | length > 0 or parentPage | length > 0 %}
 <div class="region">
   <div class="container flow">
 

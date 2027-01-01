@@ -232,3 +232,57 @@ describe('Web link', () => {
     expect(filters.webLink('see the website')).toBe(null);
   });
 });
+
+describe('Group by section', () => {
+  const life = { name: 'Life together', slug: 'life-together', description: '', order: 1 };
+  const following = { name: 'Following Jesus', slug: 'following-jesus', description: '', order: 2 };
+  const noOrder = { name: 'Another', slug: 'another', description: '', order: null };
+  const page = (title, section, menu_order = 0) => ({ title, section, menu_order });
+  const titles = (pages) => pages.map((p) => p.title);
+
+  test('Sections go in order, with unordered sections last', () => {
+    const { sections } = filters.groupBySection([
+      page('A', noOrder), page('B', following), page('C', life),
+    ]);
+    expect(sections.map((s) => s.name)).toEqual(['Life together', 'Following Jesus', 'Another']);
+  });
+
+  test('Sections with the same order go by name', () => {
+    const { sections } = filters.groupBySection([
+      page('A', life), page('B', { ...following, order: 1 }),
+    ]);
+    expect(sections.map((s) => s.name)).toEqual(['Following Jesus', 'Life together']);
+  });
+
+  test('Pages go by menu order, then title', () => {
+    const { sections, unsectioned } = filters.groupBySection([
+      page('Zebra', life, 1), page('Beta', life, 2), page('Alpha', life, 2),
+      page('Two', null), page('One', null),
+    ]);
+    expect(titles(sections[0].pages)).toEqual(['Zebra', 'Alpha', 'Beta']);
+    expect(titles(unsectioned)).toEqual(['One', 'Two']);
+  });
+
+  test('No sections when no page has one, or the CMS does not send the field', () => {
+    const pages = [page('A', null), { title: 'B', menu_order: 0 }];
+    const { sections, unsectioned } = filters.groupBySection(pages);
+    expect(sections).toEqual([]);
+    expect(titles(unsectioned)).toEqual(['A', 'B']);
+  });
+
+  test('Names and descriptions are plain text', () => {
+    const { sections } = filters.groupBySection([
+      page('A', { ...life, name: 'Life &amp; more', description: '<p>Meet &amp; eat</p>' }),
+      page('B', following),
+    ]);
+    expect(sections[0].name).toBe('Life & more');
+    expect(sections[0].description).toBe('Meet & eat');
+    expect(sections[1].description).toBe('');
+  });
+
+  test('Leaves the original list alone', () => {
+    const pages = [page('B', life), page('A', life)];
+    filters.groupBySection(pages);
+    expect(titles(pages)).toEqual(['B', 'A']);
+  });
+});

@@ -2,3 +2,8 @@
 .inset {
   padding: 1rem;
 }
+
+/* Both have padding, so drop the .flow gap between them, e.g. a page section's description above its cards */
+.inset + .card-grid {
+  --flow-space: 0rem;
+}

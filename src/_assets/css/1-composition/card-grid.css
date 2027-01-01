@@ -11,6 +11,11 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
   }
+
+  /* Cards in a list fill their row's height, as they do without one */
+  > li:has(> .card) {
+    display: grid;
+  }
 }
 
 /* Four-up, e.g. upcoming events: one column, two from 640px, four from 1024px */
